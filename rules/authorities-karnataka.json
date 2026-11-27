@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "title": "Karnataka public authorities for common RTI topics: who to address",
+    "checked_on": "2026-11-27",
+    "disclaimer": "Guidance for filling the 'To' line only, not legal advice. None of these could be confirmed on an official Karnataka department page on the check date (gba.karnataka.gov.in failed TLS verification; rdpr, ahara, dssp and school education pages did not come up or were not reachable), so every entry is verified=false. Each public authority must publish its own PIO and First Appellate Authority under Section 4(1)(b) and 5 of the RTI Act; the app should tell users to confirm the PIO on the office notice board or the authority's 4(1)(b) disclosure. Where the PIO is unknown, addressing 'The Public Information Officer, <office name>' is valid."
+  },
+  "facts": {
+    "auth_bengaluru_civic": {
+      "value": "The Public Information Officer, Office of the Executive Engineer, <division>, <Bengaluru Central / North / South / East / West> City Corporation, Greater Bengaluru Authority",
+      "text_en": "Since September 2025 BBMP has been replaced by the Greater Bengaluru Authority and five city corporations (Bengaluru Central, North, South, East and West); for ward roads, write to the PIO of the engineering division office of the corporation that covers the ward.",
+      "law": "Greater Bengaluru Governance Act 2024; RTI Act 2005, Section 5(1)",
+      "source_url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-civic-revamp-all-you-need-to-know-about-five-corporations-under-gba-3709653",
+      "verified": false,
+      "note": "Five corporation names and the 2 Sep 2025 start come from news reports only (Deccan Herald, The Hans India), not an official GBA page. Old BBMP 4(1)(b) disclosures (site.bbmp.gov.in, up to 31.03.2022) named the division Executive Engineer as PIO and the Assistant Executive Engineer as APIO; whether the new corporations kept this is not verified."
+    },
+    "auth_gram_panchayat_pio": {
+      "value": "The Public Information Officer (Panchayat Development Officer), <name> Grama Panchayat, <taluk>, <district>",
+      "text_en": "In a Karnataka gram panchayat the Panchayat Development Officer usually acts as PIO, and first appeals usually go to the Executive Officer of the taluk panchayat.",
+      "law": "RTI Act 2005, Sections 5(1) and 19(1)",
+      "source_url": "https://indiankanoon.org/doc/36302310/",
+      "verified": false,
+      "note": "Seen only in court orders summarised by search results (a gram panchayat 'PUBLIC INFORMATION OFFICER/PDO' as respondent; 'EXECUTIVE OFFICER, FIRST APPELLATE AUTHORITY, TALUK PANCHAYATH'). The RDPR department notification was not found or read."
+    },
+    "auth_ration_card": {
+      "value": "The Public Information Officer, Office of the Tahsildar (Food Section) / Food Inspector, <taluk>; or Office of the Deputy Director, Food, Civil Supplies and Consumer Affairs Department, <district>",
+      "text_en": "Ration cards in Karnataka are handled by the Food, Civil Supplies and Consumer Affairs Department, through its taluk food office and the district Deputy Director.",
+      "law": "RTI Act 2005, Section 5(1)",
+      "source_url": "https://righttoinformation.wiki/state-scheme/karnataka/ration-card",
+      "verified": false,
+      "note": "Secondary source only (unofficial RTI wiki): it names the District Supply Officer / taluk Food Inspector for ration card RTIs. The Tahsildar (Food Section) line in Mahiti follows taluk practice and is not confirmed on ahara.karnataka.gov.in. Confirm at the taluk office before filing."
+    },
+    "auth_social_security_pension": {
+      "value": "The Public Information Officer, Office of the Tahsildar, <taluk> (Social Security Pensions)",
+      "text_en": "Old-age, widow and disability pensions in Karnataka are run by the Revenue Department's Directorate of Social Security and Pensions; applications are made at the taluk office (Nadakacheri) and the taluk Tahsildar's office holds the records.",
+      "law": "RTI Act 2005, Section 5(1)",
+      "source_url": "https://www.india.gov.in/information-senior-citizens-schemes-karnataka",
+      "verified": false,
+      "note": "india.gov.in page (seen only in a search summary, not fetched) says these pensions are \"sanctioned by concerned Deputy Commissioner\"; a news report says the Revenue Department sets the income limit; an NGO petition says forms go to the Nadakacheri. Current sanctioning officer (Tahsildar vs Deputy Commissioner) not confirmed on dssp.karnataka.gov.in."
+    },
+    "auth_mid_day_meal": {
+      "value": "The Public Information Officer, Office of the Assistant Director (Akshara Dasoha), Taluk Panchayat, <taluk>",
+      "text_en": "PM POSHAN (mid-day meal), called Akshara Dasoha in Karnataka, is run at taluk level by the Assistant Director (Akshara Dasoha) working under the Taluk Panchayat Executive Officer, with the Block Education Officer for schools.",
+      "law": "RTI Act 2005, Section 5(1)",
+      "source_url": "https://pmposhan.education.gov.in/Files/PAB/PAB-2020-21/States/Karnataka/1_KARNATAKA%20FINAL%20WRITEUP%20Final%2010.5.2020.pdf",
+      "verified": false,
+      "note": "Official Ministry of Education PAB write-ups for Karnataka (2016-2020) were seen only through a search summary, not fetched; they put the Assistant Director (MDM/Akshara Dasoha) under the Taluk Panchayat EO and the Zilla Panchayat CEO at district level. Current structure not confirmed."
+    },
+    "auth_crop_insurance": {
+      "value": "The Public Information Officer, Office of the Assistant Director of Agriculture, <taluk>",
+      "text_en": "For PMFBY crop insurance in Karnataka, write to the Agriculture Department's taluk office (Assistant Director of Agriculture); private insurance companies are generally not public authorities under the RTI Act, though public sector insurers are.",
+      "law": "RTI Act 2005, Sections 2(h) and 5(1)",
+      "source_url": "https://humanrightsinitiative.org/programs/ai/rti/india/states/karnataka/competent_authorities.htm",
+      "verified": false,
+      "note": "Secondary and old source (CHRI list of authorities under the earlier Karnataka RTI Act 2000) lists taluk Assistant Directors of Agriculture (176 taluks). Not confirmed on an official 2026 agriculture department page. Whether private insurers are public authorities was not verified."
+    }
+  }
+}

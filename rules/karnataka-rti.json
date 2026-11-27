@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "title": "Karnataka Right to Information Rules 2005 (as amended): facts used by Mahiti",
+    "checked_on": "2026-11-27",
+    "disclaimer": "Plain-language summary for drafting help only, not legal advice. The only official Karnataka sources that could be read on the check date were the Karnataka Information Commission (kic.karnataka.gov.in) forms and the Karnataka RTI Online portal. The consolidated rule text (fees, BPL page cap) was read from Indian Kanoon, which itself says the original publication could not be verified; those facts are marked verified=false until checked against the Karnataka Gazette or DPAR. The KIC's Kannada rules PDF uses the legacy Nudi font encoding and could not be read as text. No 2025-2026 fee amendment was found, but absence of evidence is not proof."
+  },
+  "facts": {
+    "ka_application_fee": {
+      "value": 10,
+      "text_en": "An RTI application to a Karnataka state public authority must be sent with a fee of Rs 10.",
+      "law": "Karnataka Right to Information Rules 2005, Rule 4(1); Form-A note",
+      "source_url": "https://kic.karnataka.gov.in/uploads/eng61_1795168511.pdf",
+      "verified": true,
+      "note": "Official KIC Form-A says: \"Note: Enclose Rs. 10/-I.P.O/D.D./Cash with the application.\" Indian Kanoon's rule text (Rule 4(1)) also gives an initial fee of Rs 10 with acknowledgement to be given."
+    },
+    "ka_payment_modes": {
+      "value": [
+        "Indian Postal Order in favour of the State PIO",
+        "Demand draft in favour of the State PIO",
+        "Banker's cheque in favour of the State PIO",
+        "Pay order in favour of the State PIO",
+        "Cash",
+        "Remittance to the Treasury as per the Karnataka Financial Code",
+        "Internet banking (only on rtionline.karnataka.gov.in)"
+      ],
+      "text_en": "In Karnataka the fee can be paid by Indian Postal Order, demand draft, banker's cheque or pay order in favour of the PIO, in cash, or by treasury remittance; online applications pay through internet banking.",
+      "law": "Karnataka Right to Information Rules 2005, Rule 4(4)",
+      "source_url": "https://indiankanoon.org/doc/154878627/",
+      "verified": false,
+      "note": "Full list is from Indian Kanoon (secondary; not checked against the Gazette). The official KIC Form-A confirms only \"I.P.O/D.D./Cash\". Online payment by internet banking is stated on rtionline.karnataka.gov.in. No court fee stamp mode was found in any source."
+    },
+    "ka_payment_modes_form_a": {
+      "value": [
+        "Indian Postal Order (IPO)",
+        "Demand Draft (DD)",
+        "Cash"
+      ],
+      "text_en": "The official Karnataka Form-A note asks for the Rs 10 fee to be enclosed as an Indian Postal Order, a demand draft, or cash.",
+      "law": "Karnataka Right to Information Rules 2005, Form-A note",
+      "source_url": "https://kic.karnataka.gov.in/uploads/eng61_1795168511.pdf",
+      "verified": true,
+      "note": "Form-A says: \"Note: Enclose Rs. 10/-I.P.O/D.D./Cash with the application.\" This is the list Mahiti prints on the application; the longer list in ka_payment_modes is not yet verified."
+    },
+    "ka_bpl_exemption": {
+      "value": "No fee for BPL card holders if the information is within 100 pages, on producing a valid BPL certificate; above 100 pages the PIO may allow inspection or supply on payment of the Rule 4(2)(aa) fee",
+      "text_en": "A below-poverty-line card holder pays no fee for information up to 100 pages if they attach a valid BPL certificate; beyond 100 pages fees may apply.",
+      "law": "Karnataka Right to Information Rules 2005, Rule 4(5) and Rule 4(6) (Rule 4(6) inserted by Notification No. DPAR 39 RTI 2007 dated 11.07.2007)",
+      "source_url": "https://indiankanoon.org/doc/154878627/",
+      "verified": false,
+      "note": "From Indian Kanoon's consolidated text, which notes the original could not be verified. Not confirmed on a Karnataka government site. The Act's s.7(5) says no fee shall be charged from BPL persons; a page cap may be open to challenge (Kerala High Court struck down a 20-page BPL cap in Kerala's rules in July 2026, per LiveLaw; not binding in Karnataka)."
+    },
+    "ka_copy_fee_per_page": {
+      "value": 2,
+      "text_en": "Copies of information cost Rs 2 per A4 page (Rs 1 per page for material already published under Section 4(4)).",
+      "law": "Karnataka Right to Information Rules 2005, Rule 4(2)(a) and 4(2)(aa) (4(2)(aa) inserted by Notification No. DPAR 11 RTI 2006 dated 26.12.2006)",
+      "source_url": "https://indiankanoon.org/doc/154878627/",
+      "verified": false,
+      "note": "Secondary source (Indian Kanoon); not confirmed against Gazette or DPAR."
+    },
+    "ka_other_fees": {
+      "value": [
+        "Inspection: free for the first hour, then Rs 10 for each half hour or part, plus the Rs 10 application fee",
+        "Diskette, floppy, CD or other electronic media: Rs 50",
+        "Maps, plans, reports, technical data, samples or models: reasonable fee fixed by the PIO based on labour and material cost",
+        "Inspection of works: reasonable fee fixed by the PIO"
+      ],
+      "text_en": "Inspecting records is free for the first hour and then Rs 10 per half hour; information on a CD or other electronic media costs Rs 50.",
+      "law": "Karnataka Right to Information Rules 2005, Rules 4(2)(b), 4(2)(c), 4(3)",
+      "source_url": "https://indiankanoon.org/doc/154878627/",
+      "verified": false,
+      "note": "Secondary source (Indian Kanoon); Rs 10 inspection wording substituted by DPAR 11 RTI 2006 dated 26.12.2006 per that text."
+    },
+    "ka_first_appeal_fee": {
+      "value": "No fee found",
+      "text_en": "No fee for a first appeal appears in the Karnataka RTI Rules text that was checked.",
+      "law": "Karnataka Right to Information Rules 2005 (no appeal-fee provision found)",
+      "source_url": "https://indiankanoon.org/doc/154878627/",
+      "verified": false,
+      "note": "Indian Kanoon's rule text states no appeal fee; the KIC model first appeal form asks only for 'Particulars of the Application fee'. Absence of a fee is not confirmed by an official statement."
+    },
+    "ka_application_form": {
+      "value": [
+        "Full Name of the Applicant",
+        "Address",
+        "Details of the document/ Inspection/ Samples required",
+        "Year to which the above pertains",
+        "Designation and Address of the Public Information Officer from whom the information is required",
+        "Place",
+        "Date",
+        "Signature of the Applicant"
+      ],
+      "text_en": "Karnataka's prescribed application form is Form-A, which asks for the applicant's name and address, the documents, inspection or samples wanted, the year they relate to, and the PIO's designation and address, followed by place, date and signature.",
+      "law": "Karnataka Right to Information Rules 2005, Form-A (section 6(1) and 7(1) of the RTI Act 2005); applications may also be in any other format with the same particulars",
+      "source_url": "https://kic.karnataka.gov.in/uploads/eng61_1795168511.pdf",
+      "verified": true,
+      "note": "Header reads \"FORM-A (section 6(1) and 7(1) of the RTI Act, 2005)\". The form is bilingual, but its Kannada text is in legacy Nudi font encoding and could not be extracted as Unicode, so no Kannada field labels are given here (do not translate them yourself). Per Indian Kanoon, Rule 4(1) allows Form-A \"or in any other format\" with the same particulars."
+    },
+    "ka_first_appeal_form": {
+      "value": [
+        "To",
+        "Name and Address of the Appellant",
+        "Particulars of the PIO: a) Name, b) Address",
+        "Details of the information sought under section 6(1)",
+        "Particulars of the Application fee",
+        "Date of submission of application for seeking information",
+        "Reason for Appeal",
+        "Place",
+        "Date",
+        "Signature of the Applicant"
+      ],
+      "text_en": "The Karnataka Information Commission publishes a model first appeal form under Section 19(1) asking for the appellant, PIO details, the request, fee paid, date of application, and reasons for appeal.",
+      "law": "RTI Act 2005, Section 19(1); KIC 'Model form for first appeal' (a model, not shown to be a form prescribed by the Rules)",
+      "source_url": "https://kic.karnataka.gov.in/uploads/Form191_1795168629.pdf",
+      "verified": true,
+      "note": "Title: \"MODEL FORM FOR FIRST APPEAL UNDER SECTION 19(1) OF THE R.T.I. ACT,2005\". Listed on https://kic.karnataka.gov.in/3/forms/kn as \"19 (1) ಅರ್ಜಿ ನಮೂನೆ\". The same page also has 18(1) complaint and 19(3) second appeal forms."
+    },
+    "ka_online_portal": {
+      "value": "https://rtionline.karnataka.gov.in/",
+      "text_en": "Karnataka has its own RTI Online portal for applications and first appeals to Karnataka public authorities that have joined it; others must be approached on paper, and central or other-state requests must not be filed there.",
+      "law": "Administrative portal (Public Services Department / ಪ್ರಜಾಸೇವಾ ಇಲಾಖೆ, Government of Karnataka); not a statutory provision",
+      "source_url": "https://rtionline.karnataka.gov.in/",
+      "verified": true,
+      "note": "Portal: applications and first appeals only to public authorities available on the system; Central Government or other State Government applications \"will be returned without a fee refund\"; fee via internet banking; helpline 080-22585858. Launch date Feb 2020 is from Deccan Herald (secondary, not verified on an official page). The full list of onboarded departments was not checked."
+    },
+    "ka_information_commission": {
+      "value": "Karnataka Information Commission (ಕರ್ನಾಟಕ ಮಾಹಿತಿ ಆಯೋಗ), https://kic.karnataka.gov.in/ ; online second appeal/complaint: https://rtisecondappeal.karnataka.gov.in/",
+      "text_en": "Second appeals and complaints in Karnataka go to the Karnataka Information Commission, which also accepts them online.",
+      "law": "RTI Act 2005, Sections 15, 18 and 19(3)",
+      "source_url": "https://kic.karnataka.gov.in/",
+      "verified": true,
+      "note": "Homepage gives helpline 080-22342090 and email us-kic@karnataka.gov.in (Mon-Fri 09:30-17:30) and links the second appeal portal. The postal address was NOT shown on the pages fetched; commonly cited address (Multi-Storeyed Building, Dr B.R. Ambedkar Veedhi, Bengaluru) is unverified and not included."
+    },
+    "ka_pio_name_kn": {
+      "value": "ಸಾರ್ವಜನಿಕ ಮಾಹಿತಿ ಅಧಿಕಾರಿ",
+      "text_en": "The official Karnataka RTI portal uses 'ಸಾರ್ವಜನಿಕ ಮಾಹಿತಿ ಅಧಿಕಾರಿಗಳು (PIO)' for Public Information Officers and 'ಪ್ರಥಮ ಮೇಲ್ಮನವಿ ಅಧಿಕಾರಿಗಳ' for First Appellate Officers.",
+      "law": "Terminology on the official Karnataka RTI Online portal",
+      "source_url": "https://rtionline.karnataka.gov.in/",
+      "verified": true,
+      "note": "Seen on the portal as the plural \"ಸಾರ್ವಜನಿಕ ಮಾಹಿತಿ ಅಧಿಕಾರಿಗಳು (PIO)\"; the singular value is that term minus the plural suffix -ಗಳು. First appellate: \"ಪ್ರಥಮ ಮೇಲ್ಮನವಿ ಅಧಿಕಾರಿಗಳ\" (genitive plural). Text came via a fetch summary, so re-check spelling on the live page before printing."
+    }
+  }
+}

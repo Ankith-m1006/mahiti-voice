@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "title": "Right to Information Act 2005 and Central RTI Rules 2012: facts used by Mahiti",
+    "checked_on": "2026-11-27",
+    "disclaimer": "Plain-language summary for drafting help only, not legal advice. Act text was read from a Government of India ministry copy of the Act (Department of Heavy Industries, 'Last Updated: 17-5-2021') because indiacode.nic.in and rti.dopt.gov.in returned 403/404 to automated fetches on the check date. Central Rules 2012 were read from the Gazette copy hosted by the Central Information Commission. These Central Rules apply to central public authorities only; state public authorities follow their own state rules."
+  },
+  "facts": {
+    "reply_days": {
+      "value": 30,
+      "text_en": "The Public Information Officer must give the information, or reject the request with reasons, within 30 days of receiving it.",
+      "law": "RTI Act 2005, Section 7(1)",
+      "source_url": "https://www.heavyindustries.gov.in/sites/default/files/2023-10/rti_act_2005.pdf",
+      "verified": true,
+      "note": "\"within thirty days of the receipt of the request, either provide the information on payment of such fee as may be prescribed or reject the request\""
+    },
+    "life_liberty_hours": {
+      "value": 48,
+      "text_en": "If the information concerns the life or liberty of a person, it must be given within 48 hours of the request.",
+      "law": "RTI Act 2005, Section 7(1), proviso",
+      "source_url": "https://www.heavyindustries.gov.in/sites/default/files/2023-10/rti_act_2005.pdf",
+      "verified": true,
+      "note": "\"where the information sought for concerns the life or liberty of a person, the same shall be provided within forty-eight hours of the receipt of the request\""
+    },
+    "apio_extra_days": {
+      "value": 5,
+      "text_en": "If the application or appeal is handed to an Assistant Public Information Officer, five days are added to the reply deadline.",
+      "law": "RTI Act 2005, Section 5(2), proviso (read with Section 7(1))",
+      "source_url": "https://www.heavyindustries.gov.in/sites/default/files/2023-10/rti_act_2005.pdf",
+      "verified": true,
+      "note": "\"a period of five days shall be added in computing the period for response specified under sub-section (1) of section 7\" (the provision is the proviso to s.5(2), not s.19)"
+    },
+    "transfer_days": {
+      "value": 5,
+      "text_en": "If the information is held by another public authority, the application must be transferred to it within 5 days and the applicant told immediately.",
+      "law": "RTI Act 2005, Section 6(3), proviso",
+      "source_url": "https://www.heavyindustries.gov.in/sites/default/files/2023-10/rti_act_2005.pdf",
+      "verified": true,
+      "note": "\"the transfer of an application pursuant to this sub-section shall be made as soon as practicable but in no case later than five days from the date of receipt of the application\""
+    },
+    "no_reason_required": {
+      "value": true,
+      "text_en": "The applicant does not have to give any reason for asking, or any personal details except what is needed to contact them.",
+      "law": "RTI Act 2005, Section 6(2)",
+      "source_url": "https://www.heavyindustries.gov.in/sites/default/files/2023-10/rti_act_2005.pdf",
+      "verified": true,
+      "note": "\"shall not be required to give any reason for requesting the information or any other personal details except those that may be necessary for contacting him\""
+    },
+    "application_languages": {
+      "value": ["English", "Hindi", "official language of the area where the application is made"],
+      "text_en": "An RTI request can be written in English, Hindi, or the official language of the area (Kannada in Karnataka), on paper or electronically.",
+      "law": "RTI Act 2005, Section 6(1)",
+      "source_url": "https://www.heavyindustries.gov.in/sites/default/files/2023-10/rti_act_2005.pdf",
+      "verified": true,
+      "note": "\"shall make a request in writing or through electronic means in English or Hindi or in the official language of the area in which the application is being made\" (PDF text layer is partly garbled at this line; wording matches the Act). The proviso also requires the PIO to help a person who cannot write to reduce an oral request to writing."
+    },
+    "deemed_refusal": {
+      "value": true,
+      "text_en": "If the PIO does not decide the request within the time limit, the request is treated as refused, and the applicant can appeal.",
+      "law": "RTI Act 2005, Section 7(2)",
+      "source_url": "https://www.heavyindustries.gov.in/sites/default/files/2023-10/rti_act_2005.pdf",
+      "verified": true,
+      "note": "\"fails to give decision on the request for information within the period specified ... shall be deemed to have refused the request\""
+    },
+    "bpl_no_fee": {
+      "value": true,
+      "text_en": "No fee may be charged from people below the poverty line, as determined by the appropriate government.",
+      "law": "RTI Act 2005, Section 7(5), proviso",
+      "source_url": "https://www.heavyindustries.gov.in/sites/default/files/2023-10/rti_act_2005.pdf",
+      "verified": true,
+      "note": "\"no such fee shall be charged from the persons who are of below poverty line as may be determined by the appropriate Government\""
+    },
+    "free_if_late": {
+      "value": true,
+      "text_en": "If the public authority misses the time limit, the information must be given free of charge.",
+      "law": "RTI Act 2005, Section 7(6)",
+      "source_url": "https://www.heavyindustries.gov.in/sites/default/files/2023-10/rti_act_2005.pdf",
+      "verified": true,
+      "note": "\"shall be provided the information free of charge where a public authority fails to comply with the time limits specified in sub-section (1)\""
+    },
+    "first_appeal_days": {
+      "value": 30,
+      "text_en": "A first appeal can be filed within 30 days of the deadline passing or of receiving the PIO's decision; late appeals may be admitted for sufficient cause.",
+      "law": "RTI Act 2005, Section 19(1) and proviso",
+      "source_url": "https://www.heavyindustries.gov.in/sites/default/files/2023-10/rti_act_2005.pdf",
+      "verified": true,
+      "note": "\"may within thirty days from the expiry of such period or from the receipt of such a decision prefer an appeal\"; proviso allows admission after 30 days if \"prevented by sufficient cause\""
+    },
+    "first_appeal_authority": {
+      "value": "An officer senior in rank to the PIO in the same public authority (the First Appellate Authority)",
+      "text_en": "The first appeal goes to an officer who is senior in rank to the PIO, in the same public authority.",
+      "law": "RTI Act 2005, Section 19(1); Central RTI Rules 2012, Rule 2(c)",
+      "source_url": "https://www.heavyindustries.gov.in/sites/default/files/2023-10/rti_act_2005.pdf",
+      "verified": true,
+      "note": "\"prefer an appeal to such officer who is senior in rank to the Central Public Information Officer or State Public Information Officer ... in each public authority\""
+    },
+    "first_appeal_disposal_days": {
+      "value": "30 days, extendable to a total of 45 days with written reasons",
+      "text_en": "The first appeal must be decided within 30 days, or at most 45 days from filing if the officer records reasons for the delay.",
+      "law": "RTI Act 2005, Section 19(6)",
+      "source_url": "https://www.heavyindustries.gov.in/sites/default/files/2023-10/rti_act_2005.pdf",
+      "verified": true,
+      "note": "\"shall be disposed of within thirty days of the receipt of the appeal or within such extended period not exceeding a total of forty-five days from the date of filing thereof ... for reasons to be recorded in writing\""
+    },
+    "second_appeal_days": {
+      "value": 90,
+      "text_en": "A second appeal to the Central or State Information Commission can be filed within 90 days of when the first appeal decision was due or received.",
+      "law": "RTI Act 2005, Section 19(3)",
+      "source_url": "https://www.heavyindustries.gov.in/sites/default/files/2023-10/rti_act_2005.pdf",
+      "verified": true,
+      "note": "\"A second appeal ... shall lie within ninety days from the date on which the decision should have been made or was actually received, with the Central Information Commission or the State Information Commission\""
+    },
+    "central_application_fee": {
+      "value": 10,
+      "text_en": "An RTI application to a central public authority must be accompanied by a fee of Rs 10.",
+      "law": "Right to Information Rules 2012 (G.S.R. 603(E), 31 July 2012), Rule 3",
+      "source_url": "https://cic.gov.in/sites/default/files/RTI/RTIRules2012.pdf",
+      "verified": true,
+      "note": "\"shall be accompanied by a fee of rupees ten\" (Rule 3)"
+    },
+    "central_payment_modes": {
+      "value": ["Cash against a proper receipt (to the public authority or its Central Assistant PIO)", "Demand draft payable to the Accounts Officer", "Banker's cheque payable to the Accounts Officer", "Indian Postal Order payable to the Accounts Officer", "Electronic means to the Accounts Officer, where available"],
+      "text_en": "Central RTI fees can be paid in cash with a receipt, by demand draft, banker's cheque or Indian Postal Order to the Accounts Officer, or electronically where the authority accepts it.",
+      "law": "Right to Information Rules 2012, Rule 6",
+      "source_url": "https://cic.gov.in/sites/default/files/RTI/RTIRules2012.pdf",
+      "verified": true,
+      "note": "\"(a) in cash ... against a proper receipt; or (b) by demand draft or bankers cheque or Indian Postal Order payable to the Accounts Officer of the public authority; or (c) by electronic means\""
+    },
+    "central_bpl_proof": {
+      "value": "A copy of the BPL certificate issued by the appropriate Government, attached to the application",
+      "text_en": "A below-poverty-line applicant pays no application or copy fee if a copy of the government-issued BPL certificate is attached.",
+      "law": "Right to Information Rules 2012, Rule 5",
+      "source_url": "https://cic.gov.in/sites/default/files/RTI/RTIRules2012.pdf",
+      "verified": true,
+      "note": "\"No fee under rule 3 and rule 4 shall be charged from any person who, is below poverty line provided a copy of the certificate issued by the appropriate Government in this regard is submitted alongwith the application.\""
+    },
+    "central_word_limit": {
+      "value": 500,
+      "text_en": "A central RTI application should ordinarily be within 500 words (excluding annexures and addresses), but it cannot be rejected only for being longer.",
+      "law": "Right to Information Rules 2012, Rule 3 and proviso",
+      "source_url": "https://cic.gov.in/sites/default/files/RTI/RTIRules2012.pdf",
+      "verified": true,
+      "note": "\"shall ordinarily not contain more than five hundred words, excluding annexures\"; proviso: \"no application shall be rejected only on the ground that it contains more than five hundred words\""
+    },
+    "central_copy_fee_per_page": {
+      "value": 2,
+      "text_en": "Copies cost Rs 2 per page for A3 or smaller paper; larger paper and samples cost the actual cost.",
+      "law": "Right to Information Rules 2012, Rule 4(a)",
+      "source_url": "https://cic.gov.in/sites/default/files/RTI/RTIRules2012.pdf",
+      "verified": true,
+      "note": "\"rupees two for each page in A-3 or smaller size paper\" (covers A4). Other Rule 4 fees: Rs 50 per diskette/floppy; no inspection fee for the first hour, Rs 5 per later hour; postage only beyond Rs 50."
+    },
+    "rti_online_portal": {
+      "value": "https://rtionline.gov.in",
+      "text_en": "rtionline.gov.in is the DoPT portal for RTI applications and first appeals to Central Government ministries, departments and public authorities only; it must not be used for state government authorities.",
+      "law": "Administrative portal (Department of Personnel and Training); not a statutory provision",
+      "source_url": "https://rtionline.gov.in/",
+      "verified": true,
+      "note": "Covers \"all Ministries/Departments and other Public Authorities of Central Government\"; \"Please do not file RTI applications through this portal for the public authorities under the State Governments\"; such applications \"would be returned, without refund of amount\". Payment via internet banking, debit/credit cards, RuPay, UPI."
+    }
+  }
+}

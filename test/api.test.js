@@ -1,0 +1,82 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createApp } from '../src/app.js';
+import { parseLlmJson, improveDraft, buildPrompt } from '../src/llm.js';
+import { buildDraft } from '../public/shared/drafter.js';
+import { loadRules } from '../src/rules.js';
+
+delete process.env.GEMINI_API_KEY;
+
+async function withServer(fn) {
+  const server = createApp().listen(0);
+  await new Promise((r) => server.once('listening', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try { await fn(base); } finally { server.close(); }
+}
+
+test('with no keys: page, health, rules, draft, pdf and appeal all work', async () => {
+  await withServer(async (base) => {
+    const page = await fetch(`${base}/`);
+    assert.equal(page.status, 200);
+    assert.match(await page.text(), /Mahiti Voice/);
+
+    const health = await (await fetch(`${base}/api/health`)).json();
+    assert.deepEqual(health, { ok: true, llm: false });
+
+    const r = await (await fetch(`${base}/api/rules`)).json();
+    assert.ok(r.sources.length > 20);
+
+    const answers = { lang: 'kn', question: 'ನನ್ನ ಪಡಿತರ ಚೀಟಿ ಇನ್ನೂ ಬಂದಿಲ್ಲ', place: 'ಮಾಗಡಿ ತಾಲ್ಲೂಕು', period: 'ಜನವರಿ 2026 ರಿಂದ', name: 'ಗೀತಾ', address: 'ಮಾಗಡಿ', bpl: true };
+    const dr = await (await fetch(`${base}/api/draft`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(answers) })).json();
+    assert.equal(dr.draft.caseId, 'ration_card');
+    assert.match(dr.text.kn, /ಪ್ರಕರಣ 7\(5\)/);
+
+    const pdf = await fetch(`${base}/api/pdf`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ draft: dr.draft }) });
+    assert.equal(pdf.status, 200);
+    assert.equal(pdf.headers.get('content-type'), 'application/pdf');
+    assert.equal(Buffer.from(await pdf.arrayBuffer()).subarray(0, 5).toString(), '%PDF-');
+
+    const ap = await (await fetch(`${base}/api/appeal?format=json`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ draft: dr.draft, filedOn: '2026-10-01' }) })).json();
+    assert.equal(ap.appeal.replyDue, '2026-10-31');
+    assert.equal(ap.appeal.appealBy, '2026-11-30');
+  });
+});
+
+test('bad input is rejected', async () => {
+  await withServer(async (base) => {
+    const a = await fetch(`${base}/api/pdf`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"draft":{"points":[]}}' });
+    assert.equal(a.status, 400);
+    const b = await fetch(`${base}/api/draft`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+    assert.equal(b.status, 400);
+  });
+});
+
+test('optional model: off without a key, used with a key, ignored when it misbehaves', async () => {
+  const rules = loadRules();
+  const draft = buildDraft({ lang: 'kn', question: 'ಕೆರೆ ಬಳಿ ಎಷ್ಟು ಮರ ಕಡಿದರು', officeText: 'ಅರಣ್ಯ ಇಲಾಖೆ', place: 'ಬೆಳ್ಳಂದೂರು', period: '2025', name: 'ಆಶಾ', address: 'ಬೆಂಗಳೂರು', today: '2026-11-27' }, rules);
+  assert.equal(await improveDraft(draft), draft, 'no key: unchanged');
+
+  process.env.GEMINI_API_KEY = 'test-placeholder';
+  try {
+    const good = { subject: { en: 'Trees cut near the lake', kn: 'ಕೆರೆಯ ಬಳಿ ಮರಗಳನ್ನು ಕಡಿದಿರುವುದು' }, points: [{ en: 'Copies of tree felling permissions', kn: 'ಮರ ಕಡಿಯಲು ನೀಡಿದ ಅನುಮತಿಗಳ ಪ್ರತಿಗಳು' }] };
+    const fakeFetch = async (url, opts) => {
+      assert.match(url, /generativelanguage\.googleapis\.com/);
+      assert.equal(opts.headers['x-goog-api-key'], 'test-placeholder');
+      return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(good) }] } }] }) };
+    };
+    const improved = await improveDraft(draft, { fetchImpl: fakeFetch });
+    assert.equal(improved.drafter, 'rules+llm');
+    assert.equal(improved.points[0].text.kn, 'ಮರ ಕಡಿಯಲು ನೀಡಿದ ಅನುಮತಿಗಳ ಪ್ರತಿಗಳು');
+    assert.equal(improved.fee.amount, draft.fee.amount, 'legal facts untouched');
+    assert.equal(improved.dueDate, draft.dueDate);
+
+    const broken = await improveDraft(draft, { fetchImpl: async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: 'not json' }] } }] }) }) });
+    assert.equal(broken, draft);
+    const down = await improveDraft(draft, { fetchImpl: async () => { throw new Error('offline'); } });
+    assert.equal(down, draft);
+  } finally {
+    delete process.env.GEMINI_API_KEY;
+  }
+  assert.match(buildPrompt(draft), /Do not mention fees, deadlines/);
+  assert.equal(parseLlmJson('{"points":[{"en":"a"}]}', ['kn', 'en']), null, 'missing language rejected');
+});

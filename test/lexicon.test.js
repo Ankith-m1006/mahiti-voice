@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { normalise, isCommand, pickCommand, detectLanguageSwitch, placeKind } from '../public/shared/lexicon.js';
+import { classify } from '../public/shared/drafter.js';
+
+test('Kannada and Devanagari digits become 0-9', () => {
+  assert.equal(normalise('ವಾರ್ಡ್ ೧೧೨'), 'ವಾರ್ಡ್ 112');
+  assert.equal(normalise('वार्ड  १२'), 'वार्ड 12');
+});
+
+test('the five scripted cases are recognised in all three languages', () => {
+  const cases = {
+    road_repair: ['Our ward road was dug up six months ago and never fixed', 'ನಮ್ಮ ವಾರ್ಡ್ ರಸ್ತೆ ಆರು ತಿಂಗಳಿಂದ ಸರಿ ಮಾಡಿಲ್ಲ', 'हमारी सड़क छह महीने से टूटी है'],
+    ration_card: ['My ration card has not come for a year', 'ನನ್ನ ಪಡಿತರ ಚೀಟಿ ಇನ್ನೂ ಬಂದಿಲ್ಲ', 'मेरा राशन कार्ड अभी तक नहीं बना'],
+    pension: ['My mother\'s pension stopped three months ago', 'ನನ್ನ ಅಮ್ಮನ ಪಿಂಚಣಿ ನಿಂತುಹೋಗಿದೆ', 'मेरी पेंशन बंद हो गई है'],
+    mid_day_meal: ['Where is the mid-day meal money of our school going', 'ಶಾಲೆಯ ಬಿಸಿಯೂಟ ಸರಿಯಾಗಿ ಕೊಡುತ್ತಿಲ್ಲ', 'स्कूल में मिड डे मील ठीक से नहीं मिलता'],
+    crop_insurance: ['I did not get my crop insurance claim', 'ಬೆಳೆ ವಿಮೆ ಹಣ ಇನ್ನೂ ಬಂದಿಲ್ಲ', 'मेरा फसल बीमा का पैसा नहीं आया'],
+  };
+  for (const [id, sentences] of Object.entries(cases)) {
+    for (const s of sentences) assert.equal(classify(s), id, s);
+  }
+});
+
+test('code-mixed speech is understood', () => {
+  assert.equal(classify('ward office-ge road repair bagge information beku'), 'road_repair');
+  assert.equal(classify('nanna ration card status beku'), 'ration_card');
+});
+
+test('anything else is generic', () => {
+  assert.equal(classify('How many trees were cut near the lake last year'), 'generic');
+});
+
+test('commands are short replies only', () => {
+  assert.ok(isCommand('ಹೌದು', 'yes'));
+  assert.ok(isCommand('हाँ जी', 'yes'));
+  assert.ok(isCommand('Yes, correct.', 'yes'));
+  assert.ok(isCommand('ಇಲ್ಲ', 'no'));
+  assert.ok(!isCommand('the road near the bus stand is not sari at all since a long time', 'ok'));
+  assert.equal(pickCommand('ಬದಲಿಸಿ', ['done', 'remove', 'change', 'add', 'ok']), 'change');
+  assert.equal(pickCommand('ತೆಗೆದುಹಾಕಿ', ['done', 'remove', 'change', 'add', 'ok']), 'remove');
+  assert.equal(pickCommand('ಮುಗಿಯಿತು', ['done', 'remove', 'change', 'add', 'ok']), 'done');
+  assert.equal(pickCommand('हो गया', ['done', 'remove', 'change', 'add', 'ok']), 'done');
+  assert.equal(pickCommand('ಸರಿ', ['done', 'remove', 'change', 'add', 'ok']), 'ok');
+  assert.equal(pickCommand('ಎರಡನೆಯದು', ['second', 'first']), 'second');
+  assert.equal(pickCommand('पहला', ['second', 'first']), 'first');
+});
+
+test('saying a language name switches language', () => {
+  assert.equal(detectLanguageSwitch('Kannada'), 'kn');
+  assert.equal(detectLanguageSwitch('ಹಿಂದಿ'), 'hi');
+  assert.equal(detectLanguageSwitch('English please'), 'en');
+  assert.equal(detectLanguageSwitch('I want the Kannada form of the order'), null);
+});
+
+test('place kind: Bengaluru ward is urban, village is rural', () => {
+  assert.equal(placeKind('Ward 112, Jayanagar'), 'urban');
+  assert.equal(placeKind('ವಾರ್ಡ್ 112, ಜಯನಗರ'), 'urban');
+  assert.equal(placeKind('Hosahalli village, Magadi taluk'), 'rural');
+  assert.equal(placeKind('ದೊಡ್ಡಬಳ್ಳಾಪುರ ತಾಲ್ಲೂಕು, ಮಾಕಳಿ ಗ್ರಾಮ'), 'rural');
+  assert.equal(placeKind('Jayanagar'), null);
+});

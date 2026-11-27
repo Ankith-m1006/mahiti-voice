@@ -1,0 +1,13 @@
+# One command: docker compose up --build   then open http://localhost:3000
+# Works with no .env file and no keys. GEMINI_API_KEY is optional.
+services:
+  mahiti:
+    build: .
+    image: mahiti-voice
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+    restart: unless-stopped
