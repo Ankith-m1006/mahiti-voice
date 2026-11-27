@@ -38,7 +38,7 @@ Builder: Ankith M, Bengaluru (Kannada speaker).
 
 **How many**
 - India: an estimated 40 to 60 lakh RTI applications are filed every year. This is a study estimate (RaaG and CES, 2014), cited in the Satark Nagrik Sangathan report cards, not an official count. Many more people never file at all.
-- Karnataka: Kannada is the first language of about 4.4 crore people (Census 2011). That is the starting market, because the builder can test in person with Kannada speakers at home.
+- Karnataka: Kannada is the first language of 4.37 crore people (Census 2011, mother tongue). That is the starting market, because the builder can test in person with Kannada speakers at home.
 - The design carries over to other states: the legal facts sit in a per-state rules file, and the speech layer already handles Hindi and English.
 
 **How we will know it works (pilot targets)**
