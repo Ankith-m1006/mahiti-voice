@@ -38,7 +38,7 @@ test('Kannada road repair: question to finished draft, by voice commands only', 
   const d = r.state.draft;
   assert.equal(d.caseId, 'road_repair');
   assert.equal(d.officeKey, 'city_corporation');
-  assert.equal(d.points.length, 5); // 6 template points, one removed
+  assert.equal(d.points.length, 3); // 4 template points, one removed
   assert.equal(d.points[1].text.kn, 'ಗುತ್ತಿಗೆದಾರರಿಗೆ ಪಾವತಿಸಿದ ಮೊತ್ತ');
   assert.equal(d.points[1].edited, true);
   assert.equal(d.applicant.name, 'ರಮೇಶ್ ಕುಮಾರ್');
@@ -46,6 +46,16 @@ test('Kannada road repair: question to finished draft, by voice commands only', 
   assert.equal(d.dueDate, '2026-12-27');
   assert.match(r.say[0], /30 ದಿನಗಳ ಒಳಗೆ/);
   assert.ok(r.effects.includes('final'));
+});
+
+test('road case asks for the records: estimate, work order with contractor, completion certificate', () => {
+  const { r } = run('en', ['I need the records for the road repair in our ward 12', 'Ward 12, Jayanagar, Bengaluru', 'yes', 'since March 2026', 'Ramesh', 'Jayanagar', 'no']);
+  const p = r.state.draft.points.map((x) => x.text.en);
+  assert.equal(p.length, 4);
+  assert.match(p[0], /sanctioned estimate/);
+  assert.match(p[1], /work order.*contractor.*amount/);
+  assert.match(p[2], /completion certificate.*measurement book/);
+  assert.match(p[3], /complaints.*action taken/);
 });
 
 test('a village road asks nothing about the office; an unclear place offers two offices', () => {
