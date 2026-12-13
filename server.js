@@ -6,6 +6,7 @@ const { createApp } = await import('./src/app.js');
 const port = Number(process.env.PORT) || 3000;
 createApp().listen(port, '0.0.0.0', async () => {
   console.log(`Mahiti Voice on http://localhost:${port}`);
+  if (process.env.MAHITI_PREWARM !== '0') (await import('./src/knowledge.js')).prewarmKnowledge();
   // With a VerbX key, make Mahiti's fixed Kannada questions ready to play.
   const { prewarmVoice, voiceEnabled } = await import('./src/voice.js');
   if (!voiceEnabled() || process.env.MAHITI_PREWARM === '0') return;

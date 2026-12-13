@@ -15,6 +15,7 @@ import { shouldCheck, mergeHeard } from './shared/ears.js';
 import { earsOn, startClip, askEars } from './shared/earsclient.js';
 import { pickNumber } from './profile/voicekit.js';
 import { icon } from './shared/icons.js';
+import { needLines, say as needSay, ui as needUi, loadRecent, saveRecent } from './shared/need.js';
 
 const $ = (id) => document.getElementById(id);
 const ui = (key, vars) => t(UI, key, app.lang, vars);
@@ -141,7 +142,107 @@ function renderHome() {
   if (!list.length) sub.textContent = ui('noRequestsShort');
   else if (late) sub.append(el('span', { class: 'late-text' }, ui('lateN', { n: late })), ` · ${ui('appealReady')}`);
   else sub.textContent = ui('activeN', { n: list.length });
+  renderRecent();
   renderImpact();
+}
+
+function renderRecent() {
+  const box = $('recent');
+  const items = loadRecent();
+  box.innerHTML = '';
+  box.classList.toggle('hidden', !items.length);
+  if (!items.length) return;
+  box.append(el('span', { class: 'label' }, needUi('recent', app.lang)),
+    ...items.slice(0, 4).map((r) => el('button', { type: 'button', class: 'recent-item', onclick: () => resumeRecent(r) },
+      el('span', {}, r.title, el('small', {}, `${needUi(r.step, r.lang)}${r.missing?.length ? ` · ${r.missing.slice(0, 3).join(', ')}` : ''}`)),
+      icon('mic'))));
+}
+
+// ---------- needs: any service, by voice --------------------------------
+
+function scriptLang(text) {
+  if (/[\u0900-\u097F]/.test(text)) return 'hi';
+  if (/[\u0C80-\u0CFF]/.test(text)) return 'kn';
+  return null;
+}
+
+function findServiceLocal(text) {
+  return (app.services ?? []).find((s) => (s.keywords ?? []).some((k) => k && String(text).toLowerCase().includes(String(k).toLowerCase())));
+}
+
+async function askNeed(text, lang) {
+  try {
+    const r = await fetch('/api/need', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang }), signal: AbortSignal.timeout(16000) });
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+
+function useLang(lang) {
+  if (!lang || lang === app.lang || !LANGS[lang]) return;
+  app.lang = lang;
+  if (app.state) app.state = { ...app.state, lang };
+  translateStatic();
+}
+
+function openNeed(n, { resume = false } = {}) {
+  useLang(n.lang);
+  app.mode = 'guide';
+  const docs = n.documents?.value_list ?? [];
+  app.guide = { lang: n.lang, service: n, doc: docs.length ? 0 : -1, need: true, resume };
+  show('guide');
+  renderGuide();
+  saveRecent({ id: n.id, title: n.name_text || n.name_en, lang: n.lang, step: 'stepInfo', missing: docs, need: n });
+  if (!resume) reply(needLines(n));
+}
+
+// Open the official site in a new tab, telling the Mahiti extension why:
+// the service, the step, and the non-sensitive profile fields to use.
+function openSite(n) {
+  const url = n.portal?.official_url;
+  if (!url) return;
+  let values = {};
+  try { values = JSON.parse(localStorage.getItem('mahiti.profile.v1') || '{}').values ?? {}; } catch { /* none */ }
+  const intent = { service: n.name_en, service_text: n.name_text, lang: n.lang, step: 'apply', documents: n.documents?.value_list ?? [], profile: values, at: Date.now() };
+  try { localStorage.setItem('mahiti.intent.v1', JSON.stringify(intent)); } catch { /* ignore */ }
+  window.postMessage({ type: 'mahiti-intent', intent }, location.origin);
+  const hash = `mahiti=${btoa(unescape(encodeURIComponent(JSON.stringify(intent))))}`;
+  window.open(`${url}#${hash}`, '_blank', 'noopener');
+  saveRecent({ id: n.id, title: n.name_text || n.name_en, lang: n.lang, step: 'stepSite', missing: n.documents?.value_list ?? [], need: n });
+}
+
+function needLater(n) {
+  saveRecent({ id: n.id, title: n.name_text || n.name_en, lang: n.lang, step: 'stepDocs', missing: n.documents?.value_list ?? [], need: n });
+  app.guide = { ...app.guide, done: true };
+  reply([needSay('saved', n.lang)]);
+}
+
+function resumeRecent(r) {
+  wakeAudio();
+  if (!r.need) return;
+  openNeed(r.need, { resume: true });
+  reply([needSay('resume', r.lang, { s: r.title, step: needUi(r.step, r.lang) })]);
+}
+
+function startClaim(lang) {
+  if (!app.guide) app.guide = { lang, service: null, doc: -1 };
+  app.mode = 'guide';
+  app.guide = { ...app.guide, claim: true, claimResult: null };
+  show('guide');
+  renderGuide();
+  reply([needSay('claimAsk', lang)]);
+}
+
+async function checkClaim(text) {
+  const lang = scriptLang(text) ?? app.lang;
+  app.guide = { ...app.guide, claim: false };
+  reply([needSay('wait', lang)]);
+  let r = null;
+  try { const res = await fetch('/api/claim', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang }), signal: AbortSignal.timeout(16000) }); r = res.ok ? await res.json() : null; } catch { /* offline */ }
+  if (!r) { reply([needSay('offline', lang)]); return; }
+  const head = needSay(r.verdict === 'yes' ? 'claimYes' : r.verdict === 'no' ? 'claimNo' : 'claimUnsure', lang);
+  app.guide = { ...app.guide, claimResult: { head, answer: r.answer, source: r.source } };
+  renderGuide();
+  reply([head, r.answer, ...(r.from === 'model' ? [needSay('confirm', lang)] : [])]);
 }
 
 // Real counts from this server only; hidden until there is something real.
@@ -207,12 +308,18 @@ function submit(text, confidence, { silentUser = false } = {}) {
   // A request Mahiti does not recognise: say "please wait", ask the model
   // which department it is, then carry on without asking the person.
   if (app.state.stage === 'ask_question' && !app.routing && String(text).trim().split(/\s+/).length >= 2
-      && ['generic', 'e_khata'].includes(classify(fixDomainWords(normalise(text))))) {
+      && (['generic', 'e_khata'].includes(classify(fixDomainWords(normalise(text)))) || /ಅರ್ಜಿ|ಹಾಕ|ಬೇಕು|apply|आवेदन|चाहिए|बनवा|योजना|ಯೋಜನೆ|ಗೃಹ|ಲಕ್ಷ್ಮಿ|scheme/i.test(text) && !/ಆಗಿಲ್ಲ|ಬಂದಿಲ್ಲ|ಸಿಕ್ಕಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ರಿಪೇರಿ|not |नहीं|records|ದಾಖಲೆಗಳು ಬೇಕು/i.test(text))) {
     app.routing = true;
-    reply([t(SAY, 'routeWait', app.lang)]);
-    fetch('/api/route', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, alts: app.lastAlts ?? [] }), signal: AbortSignal.timeout(7000) })
-      .then((res) => (res.ok ? res.json() : null)).catch(() => null)
-      .then((route) => { app.routing = false; finishSubmit(text, confidence, route); });
+    const lang = scriptLang(text) ?? app.lang;
+    reply([needSay('wait', lang)]);
+    askNeed(text, lang).then(async (need) => {
+      app.routing = false;
+      if (need?.kind === 'service') { openNeed(need); return; }
+      // Something stuck: carry on to the RTI, with the department found.
+      const route = need ? { caseId: classify(fixDomainWords(normalise(text))), department: { kn: need.department?.text, en: need.department?.en }, needs: [] }
+        : await fetch('/api/route', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, alts: app.lastAlts ?? [] }), signal: AbortSignal.timeout(7000) }).then((res) => (res.ok ? res.json() : null)).catch(() => null);
+      finishSubmit(text, confidence, route);
+    });
     return;
   }
   finishSubmit(text, confidence, null);
@@ -1002,6 +1109,21 @@ function guideSubmit(text) {
   if (!app.guide || !text) { reply([t(SAY, 'notHeard', app.lang)]); return; }
   $('gHeard').textContent = `${ui('you')} · “${text}”`;
   addMsg('user', text);
+  const n = app.guide.service;
+  if (app.guide.claim) { checkClaim(text); return; }
+  if (app.guide.resume) {
+    app.guide = { ...app.guide, resume: false };
+    if (isCommand(text, 'yes')) { reply(needLines(n)); return; }
+    if (isCommand(text, 'no')) { app.guide = { ...app.guide, done: true }; reply([needSay('saved', n.lang)]); return; }
+  }
+  if (n?.portal?.official_url && /ತೆರೆ|ತೆಗೆ|open|खोल|ಓಪನ್|ಹೌದು|हाँ|yes/i.test(text)) { openSite(n); return; }
+  if (n && /ಆಮೇಲೆ|ನಂತರ|later|बाद में|ದಾಖಲೆ ಇಲ್ಲ/i.test(text)) { needLater(n); return; }
+  if (!findServiceLocal(text) && !isCommand(text, 'yes') && !isCommand(text, 'ok') && !isCommand(text, 'back') && String(text).trim().split(/\s+/).length >= 2) {
+    const lang = scriptLang(text) ?? app.lang;
+    reply([needSay('wait', lang)]);
+    askNeed(text, lang).then((need) => (need ? openNeed(need) : reply([needSay('offline', lang)])));
+    return;
+  }
   const r = guideHandle(app.guide, text, app.services ?? []);
   app.guide = { ...r.state, done: r.effects.includes('docsDone') };
   renderGuide();
@@ -1029,6 +1151,17 @@ function renderGuide() {
   const docs = docsOf(s, l);
   const tick = () => { const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('class', 'tick'); sv.innerHTML = '<path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'; return sv; };
   const official = s.portal?.official_url;
+  const L = s.lang ?? l;
+  const srcTag = (f) => (!f ? '' : el('span', { class: 'g-src' }, f.from === 'model' || f.verified === false
+    ? `${needUi('fromModel', L)} · ${needUi('confirm', L)}`
+    : f.source && /^https?:/.test(f.source) ? el('a', { href: f.source, target: '_blank', rel: 'noopener' }, `${needUi(f.from === 'page' ? 'fromPage' : 'fromFile', L)} · ${new URL(f.source).hostname}`) : needUi('fromFile', L)));
+  if (s.department) {
+    $('gTitle').textContent = s.name_text || s.name_en;
+    $('gLine').textContent = s.name_en;
+    box.append(el('div', { class: 'g-cards' },
+      el('div', { class: 'g-card' }, el('span', { class: 'label' }, needUi('dept', L)), el('b', {}, s.department.text || s.department.en), srcTag(s.department)),
+      el('div', { class: `g-card${s.apply_alone === 'no' ? ' g-alone-no' : ''}` }, el('span', { class: 'label' }, needUi('alone', L)), el('b', {}, needUi(s.apply_alone, L)))));
+  }
   box.append(
     s.status ? el('div', { class: 'g-now' },
       el('span', { class: 'label' }, ui('rightNowLabel')),
@@ -1046,8 +1179,12 @@ function renderGuide() {
       s.documents?.verified === false ? el('p', { class: 'note unverified' }, ui('docsConfirm')) : '') : '',
     el('div', { class: 'g-actions' },
       s.form_url ? el('a', { class: 'btn primary', href: s.form_url, target: '_blank', rel: 'noopener' }, ui('fillWithMahiti')) : el('p', { class: 'note plain' }, ui('fillHint')),
-      official ? el('a', { class: 'btn', style: 'background:var(--slab);color:var(--slab-ink);box-shadow:none', href: official, target: '_blank', rel: 'noopener' }, ui('openOfficial')) : ''),
-    el('p', { class: 'fine' }, ui('guideNote')),
+      official ? el('button', { type: 'button', class: 'btn', style: 'background:var(--slab);color:var(--slab-ink);box-shadow:none', onclick: () => openSite(s) }, s.department ? `${needUi('open', L)} · ${new URL(official).hostname}` : ui('openOfficial')) : '',
+      s.department ? el('button', { type: 'button', class: 'btn', onclick: () => needLater(s) }, needUi('later', L)) : '',
+      el('button', { type: 'button', class: 'btn', onclick: () => startClaim(L) }, needUi('claim', L))),
+    app.guide.claimResult ? el('div', { class: 'claim-box' }, el('div', { class: 'verdict' }, app.guide.claimResult.head), el('p', {}, app.guide.claimResult.answer), app.guide.claimResult.source ? el('span', { class: 'g-src' }, `${needUi('sources', L)} · ${app.guide.claimResult.source}`) : el('span', { class: 'g-src' }, `${needUi('fromModel', L)} · ${needUi('confirm', L)}`)) : '',
+    s.sources?.length ? el('p', { class: 'fine' }, `${needUi('sources', L)}: ${s.sources.join(' · ')}`) : '',
+    el('p', { class: 'fine' }, s.department ? needUi('state', L) : ui('guideNote')),
   );
 }
 

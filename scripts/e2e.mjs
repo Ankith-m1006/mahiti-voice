@@ -457,6 +457,44 @@ for (const mode of ['differ', 'agree', 'off']) {
   await p.close();
 }
 
+// N. Demo profile -> any need by voice -> department, documents, can-apply-alone -> open site -> Recent -> resume.
+{
+  const p = await browser.newPage({ viewport: { width: 1280, height: 844 } });
+  p.errors = [];
+  p.on('pageerror', (e) => p.errors.push(String(e)));
+  const NEED = { id: 'need_gruha_lakshmi', kind: 'service', lang: 'kn', name_en: 'Gruha Lakshmi', name_text: 'ಗೃಹಲಕ್ಷ್ಮಿ ಯೋಜನೆ',
+    department: { text: 'ಮಹಿಳಾ ಮತ್ತು ಮಕ್ಕಳ ಅಭಿವೃದ್ಧಿ ಇಲಾಖೆ', en: 'Women and Child Development', from: 'model', verified: false, value: 'x' },
+    apply_alone: 'no', portal: { value: 'ಗ್ರಾಮ ಒನ್', where_kn: 'ಗ್ರಾಮ ಒನ್', official_url: 'https://sevasindhugs.karnataka.gov.in', from: 'model', verified: false },
+    fee: null, time: null, documents: { value: ['ಆಧಾರ್', 'ಪಡಿತರ ಚೀಟಿ'], value_kn: ['ಆಧಾರ್', 'ಪಡಿತರ ಚೀಟಿ'], value_list: ['ಆಧಾರ್', 'ಪಡಿತರ ಚೀಟಿ'], from: 'model', verified: false }, sources: [] };
+  let needCalls = 0;
+  await p.route('**/api/need', (r) => { needCalls += 1; r.fulfill({ contentType: 'application/json', body: JSON.stringify(NEED) }); });
+  await p.addInitScript(FAKE);
+  await p.goto(`${BASE}/profile/?browservoice`);
+  await p.click('#demoFill');
+  await p.waitForURL(/from=profile/, { timeout: 8000 });
+  await p.waitForTimeout(600);
+  ok(/Siddamma/.test(await p.evaluate(() => localStorage.getItem('mahiti.profile.v1'))), 'N demo profile made and went to the main app');
+  await p.evaluate(() => localStorage.removeItem('mahiti.recent.v1'));
+  await p.click('#rtiTile');
+  await p.waitForTimeout(600);
+  await say(p, 'ನನಗೆ ಗೃಹಲಕ್ಷ್ಮಿ ಅರ್ಜಿ ಹಾಕಬೇಕು', 1500);
+  const body = await p.textContent('#gBody');
+  ok(needCalls === 1 && /ಮಹಿಳಾ ಮತ್ತು ಮಕ್ಕಳ/.test(body) && /ಗ್ರಾಮ ಒನ್/.test(body), 'N need answered: department and cannot-apply-alone shown, never asked which department');
+  ok(/ಖಚಿತಪಡಿಸಿ/.test(body), 'N AI facts marked please confirm');
+  await shot(p, 'N-need');
+  const [tab] = await Promise.all([p.context().waitForEvent('page', { timeout: 5000 }).catch(() => null), p.click('#gBody button:has-text("sevasindhugs")')]);
+  ok(tab && /#mahiti=/.test(tab.url()), 'N website opened with the intent for the extension');
+  if (tab) await tab.close();
+  await p.goto(`${BASE}/?browservoice`);
+  await p.waitForTimeout(400);
+  ok(/ಗೃಹಲಕ್ಷ್ಮಿ/.test(await p.textContent('#recent')), 'N Recent shows the service with its step');
+  await p.click('#recent .recent-item');
+  await p.waitForTimeout(400);
+  ok(/ನಿಲ್ಲಿಸಿದ್ದೀರಿ/.test(await p.textContent('#log')), 'N resume: "you stopped here, did you get the documents?"');
+  ok(p.errors.length === 0, `N no console errors ${p.errors.join(' | ')}`);
+  await p.close();
+}
+
 await browser.close();
 console.log(fails.length ? `\n${fails.length} FAILED` : '\nALL PASSED');
 process.exit(fails.length ? 1 : 0);

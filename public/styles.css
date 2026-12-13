@@ -300,3 +300,14 @@ body.choosing .text-row, body.choosing #textToggle { display: none !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .orb-wrap.big .orb { transform: none !important; }
 }
+
+/* Recent: what the person started, on this device */
+.recent { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+.recent .label { margin-bottom: 2px; }
+.recent-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; background: var(--surface); box-shadow: var(--hair); border: 0; border-radius: 14px; padding: 12px 14px; font: 600 .95rem var(--body); color: var(--ink); cursor: pointer; min-height: 52px; }
+.recent-item small { display: block; font-weight: 500; color: var(--muted); font-size: .8rem; }
+.g-src { display: inline-block; margin-top: 4px; font-size: .72rem; color: var(--muted); }
+.g-src a { color: inherit; }
+.g-alone-no b { color: var(--late); }
+.claim-box { margin-top: 14px; background: var(--surface); box-shadow: var(--hair); border-radius: 16px; padding: 14px; }
+.claim-box .verdict { font: 700 1.1rem var(--body); }

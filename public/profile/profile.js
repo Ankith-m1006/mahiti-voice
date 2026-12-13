@@ -166,3 +166,26 @@ window.mahitiProfile.renderList = renderList;
 window.mahitiProfile.askNext = askNext;
 renderPeople();
 showOpen();
+
+
+// ---------- demo profile ----------
+// One tap makes a complete SAMPLE profile (clearly demo: sample Aadhaar
+// that passes the checksum, test bank numbers) and goes to the main app.
+export const DEMO_PROFILE = {
+  name: 'Siddamma (DEMO)', name_kn: 'ಸಿದ್ದಮ್ಮ (ಡೆಮೊ)', father_name: 'Ningappa', dob: '1958-06-01', gender: 'Female',
+  address: 'Hosahalli, Gubbi taluk, Tumakuru district', district: 'Tumakuru', taluk: 'Gubbi',
+  aadhaar: '999980187777', ration_card: 'DEMO-BPL-000123', annual_income: '60000',
+  bank_account: '123456784521', ifsc: 'SBIN0012345', mobile: '9845012345',
+};
+export const DEMO_PIN = '1234';
+$('demoFill').addEventListener('click', async () => {
+  const ids = (await vault.people()).filter((p) => p.label === 'ಸಿದ್ದಮ್ಮ (ಡೆಮೊ)').map((p) => p.id);
+  for (const id of ids) await vault.forget(id).catch(() => {});
+  await vault.create('ಸಿದ್ದಮ್ಮ (ಡೆಮೊ)', DEMO_PIN);
+  for (const [k, v] of Object.entries(DEMO_PROFILE)) await vault.put(k, v);
+  try {
+    localStorage.setItem('mahiti.profile.v1', JSON.stringify({ consent: true, demo: true, values: { name: DEMO_PROFILE.name, district: 'Tumakuru', taluk: 'Gubbi', income: 60000, gender: 'female', village: 'Hosahalli' } }));
+  } catch { /* ignore */ }
+  $('msg').textContent = 'ಡೆಮೊ ಪ್ರೊಫೈಲ್ ಸಿದ್ಧ (PIN 1234). ಮಾಹಿತಿಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ…';
+  setTimeout(() => { location.href = `/?from=profile${quiet ? '&browservoice' : ''}`; }, 700);
+});

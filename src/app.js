@@ -7,6 +7,7 @@ import { loadRules, sourceList, rootDir } from './rules.js';
 import { readFileSync } from 'node:fs';
 import { applicationPdf, appealPdf } from './pdf.js';
 import { improveDraft, llmEnabled, routeQuestion } from './llm.js';
+import { answerNeed, checkClaim, langOf } from './knowledge.js';
 import { buildDraft, buildAppeal, renderText, renderAppealText } from '../public/shared/drafter.js';
 import { transliterate, hasIndic } from '../extension/lib/formkit.js';
 import { recordStat, stats } from './stats.js';
@@ -47,6 +48,20 @@ export function createApp() {
   // Names and places in English letters for forms that want them.
   // Without a speech/translation key this is Mahiti's own transliteration;
   // full translation needs a key and otherwise returns the text unchanged.
+  // Any need -> service, department, can-apply-alone, documents, fee, days,
+  // official site (knowledge files, then the official page, then the model).
+  app.post('/api/need', async (req, res) => {
+    const text = String(req.body?.text ?? '').slice(0, 500);
+    const out = await answerNeed(text, { lang: req.body?.lang || langOf(text) });
+    if (!out) return res.status(503).json({ error: 'knowledge unavailable' });
+    res.json(out);
+  });
+  app.post('/api/claim', async (req, res) => {
+    const out = await checkClaim(String(req.body?.text ?? '').slice(0, 500), { lang: req.body?.lang });
+    if (!out) return res.status(503).json({ error: 'unavailable' });
+    res.json(out);
+  });
+
   // Which department handles what the person said (the model; see llm.js).
   app.post('/api/route', async (req, res) => {
     const text = String(req.body?.text ?? '').slice(0, 600);
