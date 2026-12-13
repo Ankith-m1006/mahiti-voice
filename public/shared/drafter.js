@@ -5,6 +5,7 @@
 import { CASES, OFFICES, detectCase } from './cases.js';
 import { containsAny, normalise, placeKind, isBengaluru, townOf } from './lexicon.js';
 import { LANGS } from './i18n.js';
+import { transliterate, hasIndic } from '../../extension/lib/formkit.js';
 
 // ---- rules access -------------------------------------------------------
 
@@ -96,6 +97,35 @@ export function formatDate(iso, lang) {
   }
 }
 
+// ---- the user's own words in English letters ------------------------------
+// For the English column of the form: names and places are transliterated
+// (never translated); a few common words get their English form.
+
+const KN_MONTHS = { 'ಜನವರಿ': 'January', 'ಫೆಬ್ರವರಿ': 'February', 'ಫೆಬ್ರುವರಿ': 'February', 'ಮಾರ್ಚ್': 'March', 'ಏಪ್ರಿಲ್': 'April', 'ಮೇ': 'May', 'ಜೂನ್': 'June', 'ಜುಲೈ': 'July', 'ಆಗಸ್ಟ್': 'August', 'ಸೆಪ್ಟೆಂಬರ್': 'September', 'ಅಕ್ಟೋಬರ್': 'October', 'ನವೆಂಬರ್': 'November', 'ಡಿಸೆಂಬರ್': 'December',
+  'जनवरी': 'January', 'फ़रवरी': 'February', 'फरवरी': 'February', 'मार्च': 'March', 'अप्रैल': 'April', 'मई': 'May', 'जून': 'June', 'जुलाई': 'July', 'अगस्त': 'August', 'सितंबर': 'September', 'अक्टूबर': 'October', 'नवंबर': 'November', 'दिसंबर': 'December' };
+const WORDS = [[/(ವಾರ್ಡ್|ವಾರ್ಡು|वार्ड)/g, 'Ward'], [/(ತಾಲ್ಲೂಕು|ತಾಲೂಕು|तालुक|तालुका)/g, 'taluk'], [/(ಗ್ರಾಮ|गाँव|गांव|ग्राम)/g, 'village'], [/(ಜಿಲ್ಲೆ|जिला|ज़िला)/g, 'district']];
+
+export function latin(text, kind = 'text') {
+  let t = normalise(text);
+  if (!t || !hasIndic(t)) return t;
+  if (kind === 'period') {
+    const since = /(ರಿಂದ|ಇಂದ|ನಿಂದ|से)\s*$/.test(t);
+    t = t.replace(/\s*(ರಿಂದ|ಇಂದ|ನಿಂದ|से)\s*$/, '');
+    for (const [k, v] of Object.entries(KN_MONTHS)) t = t.split(k).join(v);
+    t = transliterate(t);
+    return since ? `Since ${t}` : t;
+  }
+  if (kind === 'place' || kind === 'address') for (const [re, v] of WORDS) t = t.replace(re, v);
+  return transliterate(t);
+}
+
+// The value to print in a given language column.
+export function said(draft, field, lang) {
+  const v = field === 'name' || field === 'address' ? draft.applicant?.[field] : draft[field];
+  if (lang !== 'en' || draft.lang === 'en') return v;
+  return draft.latin?.[field] ?? latin(v, field);
+}
+
 // ---- understanding the request ------------------------------------------
 
 export function classify(question) {
@@ -160,6 +190,7 @@ export function buildDraft(answers, rules) {
   const place = normalise(answers.place);
   const officeKey = answers.officeKey ?? officeOptions(caseId, place)[0];
   const vars = officeVars({ place, office: normalise(answers.officeText) || '', q: question });
+  const varsFor = (l) => (l === 'en' && lang !== 'en' ? { ...vars, place: latin(place, 'place'), office: latin(vars.office) } : vars);
 
   const by = (obj) => Object.fromEntries(langs.map((l) => [l, fill(obj[l] ?? obj.en, vars)]));
 
@@ -179,7 +210,11 @@ export function buildDraft(answers, rules) {
     langs,
     caseId,
     question,
-    office: Object.fromEntries(langs.map((l) => [l, officeName(officeKey, l, vars)])),
+    office: Object.fromEntries(langs.map((l) => [l, officeName(officeKey, l, varsFor(l))])),
+    latin: lang === 'en' ? null : {
+      name: latin(answers.name, 'name'), address: latin(answers.address, 'address'),
+      place: latin(place, 'place'), period: latin(answers.period, 'period'),
+    },
     officeKey,
     officeFact: OFFICES[officeKey]?.fact ?? null,
     // Office names are not yet checked against an official list; the UI
@@ -301,13 +336,13 @@ export function renderText(draft, lang = 'en') {
   lines.push(L.title, '');
   lines.push(`${L.to}:`, draft.office[lang] ?? draft.office.en, '');
   lines.push(`${L.subject}: ${draft.subject[lang] ?? draft.subject.en}`, '');
-  lines.push(`1. ${L.name}: ${draft.applicant.name || '________'}`);
-  lines.push(`2. ${L.address}: ${draft.applicant.address || '________'}`);
-  lines.push(`3. ${L.info} (${L.place}: ${draft.place || '________'}):`);
+  lines.push(`1. ${L.name}: ${said(draft, 'name', lang) || '________'}`);
+  lines.push(`2. ${L.address}: ${said(draft, 'address', lang) || '________'}`);
+  lines.push(`3. ${L.info} (${L.place}: ${said(draft, 'place', lang) || '________'}):`);
   draft.points.forEach((p, i) => {
     lines.push(`   ${i + 1}) ${p.text[lang] ?? p.text.en}${p.edited && lang === 'en' && draft.lang !== 'en' ? ` ${L.asSpoken}` : ''}`);
   });
-  lines.push(`4. ${L.period}: ${draft.period || '________'}`);
+  lines.push(`4. ${L.period}: ${said(draft, 'period', lang) || '________'}`);
   lines.push(`5. ${L.pio}: ${draft.office[lang] ?? draft.office.en}`);
   lines.push(`6. ${feeLine(draft, lang)}`);
   lines.push('', L.citizen, L.delivery, '');
@@ -372,7 +407,7 @@ export function buildAppeal(draft, filedOn = draft.createdOn) {
     // A gram panchayat's First Appellate Authority is the Executive
     // Officer of the taluk panchayat (rules/authorities-karnataka.json).
     const to = draft.officeKey === 'gram_panchayat'
-      ? fill(A.toGp, { place: draft.place })
+      ? fill(A.toGp, { place: said(draft, 'place', l) })
       : fill(A.to, { ...v, office: officeOnly });
     body[l] = {
       title: A.title,
@@ -392,7 +427,7 @@ export function renderAppealText(appeal, lang = 'en') {
   const b = appeal.body[lang] ?? appeal.body.en;
   const d = appeal.draft;
   const L = labels(lang);
-  const lines = [b.title, '', b.to, '', `${L.name}: ${d.applicant.name || '________'}`, `${L.address}: ${d.applicant.address || '________'}`, '', b.facts, '', b.sought];
+  const lines = [b.title, '', b.to, '', `${L.name}: ${said(d, 'name', lang) || '________'}`, `${L.address}: ${said(d, 'address', lang) || '________'}`, '', b.facts, '', b.sought];
   d.points.forEach((p, i) => lines.push(`   ${i + 1}) ${p.text[lang] ?? p.text.en}`));
   lines.push('', b.prayer, '', b.attached, '', `${L.date}: ________`, `${L.sign}: ________`);
   if (b.portal) lines.push('', b.portal);

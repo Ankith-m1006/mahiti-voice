@@ -8,7 +8,7 @@ import PDFDocument from 'pdfkit';
 import { join } from 'node:path';
 import { rootDir } from './rules.js';
 import {
-  labels, feeLine, formatDate, appealLabels, factValue,
+  labels, feeLine, formatDate, appealLabels, factValue, said,
 } from '../public/shared/drafter.js';
 
 const FONT_DIR = join(rootDir, 'public', 'fonts');
@@ -153,24 +153,24 @@ export async function applicationPdf(draft, rules) {
   tb.rule();
 
   // Field order follows Karnataka Form-A.
-  const field = (n, labelKey, value) => tb.row(langs.map((l, i) => `${n}. ${L[i][labelKey]}: ${value || '________________'}`), { size: 10 });
-  field(1, 'name', draft.applicant.name);
-  field(2, 'address', draft.applicant.address);
+  const field = (n, labelKey, key) => tb.row(langs.map((l, i) => `${n}. ${L[i][labelKey]}: ${said(draft, key, l) || '________________'}`), { size: 10 });
+  field(1, 'name', 'name');
+  field(2, 'address', 'address');
   tb.row(langs.map((l, i) => `3. ${L[i].info}:`), { bold: true, size: 10, after: 2 });
-  tb.row(langs.map((l, i) => `    ${L[i].place}: ${draft.place || '________________'}`), { size: 10, after: 3 });
+  tb.row(langs.map((l, i) => `    ${L[i].place}: ${said(draft, 'place', l) || '________________'}`), { size: 10, after: 3 });
   draft.points.forEach((p, k) => {
     tb.row(langs.map((l, i) => {
       const note = p.edited && l === 'en' && draft.lang !== 'en' ? ` ${L[i].asSpoken}` : '';
       return `    ${k + 1}) ${(p.text[l] ?? p.text.en)}${note}`;
     }), { size: 9.5, after: 3 });
   });
-  field(4, 'period', draft.period);
+  field(4, 'period', 'period');
   tb.row(langs.map((l, i) => `5. ${L[i].pio}: ${draft.office[l] ?? draft.office.en}`), { size: 10 });
   tb.row(langs.map((l) => `6. ${feeLine(draft, l)}`), { size: 10, after: 8 });
   tb.row(langs.map((l, i) => `${L[i].citizen} ${L[i].delivery}`), { size: 10, after: 12 });
   tb.row(langs.map((l, i) => `${L[i].date}: ${formatDate(draft.createdOn, l)}`), { size: 10, after: 20 });
   tb.row(langs.map((l, i) => `${L[i].sign}: ______________________`), { size: 10, after: 4 });
-  tb.row(langs.map(() => draft.applicant.name || ''), { size: 10 });
+  tb.row(langs.map((l) => said(draft, 'name', l) || ''), { size: 10 });
 
   // Page 2: filing notes, each from the rules files with its source.
   doc.addPage();
@@ -230,8 +230,8 @@ export async function appealPdf(appeal, rules) {
   tb.row(B.map((b) => b.title), { bold: true, size: 12.5, after: 8 });
   tb.rule();
   tb.row(B.map((b) => b.to), { size: 10.5, after: 8 });
-  tb.row(langs.map((l, i) => `${L[i].name}: ${draft.applicant.name || '________________'}`), { size: 10 });
-  tb.row(langs.map((l, i) => `${L[i].address}: ${draft.applicant.address || '________________'}`), { size: 10, after: 8 });
+  tb.row(langs.map((l, i) => `${L[i].name}: ${said(draft, 'name', l) || '________________'}`), { size: 10 });
+  tb.row(langs.map((l, i) => `${L[i].address}: ${said(draft, 'address', l) || '________________'}`), { size: 10, after: 8 });
   tb.row(B.map((b) => b.facts), { size: 10, after: 8 });
   tb.row(B.map((b) => b.sought), { bold: true, size: 10, after: 3 });
   draft.points.forEach((p, k) => tb.row(langs.map((l) => `    ${k + 1}) ${p.text[l] ?? p.text.en}`), { size: 10, after: 4 }));

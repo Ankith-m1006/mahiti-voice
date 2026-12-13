@@ -118,3 +118,14 @@ test('gram panchayat First Appeal goes to the EO, Taluk Panchayat, asks for free
   assert.match(a.body.en.second, /within 90 days/);
   assert.match(renderAppealText(a, 'kn'), /rtisecondappeal/);
 });
+
+test('the English column carries the user\'s words in English letters', async () => {
+  const { renderText } = await import('../public/shared/drafter.js');
+  const d = buildDraft({ ...base, question: 'ರಸ್ತೆ ದುರಸ್ತಿ ದಾಖಲೆ ಬೇಕು', place: 'ವಾರ್ಡ್ 14, ತುಮಕೂರು', period: 'ಮಾರ್ಚ್ 2026 ರಿಂದ', name: 'ಸಿದ್ದಮ್ಮ', address: 'ಗುಬ್ಬಿ ರಸ್ತೆ, ತುಮಕೂರು', lang: 'kn' }, rules);
+  const en = renderText(d, 'en');
+  assert.match(en, /Full name of applicant: Siddamma/);
+  assert.match(en, /Place: Ward 14, Tumakuru/);
+  assert.match(en, /Since March 2026/);
+  assert.doesNotMatch(en, /[ಀ-೿]/);
+  assert.match(renderText(d, 'kn'), /ಸಿದ್ದಮ್ಮ/);
+});

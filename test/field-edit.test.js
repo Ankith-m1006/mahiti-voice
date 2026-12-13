@@ -33,7 +33,9 @@ test('ward change mid-review keeps the points and the point being read', () => {
   assert.equal(r.state.reviewIndex, 1);
   assert.equal(r.state.data.place, 'ವಾರ್ಡ್ 14, ತುಮಕೂರು');
   assert.equal(r.state.draft.place, 'ವಾರ್ಡ್ 14, ತುಮಕೂರು');
-  assert.match(r.state.draft.office.en, /Tumakuru City Corporation, ವಾರ್ಡ್ 14/);
+  assert.match(r.state.draft.office.en, /Tumakuru City Corporation, Ward 14/);
+  assert.match(r.state.draft.office.kn, /ತುಮಕೂರು ಮಹಾನಗರ ಪಾಲಿಕೆ, ವಾರ್ಡ್ 14/);
+  assert.equal(r.state.draft.latin.place, 'Ward 14, Tumakuru');
   assert.deepEqual(r.state.draft.points, pointsBefore);
   assert.match(r.state.data.question, /ವಾರ್ಡ್ 14/);
   assert.ok(r.effects.includes('fieldChanged'));
