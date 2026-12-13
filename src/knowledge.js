@@ -252,8 +252,22 @@ export function shapeService(j, known, lang, pageUrl) {
 const answerCache = new Map();
 
 // Facts the file gives are used as they are, not as the model retells them.
+const DEPT_KN = {
+  'Revenue Department': 'ಕಂದಾಯ ಇಲಾಖೆ', 'Revenue Department - Bhoomi': 'ಕಂದಾಯ ಇಲಾಖೆ (ಭೂಮಿ)', 'Revenue Department - Bhoomi / Survey Settlement and Land Records': 'ಕಂದಾಯ ಇಲಾಖೆ (ಭೂಮಿ, ಭೂ ದಾಖಲೆಗಳು)',
+  'Directorate of Social Security and Pensions (Revenue)': 'ಸಾಮಾಜಿಕ ಭದ್ರತೆ ಮತ್ತು ಪಿಂಚಣಿ ನಿರ್ದೇಶನಾಲಯ (ಕಂದಾಯ)', 'Food, Civil Supplies and Consumer Affairs': 'ಆಹಾರ, ನಾಗರಿಕ ಸರಬರಾಜು ಮತ್ತು ಗ್ರಾಹಕ ವ್ಯವಹಾರಗಳ ಇಲಾಖೆ',
+  'Women and Child Development': 'ಮಹಿಳಾ ಮತ್ತು ಮಕ್ಕಳ ಅಭಿವೃದ್ಧಿ ಇಲಾಖೆ', 'Rural Development and Panchayat Raj Department': 'ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಮತ್ತು ಪಂಚಾಯತ್ ರಾಜ್ ಇಲಾಖೆ',
+  'Greater Bengaluru Authority (formerly BBMP) - Revenue': 'ಗ್ರೇಟರ್ ಬೆಂಗಳೂರು ಪ್ರಾಧಿಕಾರ (ಹಿಂದಿನ ಬಿಬಿಎಂಪಿ), ಕಂದಾಯ ವಿಭಾಗ', 'Energy Department / ESCOMs (BESCOM etc.)': 'ಇಂಧನ ಇಲಾಖೆ / ವಿದ್ಯುತ್ ಸರಬರಾಜು ಕಂಪನಿಗಳು',
+  'Skill Development, Entrepreneurship and Livelihood Department': 'ಕೌಶಲ್ಯಾಭಿವೃದ್ಧಿ, ಉದ್ಯಮಶೀಲತೆ ಮತ್ತು ಜೀವನೋಪಾಯ ಇಲಾಖೆ', 'Transport Department (KSRTC, BMTC, KKRTC, NWKRTC)': 'ಸಾರಿಗೆ ಇಲಾಖೆ (ಕೆಎಸ್‌ಆರ್‌ಟಿಸಿ, ಬಿಎಂಟಿಸಿ)',
+  'Karnataka Building and Other Construction Workers Welfare Board (Labour Department)': 'ಕರ್ನಾಟಕ ಕಟ್ಟಡ ಕಾರ್ಮಿಕರ ಕಲ್ಯಾಣ ಮಂಡಳಿ (ಕಾರ್ಮಿಕ ಇಲಾಖೆ)',
+};
+
 function applyFile(out, known, seva, lang) {
   if (known?._catalogue) {
+    // The department exactly as the file names it, the same every time.
+    if (out.department && known.department) {
+      const name = lang === 'kn' ? (DEPT_KN[known.department] ?? known.department) : known.department;
+      out.department.text = name; out.department.value = name; out.department.value_kn = name; out.department.value_hi = name; out.department.en = known.department;
+    }
     const w = known.who_can_apply_online;
     out.apply_alone = w === 'operator_only' ? 'no' : w === 'self' || w === 'both' ? 'yes' : out.apply_alone;
     const url = okUrl(known.apply_url) || okUrl(known.official_url);
@@ -305,7 +319,9 @@ export async function answerNeed(text, { lang = null, place = '', fetchImpl } = 
   const page = url0 ? pageNow(url0) : null;
   const j = await askModel(needPrompt(t, L, cands, seva, clip(place, 160), page, url0), { fetchImpl });
   if (!j) return offlineAnswer(t, L, cands[0]);
-  const known = cands.find((e) => e.id === j.chosen_id) ?? null;
+  // The best file match is used even if the model names none, so the same
+  // question always gets the same department and link.
+  const known = cands.find((e) => e.id === j.chosen_id) ?? (cands[0] && !seva.some((e) => e.seva_sindhu_id === Number(j.seva_sindhu_id)) ? cands[0] : null);
   const sv = !known ? seva.find((e) => e.seva_sindhu_id === Number(j.seva_sindhu_id)) ?? null : null;
   const out = applyFile(shapeService(j, known, L, page ? url0 : ''), known, sv, L);
   // "How much money?" Amounts (pension, scheme money) are not in the files.

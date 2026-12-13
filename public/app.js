@@ -315,7 +315,8 @@ function readyAnswer(yes) {
 // In the demo journey, the service's site is our DEMO form (no live site).
 const DEMO_SITES = { income_certificate: '/demo/income-certificate.html' };
 function openSite(n, { sameTab = false } = {}) {
-  const demoUrl = (demoOn() || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) && DEMO_SITES[n.id] ? `${location.origin}${DEMO_SITES[n.id]}${location.search.includes('browservoice') ? '?browservoice' : ''}` : null;
+  const demoKey = DEMO_SITES[n.id] ? n.id : /income|ಆದಾಯ|आय/i.test(`${n.id} ${n.name_en} ${n.name_text}`) ? 'income_certificate' : null;
+  const demoUrl = (demoOn() || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) && demoKey ? `${location.origin}${DEMO_SITES[demoKey]}${location.search.includes('browservoice') ? '?browservoice' : ''}` : null;
   const url = demoUrl ?? n.portal?.official_url;
   if (!url) return;
   let values = {};
