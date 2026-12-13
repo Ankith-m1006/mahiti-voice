@@ -11,7 +11,7 @@ import { SAY, t } from './i18n.js';
 import { CASES } from './cases.js';
 import { isCommand, pickCommand, detectLanguageSwitch, normalise, wordCount } from './lexicon.js';
 import {
-  classify, officeOptions, officeShort, buildDraft, editPoint, removePoint, addPoint, formatDate,
+  classify, officeOptions, officeShort, buildDraft, editPoint, removePoint, addPoint, formatDate, checkDraft,
 } from './drafter.js';
 
 const LOW_CONFIDENCE = 0.45;
@@ -63,8 +63,8 @@ export function promptFor(state) {
     case 'ask_place': return [s(state, (CASES[d.caseId] ?? CASES.generic).askPlace)];
     case 'confirm_place': return [s(state, 'confirmPlace', { place: d.place })];
     case 'choose_office': return [s(state, 'chooseOffice', {
-      a: officeShort(state.options[0], state.lang, { office: d.officeText }),
-      b: officeShort(state.options[1], state.lang, { office: d.officeText }),
+      a: officeShort(state.options[0], state.lang, { office: d.officeText, place: d.place }),
+      b: officeShort(state.options[1], state.lang, { office: d.officeText, place: d.place }),
     })];
     case 'ask_period': return [s(state, 'askPeriod')];
     case 'ask_name': return [s(state, 'askName')];
@@ -231,7 +231,7 @@ function step(state, text, ctx) {
     }
 
     case 'review':
-      return review(state, text);
+      return review(state, text, ctx);
 
     case 'final':
       return { state, say: [finalLine(state)], effects: ['final'] };
@@ -241,7 +241,7 @@ function step(state, text, ctx) {
   }
 }
 
-function review(state, text) {
+function review(state, text, ctx = {}) {
   const i = state.reviewIndex;
   if (state.reviewMode === 'change') {
     const draft = editPoint(state.draft, i, text);
@@ -258,6 +258,13 @@ function review(state, text) {
   const cmd = pickCommand(text, ['done', 'remove', 'change', 'add', 'ok']);
   switch (cmd) {
     case 'done': {
+      // Warn once (Rule 14 and friends), never block.
+      const warnings = checkDraft(state.draft, ctx.rules);
+      if (warnings.length && !state.warned) {
+        const next = { ...state, warned: true };
+        const say = [s(state, 'warnIntro', { n: warnings.length }), ...warnings.map((w) => s(state, `warn_${w.code}`, w.vars)), s(state, 'warnDoneAgain')];
+        return { state: next, say, effects: ['warnings'], warnings };
+      }
       const next = advance(state, { stage: 'final' });
       return { state: next, say: [finalLine(next)], effects: ['final'] };
     }

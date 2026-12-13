@@ -37,7 +37,7 @@ async function boot() {
   } catch {
     app.rules = null;
   }
-  $('modeNote').textContent = app.llm ? `${t(UI, 'aiOn', 'en')}.` : `${t(UI, 'aiOff', 'en')}. ${SR ? '' : t(UI, 'noMic', 'en')}`;
+  setModeNote();
 
   document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => begin(b.dataset.lang)));
   $('homeBtn').addEventListener('click', () => show('lang'));
@@ -65,8 +65,13 @@ function show(name) {
   window.scrollTo({ top: 0 });
 }
 
+function setModeNote() {
+  $('modeNote').textContent = `${ui('modeNote')}${SR ? '' : ` ${ui('noMic')}`}`;
+}
+
 function translateStatic() {
   document.documentElement.lang = app.lang;
+  setModeNote();
   $('langBtn').textContent = LANGS[app.lang].label;
   document.querySelectorAll('[data-ui]').forEach((el) => { el.textContent = ui(el.dataset.ui); });
   $('textInput').placeholder = ui('typeHere');
@@ -172,7 +177,7 @@ function speak(lines, done) {
     u.rate = 0.95;
     if (i === lines.length - 1) {
       u.onend = () => { app.speaking = false; setStatus(); done?.(); };
-      u.onerror = () => { app.speaking = false; setStatus(); };
+      u.onerror = () => { app.speaking = false; setStatus(); done?.(); };
     }
     speechSynthesis.speak(u);
   });
@@ -352,6 +357,7 @@ function renderDraft() {
       el('div', {}, el('dt', {}, ui('infoSought')), el('dd', {}, points)),
       el('div', {}, el('dt', {}, ui('fee')), el('dd', {}, feeText(d, l)))),
     d.officeVerified ? '' : el('p', { class: 'warn-box' }, ui('officeCheck')),
+    s.stage === 'review' ? el('p', { class: 'check-note' }, ui('checkNote')) : '',
   );
 
   if (s.stage === 'review') {
@@ -399,7 +405,7 @@ function sourcesBlock(d) {
     el('summary', {}, ui('sources')),
     el('ul', {}, list.map((x) => el('li', {},
       `${x.text} `, el('span', {}, `(${x.law}) `),
-      x.verified ? '' : el('span', { class: 'unverified' }, '[not yet verified] '),
+      x.verified ? '' : el('span', { class: 'unverified' }, `[${ui('notVerified')}] `),
       el('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.url)))));
 }
 
@@ -487,7 +493,7 @@ function renderRequests() {
       el('h3', {}, d.subject[l] ?? d.subject.en),
       el('div', { class: 'meta' },
         `${ui('filedOn')}: ${formatDate(item.savedOn, app.lang)} · ${ui('replyDue')}: ${d.dueDate ? formatDate(d.dueDate, app.lang) : '-'} · `,
-        el('span', { class: `count${late ? ' late' : ''}` }, late ? ui('overdue') : ui('daysLeft', { n: left }))),
+        left === null ? '' : el('span', { class: `count${late ? ' late' : ''}` }, late ? ui('overdue') : ui('daysLeft', { n: left }))),
       el('div', { class: 'row' },
         el('button', { type: 'button', class: 'chip', onclick: () => downloadPdf('/api/pdf', { draft: d }, `RTI-${d.createdOn}.pdf`) }, ui('downloadPdf')),
         el('button', { type: 'button', class: late ? 'solid accent' : 'chip', onclick: () => showAppeal(item) }, ui('noReply')),

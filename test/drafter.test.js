@@ -104,3 +104,17 @@ test('date helpers', () => {
   assert.equal(formatDate('2026-12-27', 'en'), '27 December 2026');
   assert.match(formatDate('2026-12-27', 'kn'), /ಡಿಸೆಂಬರ್/);
 });
+
+test('gram panchayat First Appeal goes to the EO, Taluk Panchayat, asks for free supply and points to the portal', () => {
+  const d = buildDraft({ ...base, question: 'The road in our village is broken', place: 'Hosahalli village, Magadi taluk', lang: 'kn' }, rules);
+  assert.equal(d.officeKey, 'gram_panchayat');
+  const a = buildAppeal(d, '2026-11-01');
+  assert.match(a.body.en.to, /Executive Officer, Taluk Panchayat/);
+  assert.match(a.body.kn.to, /ಕಾರ್ಯನಿರ್ವಾಹಕ ಅಧಿಕಾರಿ, ತಾಲ್ಲೂಕು ಪಂಚಾಯಿತಿ/);
+  assert.match(a.body.en.prayer, /free of cost, under Section 7\(6\)/);
+  assert.doesNotMatch(a.body.en.prayer, /delay/);
+  assert.doesNotMatch(a.body.kn.prayer, /ವಿಳಂಬ/);
+  assert.match(a.body.en.portal, /rtionline\.karnataka\.gov\.in/);
+  assert.match(a.body.en.second, /within 90 days/);
+  assert.match(renderAppealText(a, 'kn'), /rtisecondappeal/);
+});

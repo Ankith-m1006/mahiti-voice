@@ -168,6 +168,36 @@ export const SAY = {
   },
   wentBack: { en: 'Going back.', kn: 'ಹಿಂದಿನ ಪ್ರಶ್ನೆಗೆ ಹೋಗೋಣ.', hi: 'पिछले सवाल पर चलते हैं।' },
   langSwitched: { en: 'Switched to English.', kn: 'ಕನ್ನಡಕ್ಕೆ ಬದಲಾಯಿಸಲಾಗಿದೆ.', hi: 'हिन्दी में बदल दिया।' },
+  warnIntro: {
+    en: 'Before the PDF, please check this.',
+    kn: 'ಪಿಡಿಎಫ್ ಮಾಡುವ ಮೊದಲು ಇದನ್ನು ಪರಿಶೀಲಿಸಿ.',
+    hi: 'पीडीएफ़ से पहले यह जाँच लें।',
+  },
+  warn_tooLong: {
+    en: 'Rule 14: an RTI should stay under {max} words. This one has {n}. Remove a point, or say done to keep it.',
+    kn: 'ನಿಯಮ 14: ಅರ್ಜಿ {max} ಪದಗಳ ಒಳಗಿರಬೇಕು. ಇದರಲ್ಲಿ {n} ಪದಗಳಿವೆ. ಒಂದು ಅಂಶ ತೆಗೆಯಿರಿ, ಅಥವಾ ಹಾಗೇ ಇರಲಿ ಎಂದರೆ ಮುಗಿಯಿತು ಎನ್ನಿ.',
+    hi: 'नियम 14: आरटीआई {max} शब्दों के अंदर होनी चाहिए। इसमें {n} शब्द हैं। कोई बिंदु हटाइए, या ऐसे ही रखने के लिए हो गया बोलिए।',
+  },
+  warn_twoSubjects: {
+    en: 'Rule 14: one RTI should have one subject. A point you added is about something else; file it as a separate RTI.',
+    kn: 'ನಿಯಮ 14: ಒಂದು ಅರ್ಜಿಗೆ ಒಂದೇ ವಿಷಯ. ನೀವು ಸೇರಿಸಿದ ಅಂಶ ಬೇರೆ ವಿಷಯದ್ದು; ಅದನ್ನು ಬೇರೆ ಅರ್ಜಿಯಾಗಿ ಹಾಕಿ.',
+    hi: 'नियम 14: एक आरटीआई में एक ही विषय हो। आपका जोड़ा बिंदु दूसरे विषय का है; उसे अलग आरटीआई में डालें।',
+  },
+  warn_whyQuestion: {
+    en: 'A "why" question is not information under section 2(f). Ask for the records, like the file notings or the order.',
+    kn: '"ಯಾಕೆ" ಎಂಬ ಪ್ರಶ್ನೆ ಪ್ರಕರಣ 2(ಎಫ್) ಪ್ರಕಾರ ಮಾಹಿತಿ ಅಲ್ಲ. ಕಡತ ಟಿಪ್ಪಣಿ ಅಥವಾ ಆದೇಶದಂತಹ ದಾಖಲೆಗಳನ್ನು ಕೇಳಿ.',
+    hi: '"क्यों" वाला सवाल धारा 2(एफ़) में सूचना नहीं है। फ़ाइल नोटिंग या आदेश जैसे रिकॉर्ड माँगिए।',
+  },
+  warn_centralBody: {
+    en: 'This looks like a central government office. The Karnataka portal returns those without refunding the fee; use rtionline.gov.in instead.',
+    kn: 'ಇದು ಕೇಂದ್ರ ಸರ್ಕಾರದ ಕಚೇರಿಯಂತೆ ಕಾಣುತ್ತದೆ. ಕರ್ನಾಟಕ ಪೋರ್ಟಲ್ ಅಂತಹ ಅರ್ಜಿಗಳನ್ನು ಶುಲ್ಕ ಮರುಪಾವತಿ ಇಲ್ಲದೆ ಹಿಂದಿರುಗಿಸುತ್ತದೆ; rtionline.gov.in ಬಳಸಿ.',
+    hi: 'यह केंद्र सरकार का दफ़्तर लगता है। कर्नाटक पोर्टल ऐसे आवेदन बिना शुल्क लौटाए वापस कर देता है; rtionline.gov.in इस्तेमाल करें।',
+  },
+  warnDoneAgain: {
+    en: 'Say done again to make the PDF anyway.',
+    kn: 'ಹಾಗೇ ಪಿಡಿಎಫ್ ಬೇಕಿದ್ದರೆ ಮತ್ತೆ ಮುಗಿಯಿತು ಎನ್ನಿ.',
+    hi: 'फिर भी पीडीएफ़ चाहिए तो दोबारा हो गया बोलिए।',
+  },
   appealIntro: {
     en: 'Here is your First Appeal. It goes to the First Appellate Authority. You can file it until {date}.',
     kn: 'ಇದು ನಿಮ್ಮ ಪ್ರಥಮ ಮೇಲ್ಮನವಿ. ಇದು ಪ್ರಥಮ ಮೇಲ್ಮನವಿ ಪ್ರಾಧಿಕಾರಿಗೆ ಹೋಗುತ್ತದೆ; {date} ರವರೆಗೆ ಸಲ್ಲಿಸಬಹುದು.',
@@ -249,6 +279,12 @@ export const UI = {
   sources: { en: 'Legal sources', kn: 'ಕಾನೂನು ಆಧಾರಗಳು', hi: 'क़ानूनी स्रोत' },
   aiOn: { en: 'Smart drafting on', kn: 'ಸ್ಮಾರ್ಟ್ ಕರಡು ಚಾಲೂ', hi: 'स्मार्ट ड्राफ़्ट चालू' },
   aiOff: { en: 'Offline drafting (no key needed)', kn: 'ಕೀ ಇಲ್ಲದ ಕರಡು', hi: 'बिना की के ड्राफ़्ट' },
+  modeNote: {
+    en: 'Speak in Kannada, Hindi or English. Mahiti never files for you.',
+    kn: 'ಕನ್ನಡ, ಹಿಂದಿ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತನಾಡಿ. ಮಾಹಿತಿ ನಿಮ್ಮ ಪರವಾಗಿ ಏನನ್ನೂ ಸಲ್ಲಿಸುವುದಿಲ್ಲ.',
+    hi: 'कन्नड़, हिन्दी या अंग्रेज़ी में बोलिए। माहिती आपकी ओर से कुछ भी जमा नहीं करता।',
+  },
+  notVerified: { en: 'not yet verified', kn: 'ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ', hi: 'अभी जाँचा नहीं गया' },
   bplYes: { en: 'BPL card holder: fee exemption requested', kn: 'ಬಿಪಿಎಲ್ ಕಾರ್ಡ್‌ದಾರರು: ಶುಲ್ಕ ವಿನಾಯಿತಿ ಕೋರಲಾಗಿದೆ', hi: 'बीपीएल कार्ड धारक: शुल्क छूट माँगी गई' },
 };
 

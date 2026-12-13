@@ -137,6 +137,71 @@
       "source_url": "https://rtionline.karnataka.gov.in/",
       "verified": true,
       "note": "Seen on the portal as the plural \"ಸಾರ್ವಜನಿಕ ಮಾಹಿತಿ ಅಧಿಕಾರಿಗಳು (PIO)\"; the singular value is that term minus the plural suffix -ಗಳು. First appellate: \"ಪ್ರಥಮ ಮೇಲ್ಮನವಿ ಅಧಿಕಾರಿಗಳ\" (genitive plural). Text came via a fetch summary, so re-check spelling on the live page before printing."
+    },
+    "ka_portal_only": {
+      "value": "rtionline.karnataka.gov.in",
+      "text_en": "Since 2 December 2026 every RTI application and First Appeal in Karnataka is received, processed and answered only on the RTI Online portal (rtionline.karnataka.gov.in). Paper applications are still accepted in person or by post.",
+      "law": "Government Order PRSEI 113 RTI 2026, dated 02.12.2026 (Public Service Department, Karnataka)",
+      "source_url": "https://kic.karnataka.gov.in/uploads/PJSA-RTI1132026%20-02-12-2026-kn_1796278898.pdf",
+      "verified": true,
+      "checked_on": "2026-12-12"
+    },
+    "ka_paper_registration_days": {
+      "value": 2,
+      "text_en": "An RTI application received on paper must be registered on the RTI Online portal, with a scan of the original, within 2 working days, and the applicant must be told the portal registration number. This registration is a notified Sakala service.",
+      "law": "GO PRSEI 113 RTI 2026 (02.12.2026); Sakala notification PRSEI 134 SSM 2026 (17.10.2026)",
+      "source_url": "https://kic.karnataka.gov.in/uploads/PJSA134SSM2026-17102026_1792731596.pdf",
+      "verified": true,
+      "checked_on": "2026-12-12"
+    },
+    "ka_sakala_appeal_days": {
+      "value": 7,
+      "text_en": "If the paper application is not registered on the portal in time, a Sakala appeal lies to the RTI First Appellate Authority within 7 working days, and then to the department Secretary within 7 working days.",
+      "law": "Sakala notification PRSEI 134 SSM 2026 (17.10.2026)",
+      "source_url": "https://kic.karnataka.gov.in/uploads/PJSA134SSM2026-17102026_1792731596.pdf",
+      "verified": true,
+      "checked_on": "2026-12-12"
+    },
+    "ka_one_subject_150_words": {
+      "value": 150,
+      "text_en": "An application should relate to one subject matter and should not ordinarily exceed 150 words. If it covers several subjects, the PIO may answer only the first.",
+      "law": "Karnataka RTI Rules 2005, Rule 14 (DPAR 14 RTI 2008, 17.03.2008)",
+      "source_url": "https://indiankanoon.org/doc/154878627/",
+      "verified": false,
+      "checked_on": "2026-12-12",
+      "note": "Consolidated text on Indian Kanoon, not a government copy; CHRI also records the 17 Mar 2008 amendment."
+    },
+    "ka_bpl_free_pages": {
+      "value": 100,
+      "text_en": "For BPL card holders the information is free up to 100 pages; above 100 pages the PIO may offer inspection or charge the published-information rate.",
+      "law": "Karnataka RTI Rules 2005, Rule 4(6) (DPAR 39 RTI 2007, 11.07.2007)",
+      "source_url": "https://indiankanoon.org/doc/154878627/",
+      "verified": false,
+      "checked_on": "2026-12-12"
+    },
+    "ka_portal_helpline": {
+      "value": "080-22585858",
+      "text_en": "RTI Online portal helpline: 080-22585858 (10:00 to 17:30). Help with filing is also available at Prajaseva Kendras run by EDCS.",
+      "law": "RTI Online portal, Karnataka; GO PRSEI 113 RTI 2026",
+      "source_url": "https://rtionline.karnataka.gov.in/",
+      "verified": true,
+      "checked_on": "2026-12-12"
+    },
+    "ka_second_appeal_portal": {
+      "value": "https://rtisecondappeal.karnataka.gov.in",
+      "text_en": "Second appeals and complaints to the Karnataka Information Commission can be filed online at rtisecondappeal.karnataka.gov.in. KIC helpline 080-22342090.",
+      "law": "RTI Act 2005, Sections 18 and 19(3)",
+      "source_url": "https://kic.karnataka.gov.in/",
+      "verified": true,
+      "checked_on": "2026-12-12"
+    },
+    "ka_state_bodies_only": {
+      "value": true,
+      "text_en": "The Karnataka RTI Online portal covers only Karnataka State public authorities. Applications meant for central or other-state bodies are returned without a fee refund; use rtionline.gov.in for central bodies.",
+      "law": "RTI Online portal, Karnataka (instructions)",
+      "source_url": "https://rtionline.karnataka.gov.in/",
+      "verified": true,
+      "checked_on": "2026-12-12"
     }
   }
 }

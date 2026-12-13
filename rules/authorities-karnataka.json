@@ -52,6 +52,14 @@
       "source_url": "https://humanrightsinitiative.org/programs/ai/rti/india/states/karnataka/competent_authorities.htm",
       "verified": false,
       "note": "Secondary and old source (CHRI list of authorities under the earlier Karnataka RTI Act 2000) lists taluk Assistant Directors of Agriculture (176 taluks). Not confirmed on an official 2026 agriculture department page. Whether private insurers are public authorities was not verified."
+    },
+    "auth_urban_local_body": {
+      "value": "The Public Information Officer, Office of the Executive Engineer (works), <town> City Corporation / City Municipal Council / Town Municipal Council",
+      "text_en": "Outside Bengaluru, ward roads, drains and streetlights are the work of the town's urban local body: a City Corporation (Mysuru, Hubballi-Dharwad, Mangaluru and others), a City Municipal Council or a Town Municipal Council. Write to the PIO of its engineering (works) section.",
+      "law": "RTI Act 2005, Section 5(1); Karnataka Municipal Corporations Act 1976; Karnataka Municipalities Act 1964",
+      "source_url": "https://righttoinformation.wiki/rules/karnataka",
+      "verified": false,
+      "note": "Research doc 12 Dec 2026, table 2.2 (secondary). Which section of each body acts as PIO is not confirmed on an official page; the app tells the user to confirm the PIO on the office notice board."
     }
   }
 }

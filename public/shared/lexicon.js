@@ -89,16 +89,46 @@ export function detectLanguageSwitch(text) {
   return null;
 }
 
+// Karnataka city corporations (Mahanagara Palike) outside Bengaluru.
+// Any other town gets the generic "city corporation / municipal council"
+// wording with the spoken place, never Bengaluru by default.
+export const TOWNS = {
+  mysuru: { en: 'Mysuru', kn: 'ಮೈಸೂರು', hi: 'मैसूरु', keys: ['mysuru', 'mysore', 'ಮೈಸೂರ', 'मैसूर'] },
+  hubballi_dharwad: { en: 'Hubballi-Dharwad', kn: 'ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ', hi: 'हुब्बल्ली-धारवाड़', keys: ['hubballi', 'hubli', 'dharwad', 'ಹುಬ್ಬಳ್ಳಿ', 'ಧಾರವಾಡ', 'हुबली', 'धारवाड़'] },
+  mangaluru: { en: 'Mangaluru', kn: 'ಮಂಗಳೂರು', hi: 'मंगलुरु', keys: ['mangaluru', 'mangalore', 'ಮಂಗಳೂರ', 'मंगलुरु', 'मंगलौर'] },
+  belagavi: { en: 'Belagavi', kn: 'ಬೆಳಗಾವಿ', hi: 'बेलगावी', keys: ['belagavi', 'belgaum', 'ಬೆಳಗಾವಿ', 'बेलगाम', 'बेलगावी'] },
+  kalaburagi: { en: 'Kalaburagi', kn: 'ಕಲಬುರಗಿ', hi: 'कलबुर्गी', keys: ['kalaburagi', 'gulbarga', 'ಕಲಬುರಗಿ', 'ಕಲಬುರ್ಗಿ', 'कलबुर्गी', 'गुलबर्गा'] },
+  ballari: { en: 'Ballari', kn: 'ಬಳ್ಳಾರಿ', hi: 'बल्लारी', keys: ['ballari', 'bellary', 'ಬಳ್ಳಾರಿ', 'बेल्लारी', 'बल्लारी'] },
+  vijayapura: { en: 'Vijayapura', kn: 'ವಿಜಯಪುರ', hi: 'विजयपुरा', keys: ['vijayapura', 'bijapur', 'ವಿಜಯಪುರ', 'बीजापुर', 'विजयपुरा'] },
+  shivamogga: { en: 'Shivamogga', kn: 'ಶಿವಮೊಗ್ಗ', hi: 'शिवमोग्गा', keys: ['shivamogga', 'shimoga', 'ಶಿವಮೊಗ್ಗ', 'शिमोगा', 'शिवमोग्गा'] },
+  tumakuru: { en: 'Tumakuru', kn: 'ತುಮಕೂರು', hi: 'तुमकुरु', keys: ['tumakuru', 'tumkur', 'ತುಮಕೂರ', 'तुमकुर', 'तुमकूर'] },
+  davanagere: { en: 'Davanagere', kn: 'ದಾವಣಗೆರೆ', hi: 'दावणगेरे', keys: ['davanagere', 'davangere', 'ದಾವಣಗೆರೆ', 'दावणगेरे'] },
+};
+
+const BENGALURU = ['bengaluru', 'bangalore', 'bbmp', 'gba', 'ಬೆಂಗಳೂರು', 'ಬೆಂಗಳೂರ', 'बेंगलुरु', 'बैंगलोर', 'बेंगलूरु'];
+
+export function isBengaluru(place) {
+  const m = matchForm(place);
+  return BENGALURU.some((k) => hasKeyword(m, k));
+}
+
+// The city corporation town named in the place, or null.
+export function townOf(place) {
+  const m = matchForm(place);
+  for (const [id, t] of Object.entries(TOWNS)) if (t.keys.some((k) => hasKeyword(m, k))) return { id, ...t };
+  return null;
+}
+
 export const PLACE_HINTS = {
-  urban: ['ward', 'bbmp', 'gba', 'corporation', 'bengaluru', 'bangalore', 'ವಾರ್ಡ್', 'ಬೆಂಗಳೂರು', 'ಪಾಲಿಕೆ', 'ನಗರಸಭೆ', 'ಪುರಸಭೆ', 'वार्ड', 'बेंगलुरु', 'बैंगलोर', 'नगर निगम'],
+  urban: ['ward', 'bbmp', 'gba', 'corporation', 'municipal', 'cmc', 'tmc', 'bengaluru', 'bangalore', 'ವಾರ್ಡ್', 'ಬೆಂಗಳೂರು', 'ಪಾಲಿಕೆ', 'ನಗರಸಭೆ', 'ಪುರಸಭೆ', 'वार्ड', 'बेंगलुरु', 'बैंगलोर', 'नगर निगम', 'नगर परिषद'],
   rural: ['village', 'gram', 'grama', 'panchayat', 'halli', 'ಗ್ರಾಮ', 'ಹಳ್ಳಿ', 'ಪಂಚಾಯಿತಿ', 'ಪಂಚಾಯತ್', 'ಊರು', 'गाँव', 'गांव', 'ग्राम', 'पंचायत'],
 };
 
-// Bengaluru wards go to the city; villages to the gram panchayat.
-// Returns 'urban', 'rural' or null (ask the user).
+// Wards and city corporation towns go to the city; villages to the gram
+// panchayat. Returns 'urban', 'rural' or null (ask the user).
 export function placeKind(place) {
   const m = matchForm(place);
-  const urban = PLACE_HINTS.urban.some((k) => hasKeyword(m, k));
+  const urban = PLACE_HINTS.urban.some((k) => hasKeyword(m, k)) || Boolean(townOf(place));
   const rural = PLACE_HINTS.rural.some((k) => hasKeyword(m, k)) || /halli\b|ಹಳ್ಳಿ/.test(m);
   if (urban && !rural) return 'urban';
   if (rural && !urban) return 'rural';
@@ -108,4 +138,155 @@ export function placeKind(place) {
 export function wordCount(text) {
   const m = matchForm(text);
   return m ? m.split(' ').length : 0;
+}
+
+// ---- spoken numbers (ward numbers 1-200) ----------------------------------
+
+const KN_UNITS = ['', 'ಒಂದು', 'ಎರಡು', 'ಮೂರು', 'ನಾಲ್ಕು', 'ಐದು', 'ಆರು', 'ಏಳು', 'ಎಂಟು', 'ಒಂಬತ್ತು'];
+// Vowel-initial units join a ten as a vowel sign: ಇಪ್ಪತ್ತ + ಒಂದು = ಇಪ್ಪತ್ತೊಂದು.
+const KN_JOIN = { 1: 'ೊಂದು', 2: 'ೆರಡು', 5: 'ೈದು', 6: 'ಾರು', 7: 'ೇಳು', 8: 'ೆಂಟು', 9: 'ೊಂಬತ್ತು' };
+const KN_TEENS = {
+  10: 'ಹತ್ತು', 11: 'ಹನ್ನೊಂದು', 12: 'ಹನ್ನೆರಡು', 13: 'ಹದಿಮೂರು', 14: 'ಹದಿನಾಲ್ಕು', 15: 'ಹದಿನೈದು',
+  16: 'ಹದಿನಾರು', 17: 'ಹದಿನೇಳು', 18: 'ಹದಿನೆಂಟು', 19: 'ಹತ್ತೊಂಬತ್ತು',
+};
+const KN_TENS = { 20: 'ಇಪ್ಪತ್ತು', 30: 'ಮೂವತ್ತು', 40: 'ನಲವತ್ತು', 50: 'ಐವತ್ತು', 60: 'ಅರವತ್ತು', 70: 'ಎಪ್ಪತ್ತು', 80: 'ಎಂಬತ್ತು', 90: 'ತೊಂಬತ್ತು' };
+const EN_WORDS = {
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20,
+};
+
+const NUMBER_WORDS = (() => {
+  const m = new Map();
+  KN_UNITS.forEach((w, i) => { if (w) m.set(w, i); });
+  for (const [n, w] of Object.entries(KN_TEENS)) m.set(w, Number(n));
+  m.set('ಹನ್ನೊಂದು', 11);
+  for (const [n, w] of Object.entries(KN_TENS)) {
+    const t = Number(n);
+    m.set(w, t);
+    const open = w.slice(0, -1); // ಇಪ್ಪತ್ತ
+    const closed = w.replace(/ತ್ತು$/, 'ತ್'); // ಇಪ್ಪತ್
+    for (let u = 1; u <= 9; u += 1) {
+      if (KN_JOIN[u]) m.set(open + KN_JOIN[u], t + u);
+      else {
+        m.set(open + KN_UNITS[u], t + u); // ಇಪ್ಪತ್ತಮೂರು
+        m.set(closed + KN_UNITS[u], t + u); // ಇಪ್ಪತ್ಮೂರು
+      }
+    }
+  }
+  for (const [w, n] of Object.entries(EN_WORDS)) m.set(w, n);
+  // Longest first, so ಹದಿನಾಲ್ಕು wins over ನಾಲ್ಕು.
+  return [...m.entries()].sort((a, b) => b[0].length - a[0].length);
+})();
+
+const HUNDRED = ['ನೂರಾ', 'ನೂರ', 'ನೂರು', 'hundred'];
+
+function wordNumber(token) {
+  for (const [w, n] of NUMBER_WORDS) if (token.startsWith(w)) return n;
+  return null;
+}
+
+// Every number in the text, in order: digits (any script) and spoken
+// Kannada/English number words up to 200 ("ನೂರ ಹನ್ನೆರಡು" = 112).
+export function spokenNumbers(text) {
+  const tokens = matchForm(text).split(' ').filter(Boolean);
+  const out = [];
+  for (let i = 0; i < tokens.length; i += 1) {
+    const tok = tokens[i];
+    const digits = tok.match(/\d+/);
+    if (digits) { out.push(Number(digits[0])); continue; }
+    if (tok.startsWith('ಇನ್ನೂರು')) { out.push(200); continue; }
+    if (HUNDRED.some((h) => tok === h || tok.startsWith(h))) {
+      const next = tokens[i + 1] ? wordNumber(tokens[i + 1]) ?? (tokens[i + 1].match(/^\d+/) ? Number(tokens[i + 1].match(/^\d+/)[0]) : null) : null;
+      if (next !== null && next < 100) { out.push(100 + next); i += 1; } else out.push(100);
+      continue;
+    }
+    const n = wordNumber(tok);
+    if (n !== null) out.push(n);
+  }
+  return out;
+}
+
+export const WARD_WORDS = ['ward', 'ವಾರ್ಡ್', 'ವಾರ್ಡು', 'वार्ड'];
+
+// "ವಾರ್ಡ್ ಹನ್ನೆರಡು, ಜಯನಗರ" -> "ವಾರ್ಡ್ 12, ಜಯನಗರ", so wards always show as digits.
+export function wardDigits(place) {
+  const s = normalise(place);
+  const re = new RegExp(`(${WARD_WORDS.join('|')})(\\s*(?:no\\.?|number|ನಂ\\.?|ಸಂಖ್ಯೆ|नंबर|नं\\.?)?\\s*)([^\\s,]+(?:\\s+[^\\s,]+)?)`, 'i');
+  const m = s.match(re);
+  if (!m || /\d/.test(m[3])) return s;
+  const parts = m[3].split(' ');
+  for (const take of [parts.length, 1]) {
+    const phrase = parts.slice(0, take).join(' ');
+    const nums = spokenNumbers(phrase);
+    if (nums.length === 1 || (nums.length === 2 && nums[0] === 100)) {
+      const n = nums.length === 2 ? 100 + nums[1] : nums[0];
+      return s.replace(m[0], `${m[1]}${m[2] || ' '}${n}${take < parts.length ? ` ${parts.slice(take).join(' ')}` : ''}`).replace(/\s+/g, ' ');
+    }
+  }
+  return s;
+}
+
+export function wardNumber(text) {
+  const s = wardDigits(text);
+  const re = new RegExp(`(?:${WARD_WORDS.join('|')})\\s*(?:no\\.?|number|ನಂ\\.?|ಸಂಖ್ಯೆ|नंबर|नं\\.?)?\\s*(\\d+)`, 'i');
+  const m = s.match(re);
+  return m ? Number(m[1]) : null;
+}
+
+export function hasWardWord(text) {
+  return containsAny(text, WARD_WORDS);
+}
+
+// Fields that can be changed by naming them during review.
+export const FIELD_WORDS = {
+  name: ['name', 'ಹೆಸರ', 'नाम'],
+  address: ['address', 'ವಿಳಾಸ', 'पता', 'पते'],
+  period: ['period', 'ಅವಧಿ', 'अवधि'],
+  place: ['place', 'location', 'ಸ್ಥಳ', 'ಊರು', 'जगह', 'स्थान'],
+  bpl: ['bpl', 'ಬಿಪಿಎಲ್', 'बीपीएल'],
+};
+
+const FILLER = new Set([
+  'change', 'edit', 'to', 'my', 'the', 'is', 'should', 'be', 'make', 'it', 'please', 'set', 'not', 'from',
+  'ಎಂದು', 'ಅಂತ', 'ಮಾಡಿ', 'ಮಾಡು', 'ನನ್ನ', 'ನಮ್ಮ', 'ಅಲ್ಲ',
+  'को', 'करो', 'कर', 'दो', 'दीजिए', 'मेरा', 'मेरी', 'है', 'नहीं',
+]);
+const CHANGE_STEMS = ['ಬದಲ', 'बदल'];
+
+function fieldIn(token) {
+  for (const [f, words] of Object.entries(FIELD_WORDS)) {
+    if (words.some((w) => (/^[a-z]+$/.test(w) ? token === w : token.includes(w)))) return f;
+  }
+  return null;
+}
+
+// "change the place to Gubbi" -> { field: 'place', value: 'Gubbi' }
+// "ಹೆಸರು ಬದಲಿಸಿ"            -> { field: 'name', value: '' } (ask for it)
+// Returns null when no field is named.
+export function parseFieldEdit(text) {
+  const s = normalise(text);
+  const tokens = s.split(' ');
+  let field = null;
+  let at = -1;
+  tokens.forEach((tok, i) => {
+    if (field) return;
+    const f = fieldIn(matchForm(tok));
+    if (f) { field = f; at = i; }
+  });
+  if (!field) return null;
+  // "X ಅಲ್ಲ, Y" / "not X, Y": the new value comes after the negation.
+  let rest = tokens.slice(at + 1);
+  const before = tokens.slice(0, at);
+  const neg = rest.findIndex((tok) => ['ಅಲ್ಲ', 'not', 'नहीं'].includes(matchForm(tok)));
+  if (neg >= 0 && neg < rest.length - 1) rest = rest.slice(neg + 1);
+  const toIdx = rest.findIndex((tok) => matchForm(tok) === 'to');
+  if (toIdx >= 0) rest = rest.slice(toIdx + 1);
+  const keep = (tok) => {
+    const m = matchForm(tok);
+    return m && !FILLER.has(m) && !CHANGE_STEMS.some((c) => m.includes(c)) && !fieldIn(m);
+  };
+  let words = rest.filter(keep);
+  if (!words.length) words = before.filter(keep);
+  const value = words.join(' ').replace(/^[,.\s]+|[,.\s]+$/g, '');
+  return { field, value };
 }

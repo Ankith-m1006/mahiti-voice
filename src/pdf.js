@@ -206,7 +206,7 @@ function howToFile(doc, draft, rules) {
     tb.row(["Check the office first. The office in point 5 comes from Mahiti's table of Karnataka offices, which is not yet checked against an official list. Confirm the PIO's designation and address at the office or on its website before filing."], { bold: true, size: 10, after: 10 });
   }
   if (draft.dueDate) {
-    tb.row([`If you file on ${formatDate(draft.createdOn, 'en')}, the reply is due by ${formatDate(draft.dueDate, 'en')}. If no reply comes, the First Appeal can be filed until ${draft.appealBy ? formatDate(draft.appealBy, 'en') : 'the date in the rules'}. Keep a copy and the receipt.`], { size: 10, after: 10 });
+    tb.row([`If you file on ${formatDate(draft.createdOn, 'en')}, the reply is due by ${formatDate(draft.dueDate, 'en')} (${draft.replyDays ?? 30} days from receipt by the PIO). If no reply comes, the First Appeal can be filed until ${draft.appealBy ? formatDate(draft.appealBy, 'en') : 'the date in the rules'}. Keep a copy and the receipt.`], { size: 10, after: 10 });
   }
   items.forEach((it, i) => {
     tb.row([`${i + 1}. ${it.text}${it.verified ? '' : ' (not yet verified against an official source)'}`], { size: 9.5, after: 1 });
@@ -239,7 +239,9 @@ export async function appealPdf(appeal, rules) {
   tb.row(B.map((b) => b.prayer), { size: 10, after: 8 });
   tb.row(B.map((b) => b.attached), { size: 10, after: 18 });
   tb.row(langs.map((l, i) => `${L[i].date}: ______________`), { size: 10, after: 26 });
-  tb.row(langs.map((l, i) => `${L[i].sign}: ______________________`), { size: 10 });
+  tb.row(langs.map((l, i) => `${L[i].sign}: ______________________`), { size: 10, after: 12 });
+  if (B[0].portal) tb.row(B.map((b) => b.portal), { size: 9, color: MUTED, after: 4 });
+  if (B[0].second) tb.row(B.map((b) => b.second), { size: 9, color: MUTED, after: 4 });
 
   const fee = factValue(rules, 'karnataka', 'ka_first_appeal_fee');
   const days = factValue(rules, 'central', 'first_appeal_days');

@@ -37,7 +37,8 @@ test('Kannada road repair: question to finished draft, by voice commands only', 
   assert.equal(r.state.stage, 'final');
   const d = r.state.draft;
   assert.equal(d.caseId, 'road_repair');
-  assert.equal(d.officeKey, 'city_corporation');
+  assert.equal(d.officeKey, 'urban_local_body'); // no city named: never assume Bengaluru
+  assert.doesNotMatch(d.office.kn, /ಬೆಂಗಳೂರು/);
   assert.equal(d.points.length, 3); // 4 template points, one removed
   assert.equal(d.points[1].text.kn, 'ಗುತ್ತಿಗೆದಾರರಿಗೆ ಪಾವತಿಸಿದ ಮೊತ್ತ');
   assert.equal(d.points[1].edited, true);

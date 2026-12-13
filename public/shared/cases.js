@@ -221,6 +221,26 @@ export const OFFICES = {
     },
     short: { en: 'the city corporation ward office', kn: 'ನಗರ ಪಾಲಿಕೆಯ ವಾರ್ಡ್ ಕಚೇರಿ', hi: 'नगर निगम का वार्ड कार्यालय' },
   },
+  // Outside Bengaluru: a known city corporation town.
+  town_corporation: {
+    fact: 'auth_urban_local_body',
+    name: {
+      en: 'The Public Information Officer, Office of the Executive Engineer, {townEn} City Corporation, {place}',
+      kn: 'ಸಾರ್ವಜನಿಕ ಮಾಹಿತಿ ಅಧಿಕಾರಿ, ಕಾರ್ಯಪಾಲಕ ಎಂಜಿನಿಯರ್ ಅವರ ಕಚೇರಿ, {townKn} ಮಹಾನಗರ ಪಾಲಿಕೆ, {place}',
+      hi: 'लोक सूचना अधिकारी, कार्यपालक अभियंता का कार्यालय, {townHi} नगर निगम, {place}',
+    },
+    short: { en: 'the {townEn} City Corporation', kn: '{townKn} ಮಹಾನಗರ ಪಾಲಿಕೆ', hi: '{townHi} नगर निगम' },
+  },
+  // Any other town or an unnamed city: never assume Bengaluru.
+  urban_local_body: {
+    fact: 'auth_urban_local_body',
+    name: {
+      en: 'The Public Information Officer, Office of the Executive Engineer, City Corporation / City Municipal Council / Town Municipal Council covering {place}',
+      kn: 'ಸಾರ್ವಜನಿಕ ಮಾಹಿತಿ ಅಧಿಕಾರಿ, ಕಾರ್ಯಪಾಲಕ ಎಂಜಿನಿಯರ್ ಅವರ ಕಚೇರಿ, {place} ವ್ಯಾಪ್ತಿಯ ಮಹಾನಗರ ಪಾಲಿಕೆ / ನಗರಸಭೆ / ಪುರಸಭೆ',
+      hi: 'लोक सूचना अधिकारी, कार्यपालक अभियंता का कार्यालय, {place} क्षेत्र का नगर निगम / नगर परिषद / नगर पंचायत',
+    },
+    short: { en: 'the city corporation or municipal council', kn: 'ನಗರ ಪಾಲಿಕೆ / ನಗರಸಭೆ / ಪುರಸಭೆ', hi: 'नगर निगम या नगर परिषद' },
+  },
   gram_panchayat: {
     fact: 'auth_gram_panchayat_pio',
     name: {
