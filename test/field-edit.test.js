@@ -94,3 +94,14 @@ test('speech-to-text phrasing with number words and no commas keeps the town', (
   assert.equal(r.state.draft.officeKey, 'town_corporation');
   assert.deepEqual(r.change, { field: 'ward', from: '12', to: '14' });
 });
+
+test('two-word numbers and "ward number" phrasing', () => {
+  assert.deepEqual(spokenNumbers('ward twenty four'), [24]);
+  assert.deepEqual(spokenNumbers('ಇಪ್ಪತ್ತು ನಾಲ್ಕು'), [24]);
+  assert.deepEqual(spokenNumbers('ವಾರ್ಡ್ 20 ಅಲ್ಲ 4'), [20, 4]); // digits are never merged
+  assert.equal(wardDigits('ವಾರ್ಡ್ ನಂಬರ್ ಹನ್ನೆರಡು ತುಮಕೂರು'), 'ವಾರ್ಡ್ ನಂಬರ್ 12 ತುಮಕೂರು');
+  let r = start('kn');
+  for (const t of ['ನಮ್ಮ ವಾರ್ಡ್ ರಸ್ತೆ ದುರಸ್ತಿಯ ದಾಖಲೆಗಳು ಬೇಕು', 'ವಾರ್ಡ್ ನಂಬರ್ ಹನ್ನೆರಡು ತುಮಕೂರು', 'ಹೌದು', '2026', 'ಸಿದ್ದಮ್ಮ', 'ತುಮಕೂರು', 'ಇಲ್ಲ', 'ವಾರ್ಡ್ ನಂಬರ್ ಇಪ್ಪತ್ತು ನಾಲ್ಕು']) r = handle(r.state, { text: t }, ctx);
+  assert.equal(r.state.data.place, 'ವಾರ್ಡ್ ನಂಬರ್ 24 ತುಮಕೂರು');
+  assert.deepEqual(r.change, { field: 'ward', from: '12', to: '24' });
+});

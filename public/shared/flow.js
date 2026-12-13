@@ -351,7 +351,7 @@ function fieldEdit(state, text, ctx) {
 function swapWard(text, from, to, lang) {
   const src = String(text ?? '');
   if (from !== null && from !== undefined) {
-    const re = new RegExp(`((?:ward|ವಾರ್ಡ್|ವಾರ್ಡು|वार्ड)\\s*(?:no\\.?|number|ನಂ\\.?|ಸಂಖ್ಯೆ|नंबर|नं\\.?)?\\s*)${from}(?!\\d)`, 'i');
+    const re = new RegExp(`((?:ward|ವಾರ್ಡ್|ವಾರ್ಡು|वार्ड)\\s*(?:no\\.?|number|ನಂಬರ್|ನಂಬರು|ನಂ\\.?|ಸಂಖ್ಯೆ|नंबर|नं\\.?)?\\s*)${from}(?!\\d)`, 'i');
     if (re.test(src)) return src.replace(re, `$1${to}`);
   }
   return null;

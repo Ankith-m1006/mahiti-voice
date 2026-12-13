@@ -156,6 +156,7 @@ const KN_TENS = { 20: 'ಇಪ್ಪತ್ತು', 30: 'ಮೂವತ್ತು', 4
 const EN_WORDS = {
   one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
   eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20,
+  thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
 };
 
 const NUMBER_WORDS = (() => {
@@ -191,20 +192,32 @@ function wordNumber(token) {
 // Every number in the text, in order: digits (any script) and spoken
 // Kannada/English number words up to 200 ("ನೂರ ಹನ್ನೆರಡು" = 112).
 export function spokenNumbers(text) {
+  const raw = rawNumbers(text);
+  // "twenty four" / "ಇಪ್ಪತ್ತು ನಾಲ್ಕು" said as two words is one number.
+  const out = [];
+  for (let i = 0; i < raw.length; i += 1) {
+    const a = raw[i];
+    const b = raw[i + 1];
+    if (a.word && b?.word && a.n % 10 === 0 && a.n >= 20 && a.n <= 90 && b.n >= 1 && b.n <= 9 && b.at === a.at + 1) { out.push(a.n + b.n); i += 1; } else out.push(a.n);
+  }
+  return out;
+}
+
+function rawNumbers(text) {
   const tokens = matchForm(text).split(' ').filter(Boolean);
   const out = [];
   for (let i = 0; i < tokens.length; i += 1) {
     const tok = tokens[i];
     const digits = tok.match(/\d+/);
-    if (digits) { out.push(Number(digits[0])); continue; }
-    if (tok.startsWith('ಇನ್ನೂರು')) { out.push(200); continue; }
+    if (digits) { out.push({ n: Number(digits[0]), at: i }); continue; }
+    if (tok.startsWith('ಇನ್ನೂರು')) { out.push({ n: 200, at: i }); continue; }
     if (HUNDRED.some((h) => tok === h || tok.startsWith(h))) {
       const next = tokens[i + 1] ? wordNumber(tokens[i + 1]) ?? (tokens[i + 1].match(/^\d+/) ? Number(tokens[i + 1].match(/^\d+/)[0]) : null) : null;
-      if (next !== null && next < 100) { out.push(100 + next); i += 1; } else out.push(100);
+      if (next !== null && next < 100) { out.push({ n: 100 + next, at: i }); i += 1; } else out.push({ n: 100, at: i });
       continue;
     }
     const n = wordNumber(tok);
-    if (n !== null) out.push(n);
+    if (n !== null) out.push({ n, at: i, word: true });
   }
   return out;
 }
@@ -214,7 +227,7 @@ export const WARD_WORDS = ['ward', 'ವಾರ್ಡ್', 'ವಾರ್ಡು', '
 // "ವಾರ್ಡ್ ಹನ್ನೆರಡು, ಜಯನಗರ" -> "ವಾರ್ಡ್ 12, ಜಯನಗರ", so wards always show as digits.
 export function wardDigits(place) {
   const s = normalise(place);
-  const re = new RegExp(`(${WARD_WORDS.join('|')})(\\s*(?:no\\.?|number|ನಂ\\.?|ಸಂಖ್ಯೆ|नंबर|नं\\.?)?\\s*)([^\\s,]+(?:\\s+[^\\s,]+)?)`, 'i');
+  const re = new RegExp(`(${WARD_WORDS.join('|')})(\\s*(?:no\\.?|number|ನಂಬರ್|ನಂಬರು|ನಂ\\.?|ಸಂಖ್ಯೆ|नंबर|नं\\.?)?\\s*)([^\\s,]+(?:\\s+[^\\s,]+)?)`, 'i');
   const m = s.match(re);
   if (!m || /\d/.test(m[3])) return s;
   const parts = m[3].split(' ');
@@ -234,7 +247,7 @@ export function wardDigits(place) {
 
 export function wardNumber(text) {
   const s = wardDigits(text);
-  const re = new RegExp(`(?:${WARD_WORDS.join('|')})\\s*(?:no\\.?|number|ನಂ\\.?|ಸಂಖ್ಯೆ|नंबर|नं\\.?)?\\s*(\\d+)`, 'i');
+  const re = new RegExp(`(?:${WARD_WORDS.join('|')})\\s*(?:no\\.?|number|ನಂಬರ್|ನಂಬರು|ನಂ\\.?|ಸಂಖ್ಯೆ|नंबर|नं\\.?)?\\s*(\\d+)`, 'i');
   const m = s.match(re);
   return m ? Number(m[1]) : null;
 }
