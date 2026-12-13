@@ -12,6 +12,7 @@ export const NEED_SAY = {
   docs: { kn: 'ಬೇಕಾದ ದಾಖಲೆಗಳು: {l}.', hi: 'ज़रूरी दस्तावेज़: {l}।', en: 'Documents needed: {l}.' },
   fee: { kn: 'ಶುಲ್ಕ: {t}.', hi: 'शुल्क: {t}।', en: 'Fee: {t}.' },
   time: { kn: 'ಕಾಲಮಿತಿ: {t}.', hi: 'समय-सीमा: {t}।', en: 'Time limit: {t}.' },
+  amount: { kn: 'ಎಷ್ಟು ಹಣ ಬರುತ್ತದೆ ಎಂಬುದು ಖಚಿತವಾಗಿ ಸಿಗಲಿಲ್ಲ; ದಯವಿಟ್ಟು ಸಹಾಯವಾಣಿ 1902 ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.', hi: 'कितनी रकम मिलेगी, यह पक्का नहीं मिला; कृपया हेल्पलाइन 1902 पर पुष्टि करें।', en: 'I could not find the exact amount; please confirm on helpline 1902.' },
   confirm: { kn: 'ಇದರಲ್ಲಿ ಕೆಲವು ವಿಷಯ ಖಚಿತವಿಲ್ಲ, ದಯವಿಟ್ಟು ಕಚೇರಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.', hi: 'इसमें कुछ बातें पक्की नहीं हैं, कृपया दफ़्तर में पुष्टि करें।', en: 'Some of this is not confirmed; please check at the office.' },
   next: { kn: 'ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಲೇ? "ತೆರೆ" ಎನ್ನಿ.', hi: 'वेबसाइट खोलूँ? "खोलो" बोलिए।', en: 'Shall I open the website? Say "open".' },
   saved: { kn: 'ಸರಿ, ದಾಖಲೆಗಳು ಸಿಕ್ಕಾಗ ಯಾವಾಗ ಬೇಕಾದರೂ ಬನ್ನಿ. ಇದನ್ನು ಇತ್ತೀಚಿನವುಗಳಲ್ಲಿ ಉಳಿಸಿದ್ದೇನೆ.', hi: 'ठीक है, दस्तावेज़ मिलने पर कभी भी आइए। मैंने इसे हाल के कामों में सहेज लिया है।', en: 'All right, come back any time once you have the documents. I saved this in Recent.' },
@@ -58,7 +59,8 @@ export function needLines(n) {
   if (docs.length) lines.push(say('docs', L, { l: docs.join(', ') }));
   if (n.fee?.value) lines.push(say('fee', L, { t: n.fee.value }));
   if (n.time?.value) lines.push(say('time', L, { t: n.time.value }));
-  if ([n.department, n.documents, n.fee, n.time].some((f) => f && f.verified === false)) lines.push(say('confirm', L));
+  if (n.amountUnknown) lines.push(say('amount', L));
+  if (n.confirmAll || [n.department, n.documents, n.fee, n.time].some((f) => f && f.verified === false)) lines.push(say('confirm', L));
   if (n.portal?.official_url) lines.push(say('next', L));
   return lines;
 }

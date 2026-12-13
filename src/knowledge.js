@@ -196,7 +196,7 @@ ${seva.length ? `SEVA SINDHU SERVICES THAT MAY MATCH (official list; department,
 Reply in JSON only. Write every *_text field in simple ${L} that a villager understands.
 {"chosen_id": id of the knowledge entry you used, or "",
  "seva_sindhu_id": the Seva Sindhu service id you used, or null,
- "kind": "service" if they want to apply for / get / change a document, card, licence or scheme benefit, "grievance" if something already applied for is stuck, not given, not repaired or not paid, "information" if they want records, numbers or facts from the government (how much was spent, how many trees were cut, who approved),
+ "kind": "service" if they want to apply for / get / change a document, card, licence or scheme benefit, "grievance" if something already applied for is stuck, not given, not repaired or not paid, "information" only if they want records or numbers about government work or spending (how much was spent on a road, how many trees were cut, who approved a work). Questions about a scheme or service for themselves (how much pension they get, am I eligible, which documents) are "service",
  "service_en": short English service name, "service_text": service name,
  "department_en": department that handles it, "department_text": same,
  "apply_alone": "yes" if a person can apply online themselves, "no" if only at an operator centre (Grama One / Bapuji Seva Kendra / Karnataka One / cyber centre), "unsure",
@@ -315,6 +315,9 @@ export async function answerNeed(text, { lang = null, place = '', fetchImpl } = 
   const known = cands.find((e) => e.id === j.chosen_id) ?? null;
   const sv = !known ? seva.find((e) => e.seva_sindhu_id === Number(j.seva_sindhu_id)) ?? null : null;
   const out = applyFile(shapeService(j, known, L, page ? url0 : ''), known, sv, L);
+  // "How much money?" Amounts (pension, scheme money) are not in the files.
+  if (/ಎಷ್ಟು\s*(ಹಣ|ರೂ|ದುಡ್ಡು|ಮೊತ್ತ)|ಹಣ\s*ಎಷ್ಟು|how much (money|is|will)|amount|कितना पैसा|कितने रुपये|कितनी रकम/i.test(t)) out.amountUnknown = true;
+  if (known && known.confidence !== 'verified') out.confirmAll = true;
   if (out.portal?.official_url && !known) pageNow(out.portal.official_url);
   answerCache.set(ck, out);
   return out;

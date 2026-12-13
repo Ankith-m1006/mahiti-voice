@@ -163,6 +163,7 @@ function renderRecent() {
 function scriptLang(text) {
   if (/[\u0900-\u097F]/.test(text)) return 'hi';
   if (/[\u0C80-\u0CFF]/.test(text)) return 'kn';
+  if ((String(text).match(/[a-z]+/gi) ?? []).length >= 3) return 'en';
   return null;
 }
 
@@ -1226,9 +1227,11 @@ function renderGuide() {
   const tick = () => { const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('class', 'tick'); sv.innerHTML = '<path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'; return sv; };
   const official = s.portal?.official_url;
   const L = s.lang ?? l;
-  const srcTag = (f) => (!f ? '' : el('span', { class: 'g-src' }, f.from === 'model' || f.verified === false
+  const srcTag = (f) => (!f ? '' : el('span', { class: 'g-src' }, f.from === 'model' || !f.source
     ? `${needUi('fromModel', L)} · ${needUi('confirm', L)}`
-    : f.source && /^https?:/.test(f.source) ? el('a', { href: f.source, target: '_blank', rel: 'noopener' }, `${needUi(f.from === 'page' ? 'fromPage' : 'fromFile', L)} · ${new URL(f.source).hostname}`) : needUi('fromFile', L)));
+    : /^https?:/.test(f.source)
+      ? el('a', { href: f.source, target: '_blank', rel: 'noopener' }, `${needUi(f.from === 'page' ? 'fromPage' : 'fromFile', L)} · ${new URL(f.source).hostname}${f.verified === false ? ` · ${needUi('confirm', L)}` : ''}`)
+      : `${f.source}${f.verified === false ? ` · ${needUi('confirm', L)}` : ''}`));
   if (s.department) {
     $('gTitle').textContent = s.name_text || s.name_en;
     $('gLine').textContent = s.name_en;
