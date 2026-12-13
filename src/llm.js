@@ -27,7 +27,7 @@ async function complete(prompt, fetchImpl, signal) {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.OPENAI_API_KEY.trim()}` },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
+        model: process.env.OPENAI_MODEL || 'gpt-4o',
         messages: [{ role: 'user', content: prompt }],
         response_format: { type: 'json_object' },
         temperature: 0.2,
@@ -64,6 +64,8 @@ export function buildPrompt(draft) {
     'Refer to the place and period as "the place mentioned above" and "the period mentioned above".',
     `Return JSON only: {"subject": {"en": "...", "${local}": "..."}, "points": [{"en": "...", "${local}": "..."}]}.`,
     local === 'en' ? '' : `The ${LANG_NAME[local]} text must be natural, formal ${LANG_NAME[local]} as used in government letters, in the native script.`,
+    local === 'kn' ? 'In Kannada, "copy" is ಪ್ರತಿ and "certified copy" is ದೃಢೀಕೃತ ಪ್ರತಿ. Never use ನಕಲಿ (it means fake). Use ಮೇಲೆ ತಿಳಿಸಿದ ಸ್ಥಳ / ಮೇಲೆ ತಿಳಿಸಿದ ಅವಧಿ for the place and period. Do not start points with ದಯವಿಟ್ಟು.' : '',
+    'Each point is one short sentence naming the records wanted, not a polite request.',
   ].filter(Boolean).join('\n');
 }
 
