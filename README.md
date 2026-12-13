@@ -38,6 +38,12 @@ Built for "India Runs on Voice / Build for Bharat" (Scaler x Wispr Flow), theme:
 
 **Privacy.** Profile details stay on the device, encrypted with your PIN. What you say is sent to Chrome's speech service and, for names and numbers, to OpenAI for a second check; the text of a need goes to OpenAI to find the service. Nothing is stored on Mahiti's server except anonymous counts.
 
+## Call Mahiti (phone line)
+
+**080 6539 3623** (`tel:+918065393623`). No smartphone? Just call. Kannada, Hindi and English.
+
+The phone line is a VerbX voice agent with the same knowledge as the app (the sourced services catalogue and FAQ), plus a live lookup of the 30,775 LGD villages and the 2,055 Seva Sindhu services through `https://mahiti-lookup.vercel.app/api/village`. Like the app, it is an unofficial helper: it explains and guides, it never files anything, and it never asks for an OTP, PIN, CVV or card number.
+
 ## Start it (one command)
 
 ```

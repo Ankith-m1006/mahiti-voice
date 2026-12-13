@@ -34,6 +34,7 @@ const CSS = `
 .mticks .t { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; color: #9ca3af; background: #1f2937; transition: background .3s, color .3s; }
 .mticks .t.on { background: #16a34a; color: #fff; }
 .mticks .t svg { width: 16px; height: 16px; }
+.mticks .call { color: #fff; background: #0f3d2e; border-radius: 999px; padding: 6px 12px; text-decoration: none; font-size: 13px; }
 .mticks .demo { color: #fbbf24; font-size: 12px; letter-spacing: .12em; align-self: center; margin-right: 6px; }
 `;
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
@@ -52,7 +53,8 @@ export function mountTicks(kn = false) {
     const t = getTicks();
     if (!t) { bar?.remove(); bar = null; return; }
     if (!bar) { bar = document.createElement('div'); bar.id = 'mticks'; bar.className = 'mticks'; bar.setAttribute('aria-label', 'Demo progress'); document.body.prepend(bar); }
-    bar.innerHTML = `<span class="demo">DEMO</span>${STEPS.map(([k, en, knl]) => `<span class="t${t[k] ? ' on' : ''}" data-tick="${k}">${t[k] ? CHECK : DOT}${kn ? knl : en}</span>`).join('')}`;
+    const all = STEPS.every(([k]) => t[k]);
+    bar.innerHTML = `<span class="demo">DEMO</span>${STEPS.map(([k, en, knl]) => `<span class="t${t[k] ? ' on' : ''}" data-tick="${k}">${t[k] ? CHECK : DOT}${kn ? knl : en}</span>`).join('')}${all ? '<a class="call" href="tel:+918065393623">Questions later? Call 080 6539 3623</a>' : ''}`;
   };
   draw();
   window.addEventListener('storage', (e) => { if (e.key === KEY) draw(); });

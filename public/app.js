@@ -177,7 +177,8 @@ function renderRecent() {
         el('button', { type: 'button', class: 'btn primary small', onclick: () => jumpAhead(r) }, needUi('jump', r.lang)))
       : el('button', { type: 'button', class: 'recent-item', onclick: () => resumeRecent(r) },
         el('span', {}, r.title, el('small', {}, `${needUi(r.step, r.lang)}${r.missing?.length ? ` · ${r.missing.slice(0, 3).join(', ')}` : ''}`)),
-        icon('mic')))));
+        icon('mic')))),
+    el('p', { class: 'call-later' }, 'Questions later? Call ', el('a', { href: 'tel:+918065393623' }, '080 6539 3623'), ' · ಪ್ರಶ್ನೆ ಇದ್ದರೆ ಕರೆ ಮಾಡಿ'));
 }
 
 // DEMO: jump past the Sakala time limit and let Watch read the application.

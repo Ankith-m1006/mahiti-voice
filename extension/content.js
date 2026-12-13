@@ -17,7 +17,7 @@
       notMatched: 'ಸರಿಯಾಗಿ ಸಿಗಲಿಲ್ಲ. ಮತ್ತೆ ಹೇಳಿ, ಅಥವಾ ಬಿಡಿ ಎನ್ನಿ.', captcha: 'ಇದು ಕ್ಯಾಪ್ಚಾ. ಇದನ್ನು ನೀವೇ ಟೈಪ್ ಮಾಡಿ.', otp: 'ಇದು ಒಟಿಪಿ. ಇದನ್ನು ನೀವೇ ಟೈಪ್ ಮಾಡಿ.',
       file: 'ಈ ಫೈಲ್ ಅನ್ನು ನೀವೇ ಲಗತ್ತಿಸಿ.', done: 'ಎಲ್ಲಾ ತುಂಬಿದೆ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ, ಸಲ್ಲಿಸುವ ಬಟನ್ ನೀವೇ ಒತ್ತಿ.', stopped: 'ನಿಲ್ಲಿಸಿದೆ.', none: 'ಈ ಪುಟದಲ್ಲಿ ತುಂಬಬೇಕಾದ ಜಾಗ ಸಿಗಲಿಲ್ಲ.',
       ok: 'ಸರಿ · ಮುಂದೆ', redo: 'ಬದಲಿಸಿ', skip: 'ಬಿಡಿ', stop: 'ನಿಲ್ಲಿಸಿ', type: 'ಟೈಪ್ ಮಾಡಿ…', send: 'ಕಳುಹಿಸಿ',
-      foot: 'Unofficial helper · skips captcha and OTP · never submits', badgeFilled: 'filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
+      foot: 'Unofficial helper · skips captcha and OTP · never submits · Call Mahiti 080 6539 3623', badgeFilled: 'filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
       forget: 'ನನ್ನ ಮಾಹಿತಿ ಮರೆತುಬಿಡಿ', askPin: 'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ {what} ಉಳಿಸಿದ್ದೀರಿ. ಬಳಸಲು PIN ಟೈಪ್ ಮಾಡಿ, ಅಥವಾ ಬಿಡಿ ಎನ್ನಿ.', badPin: 'PIN ಸರಿ ಇಲ್ಲ. ಮತ್ತೆ ಟೈಪ್ ಮಾಡಿ, ಅಥವಾ ಬಿಡಿ ಎನ್ನಿ.', offerLast4: '{what} ಕೊನೆಯ 4 ಅಂಕೆ {last4}. ಹಾಕಲೇ?', aadhaarWord: 'ಆಧಾರ್', accountWord: 'ಖಾತೆ', rationWord: 'ಪಡಿತರ ಚೀಟಿ', openPdf: 'PDF ಅನ್ನು ಮಾಹಿತಿಯಲ್ಲಿ ತೆರೆಯಿರಿ', reading: 'ಈ ಪುಟವನ್ನು ಓದುತ್ತಿದ್ದೇನೆ…',
       portalIs: 'ಇದು {name}.', nSchemes: 'ಇಲ್ಲಿ {n} ಯೋಜನೆಗಳಿವೆ.', schemeLine: '{name}. ಕೊನೆಯ ದಿನಾಂಕ {date}.', schemeNoDate: '{name}.',
       askCheck: 'ನಿಮಗೆ ಯಾವುದು ಸಿಗಬಹುದು ಎಂದು ನೋಡೋಣವೇ? ಕೆಲವು ಸಣ್ಣ ಪ್ರಶ್ನೆ ಕೇಳುತ್ತೇನೆ.', checkBtn: 'ಅರ್ಹತೆ ನೋಡಿ', fillBtn: 'ಅರ್ಜಿ ತುಂಬಿಸಿ',
@@ -43,7 +43,7 @@
       notMatched: 'I could not match that. Say it again, or say skip.', captcha: 'This is a captcha. Please type it yourself.', otp: 'This is an OTP. Please type it yourself.',
       file: 'Please attach this file yourself.', done: 'All filled. Please check and press Submit yourself.', stopped: 'Stopped.', none: 'I found no fields to fill on this page.',
       ok: 'OK · next', redo: 'Change', skip: 'Skip', stop: 'Stop', type: 'Type…', send: 'Send',
-      foot: 'Unofficial helper · skips captcha and OTP · never submits', badgeFilled: 'filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
+      foot: 'Unofficial helper · skips captcha and OTP · never submits · Call Mahiti 080 6539 3623', badgeFilled: 'filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
       forget: 'Forget my answers', askPin: 'Your profile has your {what}. Type your PIN to use it, or say skip.', badPin: 'That PIN is not right. Type it again, or say skip.', offerLast4: '{what} ending {last4}. Fill it?', aadhaarWord: 'Aadhaar', accountWord: 'account number', rationWord: 'ration card', openPdf: 'Open PDF in Mahiti', reading: 'Reading this page…',
       portalIs: 'This is {name}.', nSchemes: 'It lists {n} schemes.', schemeLine: '{name}. Last date {date}.', schemeNoDate: '{name}.',
       askCheck: 'Shall we see which ones may suit you? A few quick questions.', checkBtn: 'Check eligibility', fillBtn: 'Fill the form',
@@ -681,10 +681,14 @@
     // The demo journey's last tick (same-site pages share localStorage).
     try { const k = 'mahiti.demo.ticks.v1'; const t = JSON.parse(localStorage.getItem(k) || 'null'); if (t && !t.followup) { t.followup = Date.now(); localStorage.setItem(k, JSON.stringify(t)); window.dispatchEvent(new Event('mahiti-ticks')); } } catch { /* not the demo */ }
     const g = $('#guide');
+    const call = document.createElement('p');
+    call.className = 'foot';
+    call.innerHTML = 'Questions later? Call <a href="tel:+918065393623">080 6539 3623</a> · ಪ್ರಶ್ನೆ ಇದ್ದರೆ ಕರೆ ಮಾಡಿ';
     const warn = document.createElement('p');
     warn.className = 'warn';
     warn.textContent = T[lang].watchWarn;
     g.appendChild(warn);
+    g.appendChild(call);
     for (const L of letterTexts()) {
       const card = document.createElement('div');
       card.className = 'letter';

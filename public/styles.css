@@ -321,3 +321,12 @@ body.choosing .text-row, body.choosing #textToggle { display: none !important; }
 .onboard p { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
 .onboard-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .onboard .linkish { background: none; border: 0; color: var(--muted); font: 600 .85rem var(--body); text-decoration: underline; cursor: pointer; min-height: 44px; }
+
+.call-card { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: 18px; background: #0f3d2e; color: #fff; text-decoration: none; box-shadow: var(--drop); }
+.call-card b { display: block; font: 700 1rem var(--body); }
+.call-card small { display: block; opacity: .85; font-size: .8rem; margin-top: 2px; }
+.call-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #16a34a; flex: none; }
+.call-ic .ic { width: 22px; height: 22px; }
+.unofficial a { color: inherit; font-weight: 700; }
+.call-later { font-size: .85rem; color: var(--muted); margin: 4px 2px 0; }
+.call-later a { color: inherit; font-weight: 700; }
