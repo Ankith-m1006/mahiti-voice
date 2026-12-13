@@ -12,22 +12,15 @@
 
 import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { homedir } from 'node:os';
 import { rootDir } from './rules.js';
 
 const DIRS = [
   join(rootDir, 'knowledge'),
-  join(homedir(), 'ankith-workspace/hacktober-2026/hackathons/india-runs-on-voice-mahiti/knowledge'),
+  ...(process.env.MAHITI_KNOWLEDGE_DIR ? [process.env.MAHITI_KNOWLEDGE_DIR] : []),
 ];
 
 // ---------- 1. files ----------
 let ENTRIES = null;
-
-function asList(j) {
-  if (Array.isArray(j)) return j;
-  for (const k of ['services', 'items', 'entries', 'data', 'schemes']) if (Array.isArray(j?.[k])) return j[k];
-  return [];
-}
 
 let SEVA = [];
 let FAQ = [];

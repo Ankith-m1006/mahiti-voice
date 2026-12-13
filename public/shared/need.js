@@ -79,6 +79,3 @@ export function saveRecent(item) {
   try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 12))); } catch { /* full */ }
   return list;
 }
-export function forgetRecent(id) {
-  try { localStorage.setItem(KEY, JSON.stringify(loadRecent().filter((x) => x.id !== id))); } catch { /* ignore */ }
-}

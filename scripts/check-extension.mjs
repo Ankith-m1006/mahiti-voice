@@ -1,6 +1,6 @@
 // Rehearsal check in real Chrome: node scripts/check-extension.mjs <screenshot dir>  (server on :3000)
 import { chromium } from 'playwright-core';
-const out = process.argv[2];
+const out = process.argv[2] || '.cache/shots';
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 const errors = [];

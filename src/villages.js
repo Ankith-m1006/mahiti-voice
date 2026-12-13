@@ -66,6 +66,7 @@ export function findVillage(said, { taluk = '', district = '', limit = 3 } = {})
   const dCtx = [...ctx, ...(district ? [keyOf(district)] : [])];
   // The first word is usually the village; also try the first two words joined.
   const keys = [...new Set([soundKey(words[0]), words[1] ? soundKey(words[0] + words[1]) : null].filter((k) => k && k.length >= 3))];
+  if (!keys.length) return [];
   const scored = [];
   for (const r of rows) {
     if (!r.gp) continue;

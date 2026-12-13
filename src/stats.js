@@ -60,6 +60,3 @@ export function stats() {
   return { drafts: s.drafts, forms: s.forms, fields: s.fields, langs: s.langs, medianSeconds: median, userTests: userTests() };
 }
 
-export function resetStats() {
-  state = { drafts: 0, forms: 0, fields: 0, langs: {}, seconds: [] };
-}

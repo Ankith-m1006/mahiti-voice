@@ -17,16 +17,17 @@ export function getTicks() {
   try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; }
 }
 export function demoOn() { return Boolean(getTicks()); }
-export function startDemo() { localStorage.setItem(KEY, JSON.stringify({})); }
+export function startDemo() { try { localStorage.setItem(KEY, JSON.stringify({})); } catch { /* private mode */ } window.dispatchEvent(new Event('mahiti-ticks')); }
 export function tick(step) {
   const t = getTicks();
   if (!t || t[step]) return;
   t[step] = Date.now();
-  localStorage.setItem(KEY, JSON.stringify(t));
+  try { localStorage.setItem(KEY, JSON.stringify(t)); } catch { return; }
   window.dispatchEvent(new Event('mahiti-ticks'));
 }
 export function resetDemo() {
   for (const k of [KEY, 'mahiti.recent.v1', 'mahiti.intent.v1', 'mahiti.profile.v1', 'mahiti.requests.v1', 'mahiti.demo.app.v1']) localStorage.removeItem(k);
+  window.dispatchEvent(new Event('mahiti-ticks'));
 }
 
 const CSS = `

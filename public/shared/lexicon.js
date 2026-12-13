@@ -366,5 +366,3 @@ export function fixDomainWords(text) {
   return out;
 }
 
-// Words the second listener is told to expect.
-export const DOMAIN_HINTS = 'ಇ-ಖಾತಾ (e-Khata), ಇ-ಸ್ವತ್ತು, ಪಹಣಿ (RTC), ಸೇವಾ ಸಿಂಧು, ಗೃಹಲಕ್ಷ್ಮಿ, ಗೃಹಜ್ಯೋತಿ, ಪಡಿತರ ಚೀಟಿ, ಪಿಂಚಣಿ, ಮಾಹಿತಿ ಹಕ್ಕು, ವಾರ್ಡ್, ಗ್ರಾಮ ಪಂಚಾಯಿತಿ';

@@ -521,29 +521,6 @@ function speak(lines, done) {
   browserSpeak(lines, done);
 }
 
-// Join the reply into a few longer pieces so the voice flows, ask for all
-// of them at once, and play them back to back (no wait between sentences).
-// The first sentence goes alone so Mahiti starts talking in about a second;
-// the rest is grouped and fetched meanwhile, so it is ready when needed.
-function speechChunks(lines, max = 320) {
-  const all = lines.map((l) => String(l).trim()).filter(Boolean);
-  if (!all.length) return [];
-  if (all[0].length > 90) {
-    const m = all[0].match(/^(.{4,90}?[.?!।])\s+(.+)$/);
-    if (m) all.splice(0, 1, m[1], m[2]);
-  }
-  const out = [all[0]];
-  let cur = '';
-  for (const raw of all.slice(1)) {
-    const line = String(raw).trim();
-    if (!line) continue;
-    if (cur && (cur.length + line.length + 1) > max) { out.push(cur); cur = ''; }
-    cur = cur ? `${cur} ${line}` : line;
-  }
-  if (cur) out.push(cur);
-  return out;
-}
-
 // Sentence by sentence: every sentence is requested at once (Sarvam takes
 // 3-6 s per request, longer for longer text), then played back to back on
 // one Web Audio clock, so there is no gap or cut between them. A sentence
