@@ -18,7 +18,7 @@
       file: 'ಈ ಫೈಲ್ ಅನ್ನು ನೀವೇ ಲಗತ್ತಿಸಿ.', done: 'ಎಲ್ಲಾ ತುಂಬಿದೆ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ, ಸಲ್ಲಿಸುವ ಬಟನ್ ನೀವೇ ಒತ್ತಿ.', stopped: 'ನಿಲ್ಲಿಸಿದೆ.', none: 'ಈ ಪುಟದಲ್ಲಿ ತುಂಬಬೇಕಾದ ಜಾಗ ಸಿಗಲಿಲ್ಲ.',
       ok: 'ಸರಿ · ಮುಂದೆ', redo: 'ಬದಲಿಸಿ', skip: 'ಬಿಡಿ', stop: 'ನಿಲ್ಲಿಸಿ', type: 'ಟೈಪ್ ಮಾಡಿ…', send: 'ಕಳುಹಿಸಿ',
       foot: 'Skips captcha and OTP · never submits', badgeFilled: '✓ filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
-      forget: 'ನನ್ನ ಮಾಹಿತಿ ಮರೆತುಬಿಡಿ', openPdf: 'PDF ಅನ್ನು ಮಾಹಿತಿಯಲ್ಲಿ ತೆರೆಯಿರಿ', reading: 'ಈ ಪುಟವನ್ನು ಓದುತ್ತಿದ್ದೇನೆ…',
+      forget: 'ನನ್ನ ಮಾಹಿತಿ ಮರೆತುಬಿಡಿ', askPin: 'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ {what} ಉಳಿಸಿದ್ದೀರಿ. ಬಳಸಲು PIN ಟೈಪ್ ಮಾಡಿ, ಅಥವಾ ಬಿಡಿ ಎನ್ನಿ.', badPin: 'PIN ಸರಿ ಇಲ್ಲ. ಮತ್ತೆ ಟೈಪ್ ಮಾಡಿ, ಅಥವಾ ಬಿಡಿ ಎನ್ನಿ.', offerLast4: '{what} ಕೊನೆಯ 4 ಅಂಕೆ {last4}. ಹಾಕಲೇ?', aadhaarWord: 'ಆಧಾರ್', accountWord: 'ಖಾತೆ', rationWord: 'ಪಡಿತರ ಚೀಟಿ', openPdf: 'PDF ಅನ್ನು ಮಾಹಿತಿಯಲ್ಲಿ ತೆರೆಯಿರಿ', reading: 'ಈ ಪುಟವನ್ನು ಓದುತ್ತಿದ್ದೇನೆ…',
       portalIs: 'ಇದು {name}.', nSchemes: 'ಇಲ್ಲಿ {n} ಯೋಜನೆಗಳಿವೆ.', schemeLine: '{name}. ಕೊನೆಯ ದಿನಾಂಕ {date}.', schemeNoDate: '{name}.',
       askCheck: 'ನಿಮಗೆ ಯಾವುದು ಸಿಗಬಹುದು ಎಂದು ನೋಡೋಣವೇ? ಕೆಲವು ಸಣ್ಣ ಪ್ರಶ್ನೆ ಕೇಳುತ್ತೇನೆ.', checkBtn: 'ಅರ್ಹತೆ ನೋಡಿ', fillBtn: 'ಅರ್ಜಿ ತುಂಬಿಸಿ',
       qCategory: 'ನಿಮ್ಮ ವರ್ಗ ಯಾವುದು? ಎಸ್‌ಸಿ, ಎಸ್‌ಟಿ, ಒಬಿಸಿ, ಅಥವಾ ಸಾಮಾನ್ಯ?', qLevel: 'ಯಾವ ತರಗತಿ ಅಥವಾ ಕೋರ್ಸ್?', qGender: 'ನೀವು ಮಹಿಳೆಯೇ ಪುರುಷರೇ?', qTax: 'ನಿಮ್ಮ ಕುಟುಂಬದಲ್ಲಿ ಯಾರಾದರೂ ಆದಾಯ ತೆರಿಗೆ ಕಟ್ಟುತ್ತಾರೆಯೇ?', woman: 'ಮಹಿಳೆ', man: 'ಪುರುಷ', yesPay: 'ಹೌದು, ಕಟ್ಟುತ್ತಾರೆ', noPay: 'ಇಲ್ಲ', neither: 'ಯಾವುದೂ ಇಲ್ಲ', qIncome: 'ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ ಎಷ್ಟು? ಉದಾಹರಣೆಗೆ, ಎರಡು ಲಕ್ಷ.',
@@ -44,7 +44,7 @@
       file: 'Please attach this file yourself.', done: 'All filled. Please check and press Submit yourself.', stopped: 'Stopped.', none: 'I found no fields to fill on this page.',
       ok: 'OK · next', redo: 'Change', skip: 'Skip', stop: 'Stop', type: 'Type…', send: 'Send',
       foot: 'Skips captcha and OTP · never submits', badgeFilled: '✓ filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
-      forget: 'Forget my answers', openPdf: 'Open PDF in Mahiti', reading: 'Reading this page…',
+      forget: 'Forget my answers', askPin: 'Your profile has your {what}. Type your PIN to use it, or say skip.', badPin: 'That PIN is not right. Type it again, or say skip.', offerLast4: '{what} ending {last4}. Fill it?', aadhaarWord: 'Aadhaar', accountWord: 'account number', rationWord: 'ration card', openPdf: 'Open PDF in Mahiti', reading: 'Reading this page…',
       portalIs: 'This is {name}.', nSchemes: 'It lists {n} schemes.', schemeLine: '{name}. Last date {date}.', schemeNoDate: '{name}.',
       askCheck: 'Shall we see which ones may suit you? A few quick questions.', checkBtn: 'Check eligibility', fillBtn: 'Fill the form',
       qCategory: 'Your category: SC, ST, OBC or General?', qLevel: 'Which class or course?', qGender: 'Are you a woman or a man?', qTax: 'Does anyone in your family pay income tax?', woman: 'Woman', man: 'Man', yesPay: 'Yes, someone pays', noPay: 'No', neither: 'Neither', qIncome: 'Annual family income? For example, two lakh.',
@@ -387,6 +387,14 @@
       return;
     }
     st.phase = 'answer';
+    if (sensitiveField(f)) {
+      trySensitive(f).then((handled) => { if (!handled) askPlain(f, label); });
+      return;
+    }
+    askPlain(f, label);
+  }
+
+  function askPlain(f, label) {
     const pre = prefillFor(f);
     if (pre) {
       $('#question').textContent = label;
@@ -440,6 +448,7 @@
   }
 
   function onAnswer(text) {
+    if (st.phase === 'pin') return pinAnswer(text);
     if (st.guiding && guideAnswer(text) !== false) return;
     const cmd = kit.panelCommand(text);
     if (cmd === 'stop') return stop();
@@ -686,6 +695,74 @@
     }
     $('#question').textContent = T[lang].lettersReady;
     speak(`${tr('lettersReady')} ${tr('watchWarn')}`);
+  }
+
+
+  // ---------- sensitive fields from the encrypted profile ----------
+  // Aadhaar, bank account and ration card numbers stay encrypted in the
+  // Mahiti Profile. On such a field Mahiti asks for the PIN, then reads
+  // back only the last 4 digits and fills after a yes. (Same-origin pages
+  // only for now; the installed extension asks the person to type it.)
+  let vaultMod = null;
+  let vaultApi = null;
+  function sensitiveField(f) {
+    const l = `${f.label} ${f.el?.name ?? ''}`.toLowerCase();
+    if (f.kind === 'aadhaar') return 'aadhaar';
+    if (/account (no|number)|bank account|ಖಾತೆ ಸಂಖ್ಯೆ/.test(l) && !/linked|\?/.test(l)) return 'bank_account';
+    if (/ration card (no|number)|ಪಡಿತರ ಚೀಟಿ ಸಂಖ್ಯೆ/.test(l)) return 'ration_card';
+    return null;
+  }
+  async function getVault() {
+    if (inExtension) return null;
+    try {
+      if (!vaultMod) vaultMod = await import('/profile/vault.js');
+      if (!vaultApi) vaultApi = vaultMod.createVault(vaultMod.indexedStore());
+      return (await vaultApi.people()).length ? vaultApi : null;
+    } catch { return null; }
+  }
+  const WHAT = (key) => T[lang][{ aadhaar: 'aadhaarWord', bank_account: 'accountWord', ration_card: 'rationWord' }[key]];
+  async function trySensitive(f) {
+    const key = sensitiveField(f);
+    if (!key) return false;
+    const v = await getVault();
+    if (!v) return false;
+    if (v.isUnlocked()) return offerSensitive(f, key);
+    st.phase = 'pin';
+    st.pinFor = { f, key };
+    $('#typedIn').type = 'password';
+    $('#typedIn').inputMode = 'numeric';
+    $('#question').textContent = tr('askPin', { what: WHAT(key) });
+    sayThenListen(tr('askPin', { what: WHAT(key) }));
+    return true;
+  }
+  async function offerSensitive(f, key) {
+    let value = null;
+    try { value = await vaultApi.get(key); } catch { value = null; }
+    if (!value) { st.phase = 'answer'; return false; }
+    const last4 = String(value).replace(/\D/g, '').slice(-4) || String(value).slice(-4);
+    const q = tr('offerLast4', { what: WHAT(key), last4 });
+    $('#question').textContent = q;
+    showChoices([
+      { key: 'yes', label: T[lang].saveYes.split(',')[0], words: ['ಹೌದು', 'ಸರಿ', 'ಹಾಕಿ', 'yes', 'ok', 'हाँ'] },
+      { key: 'no', label: T[lang].noThanks, words: ['ಬೇಡ', 'ಇಲ್ಲ', 'no', 'नहीं'] },
+    ], (c) => {
+      st.guiding = false;
+      if (c.key === 'yes') { kit.setValue(f.el, String(value).replace(/\s/g, '')); badge(f, T[lang].badgeFilled, '#2f5bff'); }
+      st.i += 1; ask();
+    });
+    st.guiding = true; // so the yes/no is read by the choice handler
+    sayThenListen(q);
+    return true;
+  }
+  async function pinAnswer(text) {
+    const cmd = kit.panelCommand(text);
+    const restore = () => { $('#typedIn').type = 'text'; $('#typedIn').inputMode = ''; };
+    if (cmd === 'skip' || cmd === 'stop') { restore(); st.phase = 'answer'; if (cmd === 'stop') return stop(); st.i += 1; return ask(); }
+    const pin = kit.asciiDigits(text).replace(/\D/g, '');
+    for (const p of await vaultApi.people()) {
+      try { await vaultApi.unlock(p.id, pin); restore(); return offerSensitive(st.pinFor.f, st.pinFor.key); } catch { /* try the next person */ }
+    }
+    sayThenListen(tr('badPin'));
   }
 
   // ---------- page-aware guide ----------

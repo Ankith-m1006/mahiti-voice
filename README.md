@@ -10,6 +10,14 @@ Two more parts:
 - **How do I apply**, by voice, for a ration card, an income or caste certificate, a passport, an Aadhaar update and pensions. Every fact is sourced, and anything not checked on an official page is marked "please confirm".
 - **The Mahiti extension** (`extension/`). A ಮಾಹಿತಿ button on any government form asks each field in Kannada, fills it (names in English letters: ಸಿದ್ದಮ್ಮ → Siddamma), reads it back, skips captcha and OTP, and never presses Submit.
 
+Mahiti stays with you from the first form to the final answer: it remembers you, fills for you, explains the paper, and follows up after you submit, in Kannada.
+
+Three more parts:
+- **Page guide** (extension): on a portal that lists schemes, Mahiti reads the page, gives a short Kannada tour while highlighting each line it reads, asks only the questions the rules need, says which schemes you *may* qualify for (never "you will get it"), and reads the documents to keep ready. Every fact must be on the page line it cites; anything else is dropped. Demo: `/demo/guarantee-schemes.html`.
+- **Mahiti Watch** (extension): on an application status page, Mahiti works out the Sakala time limit (`rules/sakala.json`, each rule sourced), counts working days late, estimates the compensation on the October 2026 graded scale (marked "please confirm": news source), and drafts the compensation claim with the GSC number plus an RTI asking the reason for delay, or an appeal if rejected. Demo: `/demo/status-page.html`.
+- **PDF Help** (`/pdf/`): opens any PDF form in Mahiti's own viewer, finds the fields and the signature / photo / thumb / date spots, explains each by Kannada voice, fills typed fields from your profile after a yes, and gives a guide copy (stamped "ಇಲ್ಲಿ ಸಹಿ ಮಾಡಿ →") and a clean copy to submit. Installable, so it appears in "Open with" for PDFs. Demo: the DEMO sample form and your own RTI PDF.
+- **Mahiti Profile** (`/profile/`): say your details once, or "Connect DigiLocker". **The DigiLocker connection is a demo mock that returns sample data**; a real connection comes after DigiLocker approves Mahiti as a requester. Everything is read back for a yes and stored only on the device, encrypted (AES-GCM, a random IV per record, key from your PIN via PBKDF2), one PIN per person on a shared phone, auto-lock, "forget me". Aadhaar and bank account are offered on a form only after the PIN, by their last 4 digits. Mahiti never asks for an OTP and never stores card numbers, CVV or PINs.
+
 Mahiti prepares. The citizen checks, signs and submits through the existing government channels.
 
 Built for "India Runs on Voice / Build for Bharat" (Scaler x Wispr Flow), theme: public infrastructure and civic services. Round 2 build, extended for the 13 Dec 2026 finale.
@@ -27,7 +35,7 @@ Without Docker (Node 20 or later):
 ```
 npm ci
 npm start          # http://localhost:3000
-npm test           # 86 tests
+npm test           # 111 tests
 node scripts/e2e.mjs /tmp   # end-to-end voice run in Chrome (server running)
 ```
 

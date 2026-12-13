@@ -350,6 +350,35 @@ const shot = (p, name) => p.screenshot({ path: `${out}/e2e-${name}.png` });
   await p.close();
 }
 
+// K. Sensitive field on a form: PIN, last 4 read back, filled only after yes.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+  const p = await ctx.newPage();
+  p.errors = [];
+  p.on('pageerror', (e) => p.errors.push(String(e)));
+  p.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text())) p.errors.push(m.text()); });
+  await p.addInitScript(FAKE);
+  await p.goto(`${BASE}/profile/?browservoice`);
+  await p.waitForFunction(() => window.mahitiProfile);
+  await p.evaluate(async () => { await window.mahitiProfile.vault.create('Amma', '4821'); await window.mahitiProfile.vault.put('aadhaar', '999988887777'); });
+  await p.goto(`${BASE}/demo/ration-card-form.html?browservoice`);
+  await p.waitForFunction(() => window.mahitiForm);
+  await p.evaluate(() => window.mahitiForm.start());
+  await p.waitForTimeout(400);
+  for (const t of ['ತುಮಕೂರು', 'ಸರಿ', 'ಗುಬ್ಬಿ', 'ಸರಿ', 'ಸಿದ್ದಮ್ಮ', 'ಸರಿ', 'ಹೆಣ್ಣು', 'ಸರಿ']) await say(p, t, 350);
+  await p.waitForTimeout(400);
+  const q1 = await p.evaluate(() => [...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot).shadowRoot.querySelector('#question').textContent);
+  ok(/PIN/.test(q1), `K Aadhaar field asks for the profile PIN (${q1.slice(0, 60)})`);
+  await say(p, '4821', 1500);
+  const q2 = await p.evaluate(() => [...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot).shadowRoot.querySelector('#question').textContent);
+  ok(/7777/.test(q2) && !/99998888/.test(q2), `K only the last 4 digits are read back (${q2})`);
+  ok((await p.evaluate(() => document.getElementById('f').aadhaar.value)) === '', 'K not filled before the yes');
+  await say(p, 'ಹೌದು', 500);
+  ok((await p.evaluate(() => document.getElementById('f').aadhaar.value)) === '999988887777', 'K filled after the yes');
+  ok(p.errors.length === 0, `K no console errors ${p.errors.join(' | ')}`);
+  await ctx.close();
+}
+
 await browser.close();
 console.log(fails.length ? `\n${fails.length} FAILED` : '\nALL PASSED');
 process.exit(fails.length ? 1 : 0);
