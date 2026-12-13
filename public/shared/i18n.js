@@ -421,6 +421,8 @@ export const UI = {
   impactForms: { en: 'forms filled by voice', kn: 'ಧ್ವನಿಯಿಂದ ತುಂಬಿದ ಅರ್ಜಿಗಳು', hi: 'बोलकर भरे फ़ॉर्म' },
   impactTime: { en: 'median, first word to PDF', kn: 'ಮೊದಲ ಮಾತಿನಿಂದ PDF ವರೆಗೆ (ಸರಾಸರಿ)', hi: 'पहले शब्द से PDF तक (मध्य)' },
   impactTested: { en: 'real people tested it · {n} finished on their own', kn: 'ನಿಜವಾದ ಜನ ಪರೀಕ್ಷಿಸಿದರು · {n} ಜನ ತಾವೇ ಮುಗಿಸಿದರು', hi: 'असली लोगों ने आज़माया · {n} ने खुद पूरा किया' },
+  yesBtn: { en: 'Yes', kn: 'ಹೌದು', hi: 'हाँ' },
+  noBtn: { en: 'No', kn: 'ಇಲ್ಲ', hi: 'नहीं' },
   readyLabel: { en: 'READY', kn: 'READY · ಸಿದ್ಧ', hi: 'READY · तैयार' },
   pointOk: { en: 'Is point {n} right?', kn: 'ಅಂಶ {n} ಸರಿಯೇ?', hi: 'बिंदु {n} ठीक है?' },
   fullText: { en: 'Full text', kn: 'ಪೂರ್ಣ ಪಠ್ಯ', hi: 'पूरा पाठ' },

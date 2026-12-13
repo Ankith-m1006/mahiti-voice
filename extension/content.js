@@ -13,21 +13,21 @@
   const T = {
     kn: {
       brand: 'ಮಾಹಿತಿ', start: 'ಮಾಹಿತಿ', field: 'FIELD {i} OF {n}', heard: 'ಕೇಳಿದ್ದು · heard', wants: 'Form wants English',
-      ask: '{label} ಏನು?', askSelect: '{label} ಯಾವುದು? {opts}', askRadio: '{label}: {opts}?', filled: '“{v}” ಎಂದು ತುಂಬಿದೆ. ಸರಿಯೇ?',
+      ask: '{label} ಏನು?', needAnswer: 'ದಯವಿಟ್ಟು {label} ಹೇಳಿ.', askSelect: '{label} ಯಾವುದು? {opts}', askRadio: '{label}: {opts}?', filled: '“{v}” ಎಂದು ತುಂಬಿದೆ. ಸರಿಯೇ?',
       notMatched: 'ಸರಿಯಾಗಿ ಸಿಗಲಿಲ್ಲ. ಮತ್ತೆ ಹೇಳಿ, ಅಥವಾ ಬಿಡಿ ಎನ್ನಿ.', captcha: 'ಇದು ಕ್ಯಾಪ್ಚಾ. ಇದನ್ನು ನೀವೇ ಟೈಪ್ ಮಾಡಿ.', otp: 'ಇದು ಒಟಿಪಿ. ಇದನ್ನು ನೀವೇ ಟೈಪ್ ಮಾಡಿ.',
       file: 'ಈ ಫೈಲ್ ಅನ್ನು ನೀವೇ ಲಗತ್ತಿಸಿ.', done: 'ಎಲ್ಲಾ ತುಂಬಿದೆ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ, ಸಲ್ಲಿಸುವ ಬಟನ್ ನೀವೇ ಒತ್ತಿ.', stopped: 'ನಿಲ್ಲಿಸಿದೆ.', none: 'ಈ ಪುಟದಲ್ಲಿ ತುಂಬಬೇಕಾದ ಜಾಗ ಸಿಗಲಿಲ್ಲ.',
       ok: 'ಸರಿ · ಮುಂದೆ', redo: 'ಬದಲಿಸಿ', skip: 'ಬಿಡಿ', stop: 'ನಿಲ್ಲಿಸಿ', type: 'ಟೈಪ್ ಮಾಡಿ…', send: 'ಕಳುಹಿಸಿ',
       foot: 'Skips captcha and OTP · never submits · nothing stored', badgeFilled: '✓ filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
-      listening: 'ಕೇಳುತ್ತಿದೆ…', speak: 'ಒತ್ತಿ ಮಾತನಾಡಿ',
+      listening: 'ಕೇಳುತ್ತಿದೆ… ಮಾತನಾಡಿ', speak: 'ಒತ್ತಿ ಮಾತನಾಡಿ', noMic: 'ಮೈಕ್ ಅನುಮತಿ ಸಿಗಲಿಲ್ಲ. ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ.',
     },
     en: {
       brand: 'ಮಾಹಿತಿ', start: 'ಮಾಹಿತಿ', field: 'FIELD {i} OF {n}', heard: 'heard', wants: 'Form wants English',
-      ask: 'Say the {label}.', askSelect: 'Which {label}? {opts}', askRadio: '{label}: {opts}?', filled: 'Filled “{v}”. Is that right?',
+      ask: 'Say the {label}.', needAnswer: 'Please say the {label}.', askSelect: 'Which {label}? {opts}', askRadio: '{label}: {opts}?', filled: 'Filled “{v}”. Is that right?',
       notMatched: 'I could not match that. Say it again, or say skip.', captcha: 'This is a captcha. Please type it yourself.', otp: 'This is an OTP. Please type it yourself.',
       file: 'Please attach this file yourself.', done: 'All filled. Please check and press Submit yourself.', stopped: 'Stopped.', none: 'I found no fields to fill on this page.',
       ok: 'OK · next', redo: 'Change', skip: 'Skip', stop: 'Stop', type: 'Type…', send: 'Send',
       foot: 'Skips captcha and OTP · never submits · nothing stored', badgeFilled: '✓ filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
-      listening: 'Listening…', speak: 'Tap to speak',
+      listening: 'Listening… speak now', speak: 'Tap to speak', noMic: 'No microphone permission. Type below.',
     },
   };
   const lang = (document.documentElement.lang || '').startsWith('en') && !/[ಀ-೿]/.test(document.body.innerText.slice(0, 4000)) ? 'en' : 'kn';
@@ -73,6 +73,16 @@
     .keys .go, .typed button { background: #2f5bff; color: #fff; box-shadow: none; }
     .typed { display: flex; gap: 8px; } .typed input { flex: 1; min-width: 0; min-height: 44px; border: 0; border-radius: 12px; padding: 0 12px; box-shadow: 0 0 0 1px rgba(20,20,20,.1); font-size: 14px; }
     .typed button { padding: 0 14px; }
+    .talk { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border: 0; border-radius: 16px; background: #141414; color: #f5f3ee; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .talk .dot { width: 12px; height: 12px; border-radius: 50%; background: #8ea6ff; }
+    .listening .talk { background: #2f5bff; }
+    .listening .talk .dot { background: #fff; animation: pulse 1s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.5); opacity: .6; } }
+    @media (prefers-reduced-motion: reduce) { .listening .talk .dot { animation: none; } }
+    .live { margin: 0; min-height: 1.2em; font-size: 14px; color: #2f5bff; font-weight: 600; }
+    .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .opts button { min-height: 48px; border: 0; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(20,20,20,.1); font-weight: 600; font-size: 14px; cursor: pointer; color: #141414; }
+    .confirming .typed { display: none; }
     .foot { margin: 0; font-size: 11px; color: #6e6b66; text-align: center; }
     .close { background: none; border: 0; font-size: 20px; cursor: pointer; color: #6e6b66; min-width: 44px; min-height: 44px; }
   </style>
@@ -86,7 +96,10 @@
       <div class="hr" id="hr"></div>
       <div class="row" id="enRow"><span class="k">${T[lang].wants}</span><span class="en" id="enVal"></span></div>
     </div>
+    <button class="talk" id="talk" type="button"><span class="dot"></span><span id="talkLabel">${T[lang].speak}</span></button>
+    <p class="live" id="live" aria-live="polite"></p>
     <p class="say" id="say" aria-live="polite"></p>
+    <div class="opts hidden" id="opts"></div>
     <form class="typed" id="typed"><input id="typedIn" placeholder="${T[lang].type}" aria-label="${T[lang].type}"><button type="submit">${T[lang].send}</button></form>
     <div class="keys">
       <button class="go" data-cmd="next">${T[lang].ok}</button><button data-cmd="redo">${T[lang].redo}</button>
@@ -138,17 +151,56 @@
     try { st.rec?.abort(); } catch { /* ignore */ }
     const rec = new SR();
     rec.lang = lang === 'kn' ? 'kn-IN' : 'en-IN';
-    rec.interimResults = false;
-    rec.maxAlternatives = 1;
+    rec.interimResults = true;
+    rec.maxAlternatives = 4;
     let got = '';
-    rec.onresult = (e) => { got = e.results[0][0].transcript; };
-    rec.onend = () => { panel.classList.remove('listening'); st.rec = null; if (rec._aborted) return; if (got.trim()) onAnswer(got.trim()); };
-    rec.onerror = () => { panel.classList.remove('listening'); };
+    let alts = [];
+    rec.onresult = (e) => {
+      let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i += 1) {
+        const r = e.results[i];
+        if (r.isFinal) { got += r[0].transcript; alts = Array.from(r).map((a) => a.transcript.trim()); } else interim += r[0].transcript;
+      }
+      $('#live').textContent = (got + interim).trim();
+    };
+    rec.onend = () => {
+      if (st.rec !== rec) return; // an older session stopped by a button
+      panel.classList.remove('listening');
+      $('#talkLabel').textContent = T[lang].speak;
+      st.rec = null;
+      if (rec._aborted) return;
+      if (got.trim()) onAnswer(bestHeard(got.trim(), alts));
+    };
+    rec.onerror = (e) => {
+      panel.classList.remove('listening');
+      $('#talkLabel').textContent = T[lang].speak;
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') $('#say').textContent = T[lang].noMic;
+    };
     st.rec = rec;
+    $('#live').textContent = '';
     panel.classList.add('listening');
-    try { rec.start(); } catch { panel.classList.remove('listening'); }
+    $('#talkLabel').textContent = T[lang].listening;
+    try { rec.start(); } catch { panel.classList.remove('listening'); $('#talkLabel').textContent = T[lang].speak; }
   }
-  function stopListening() { if (st.rec) { st.rec._aborted = true; try { st.rec.abort(); } catch { /* ignore */ } } }
+  // Prefer the recogniser's guess that fits what was asked: a command when
+  // confirming, an option when choosing.
+  function bestHeard(first, alts) {
+    if (alts.length < 2) return first;
+    const f = current();
+    const fits = (t) => (st.phase === 'confirm' ? Boolean(kit.panelCommand(t)) : f?.options ? Boolean(kit.matchOption(t, f.options)) : false);
+    if (fits(first)) return first;
+    return alts.find(fits) ?? first;
+  }
+
+  function stopListening() {
+    if (!st.rec) return;
+    const rec = st.rec;
+    rec._aborted = true;
+    st.rec = null;
+    panel.classList.remove('listening');
+    $('#talkLabel').textContent = T[lang].speak;
+    try { rec.abort(); } catch { /* ignore */ }
+  }
   const sayThenListen = (text) => speak(text, listen);
 
   // ---------- the walk through the form ----------
@@ -197,6 +249,22 @@
     if (f.kind === 'select' && opts.length && opts.length <= 6) q = tr('askSelect', { label, opts: opts.map((o) => kit.labelFor(o.text, lang)).join(', ') });
     if (f.kind === 'radio') q = tr('askRadio', { label, opts: opts.map((o) => kit.labelFor(o.text, lang)).join(', ') });
     $('#question').textContent = q;
+    panel.classList.remove('confirming');
+    $('#live').textContent = '';
+    // Choices are buttons as well as words.
+    const box = $('#opts');
+    box.innerHTML = '';
+    const tappable = f.kind === 'radio' || (f.kind === 'select' && opts.length <= 8);
+    box.classList.toggle('hidden', !tappable || !opts.length);
+    if (tappable) {
+      for (const o of opts) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = kit.labelFor(o.text, lang) || o.text;
+        b.addEventListener('click', () => { stopListening(); speechSynthesis?.cancel(); fill(current(), o.text); });
+        box.appendChild(b);
+      }
+    }
     sayThenListen(q);
   }
 
@@ -210,7 +278,13 @@
       if (cmd === 'redo') { clear(current()); st.phase = 'answer'; return ask(); }
       // Anything else during confirm is a new answer for the same field.
     }
-    fill(current(), text);
+    // "ಸರಿ" / "yes" is not a name or an address: ask for the answer again,
+    // unless the field really has such an option.
+    const f = current();
+    if ((cmd === 'next' || cmd === 'redo') && !(f.options && kit.matchOption(text, f.options))) {
+      return sayThenListen(tr('needAnswer', { label: kit.labelFor(f.label, lang) || f.label }));
+    }
+    fill(f, text);
   }
 
   function clear(f) {
@@ -240,6 +314,8 @@
     $('#enRow').classList.toggle('hidden', !english);
     $('#enVal').textContent = english ?? '';
     st.phase = 'confirm';
+    panel.classList.add('confirming');
+    $('#opts').classList.add('hidden');
     sayThenListen(tr('filled', { v: kit.readBack(f.kind, shown) }));
   }
 
@@ -288,6 +364,7 @@
   // ---------- wiring ----------
   $('.fab').addEventListener('click', start);
   $('.close').addEventListener('click', () => { stop(); panel.classList.add('hidden'); $('.fab').classList.remove('hidden'); });
+  $('#talk').addEventListener('click', () => { if (!st.running) { start(); return; } if (panel.classList.contains('listening')) { stopListening(); panel.classList.remove('listening'); $('#talkLabel').textContent = T[lang].speak; return; } speechSynthesis?.cancel(); panel.classList.remove('speaking'); listen(); });
   $('#orb').addEventListener('click', () => { speechSynthesis?.cancel(); panel.classList.remove('speaking'); listen(); });
   root.querySelectorAll('[data-cmd]').forEach((b) => b.addEventListener('click', () => {
     stopListening(); speechSynthesis?.cancel();

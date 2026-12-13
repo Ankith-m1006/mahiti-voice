@@ -59,3 +59,13 @@ test('place kind: Bengaluru ward is urban, village is rural', () => {
   assert.equal(placeKind('ದೊಡ್ಡಬಳ್ಳಾಪುರ ತಾಲ್ಲೂಕು, ಮಾಕಳಿ ಗ್ರಾಮ'), 'rural');
   assert.equal(placeKind('Jayanagar'), null);
 });
+
+test('short Indic command words only match whole words', async () => {
+  const { isCommand } = await import('../public/shared/lexicon.js');
+  assert.ok(!isCommand('ಹೌದಾ ನೋಡಿ', 'no'));
+  assert.ok(isCommand('ಹೌದಾ ನೋಡಿ', 'yes'));
+  assert.ok(isCommand('ನೋ', 'no'));
+  assert.ok(!isCommand('करना है', 'no'));
+  assert.ok(isCommand('ना', 'no'));
+  assert.ok(!isCommand('ರಸ್ತೆ ಹಾಳಾಗಿದೆ', 'yes'));
+});

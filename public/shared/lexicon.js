@@ -35,6 +35,9 @@ function hasKeyword(m, kw) {
   if (/^[a-z0-9 ]+$/.test(k)) {
     return new RegExp(`(^|\\s)${k.replace(/ /g, '\\s')}(\\s|$)`).test(m);
   }
+  // Very short Indic words (ನೋ, ಹಾ, ना, जी) only count as whole words, so
+  // ನೋಡಿ ("look") is not "no" and करना is not "ना".
+  if ([...k].length <= 2) return m.split(' ').includes(k);
   return m.includes(k);
 }
 

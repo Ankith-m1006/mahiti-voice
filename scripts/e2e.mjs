@@ -1,0 +1,209 @@
+// End-to-end voice rehearsal with a scripted speaker: replaces the browser's
+// microphone and voice so the real listen/speak loop runs, then walks every
+// flow. Usage: node scripts/e2e.mjs <screenshot dir>   (server on :3000)
+import { chromium } from 'playwright-core';
+
+const out = process.argv[2] ?? '/tmp';
+const BASE = 'http://localhost:3000';
+const fails = [];
+const ok = (cond, what) => { if (!cond) fails.push(what); console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`); };
+
+// A fake SpeechRecognition and speechSynthesis, driven by window.__queue.
+const FAKE = () => {
+  window.__queue = [];
+  window.__heardLog = [];
+  window.__spoken = [];
+  class FakeSR {
+    constructor() { this.lang = 'kn-IN'; }
+    start() {
+      const tick = () => {
+        if (this._aborted) { this.onend?.(); return; }
+        const next = window.__queue.shift();
+        if (!next) { setTimeout(tick, 30); return; }
+        const item = typeof next === 'string' ? { text: next } : next;
+        const alts = [item.text, ...(item.alts ?? [])].map((t) => ({ transcript: t, confidence: item.conf ?? 0.9 }));
+        const result = Object.assign(alts, { isFinal: true });
+        window.__heardLog.push(item.text);
+        this.onresult?.({ resultIndex: 0, results: [result] });
+        setTimeout(() => this.onend?.(), 10);
+      };
+      setTimeout(tick, 20);
+    }
+    stop() { this._aborted = true; }
+    abort() { this._aborted = true; }
+  }
+  window.SpeechRecognition = FakeSR;
+  window.webkitSpeechRecognition = FakeSR;
+  const voices = [{ lang: 'kn-IN', name: 'Kn' }, { lang: 'hi-IN', name: 'Hi' }, { lang: 'en-IN', name: 'En' }];
+  window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  window.speechSynthesis.getVoices = () => voices;
+  window.speechSynthesis.speak = (u) => { window.__spoken.push(u.text); setTimeout(() => u.onend?.(), 5); };
+  window.speechSynthesis.cancel = () => {};
+  navigator.mediaDevices.getUserMedia = async () => { throw new Error('no mic in test'); };
+};
+
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+async function page(url, width = 390) {
+  const p = await browser.newPage({ viewport: { width, height: 844 } });
+  p.errors = [];
+  p.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text())) p.errors.push(m.text()); });
+  p.on('pageerror', (e) => p.errors.push(String(e)));
+  await p.addInitScript(FAKE);
+  await p.goto(url);
+  await p.waitForTimeout(400);
+  return p;
+}
+const say = async (p, item, wait = 250) => { await p.evaluate((x) => window.__queue.push(x), item); await p.waitForTimeout(wait); };
+const st = (p) => p.evaluate(() => { const s = window.mahiti.app.state; return s && { stage: s.stage, lang: s.lang, place: s.data?.place, idx: s.reviewIndex, mode: s.reviewMode, pts: s.draft?.points?.length, office: s.draft?.officeKey, bpl: s.draft?.bpl }; });
+const shot = (p, name) => p.screenshot({ path: `${out}/e2e-${name}.png` });
+
+// A. Kannada road RTI by voice, judge changes the ward, mishearing on "yes".
+{
+  const p = await page(`${BASE}/?browservoice`);
+  await p.click('#rtiTile');
+  await p.waitForTimeout(200);
+  await say(p, 'ನಮ್ಮ ವಾರ್ಡ್ 12 ರಸ್ತೆ ದುರಸ್ತಿಯ ದಾಖಲೆಗಳು ಬೇಕು');
+  ok((await st(p)).stage === 'ask_place', 'A road question -> asks place');
+  await say(p, 'ವಾರ್ಡ್ ಹನ್ನೆರಡು ತುಮಕೂರು');
+  ok((await st(p)).stage === 'confirm_place', 'A place -> confirm');
+  ok(await p.isVisible('#choices .btn'), 'A yes/no buttons shown for place check');
+  ok(!(await p.isVisible('#textForm')), 'A no text box during yes/no');
+  await shot(p, 'A1-confirm-place');
+  await say(p, { text: 'ಹೌದಾ ನೋಡಿ', alts: ['ಹೌದು'] });
+  ok((await st(p)).stage === 'ask_period', 'A misheard yes, alternative ಹೌದು used');
+  for (const t of ['ಮಾರ್ಚ್ 2026 ರಿಂದ', 'ಸಿದ್ದಮ್ಮ', 'ಗುಬ್ಬಿ ರಸ್ತೆ ತುಮಕೂರು']) await say(p, t);
+  ok((await st(p)).stage === 'ask_bpl', 'A reached BPL');
+  await p.click('#choices .btn:nth-child(2)');
+  await p.waitForTimeout(300);
+  let s = await st(p);
+  ok(s.stage === 'review' && s.office === 'town_corporation' && s.pts === 4, `A review, Tumakuru corporation, 4 points (${JSON.stringify(s)})`);
+  await say(p, 'ಸರಿ');
+  await say(p, 'ಸರಿ ವಾರ್ಡ್ ಹನ್ನೆರಡು ಅಲ್ಲ ವಾರ್ಡ್ ಹದಿನಾಲ್ಕು', 900);
+  s = await st(p);
+  ok(s.place === 'ವಾರ್ಡ್ 14 ತುಮಕೂರು' && s.idx === 1, `A ward 14 in place, same point (${s.place}, ${s.idx})`);
+  ok((await p.textContent('.flips')).includes('4'), 'A flip digits show 14');
+  await shot(p, 'A2-ward14');
+  await say(p, 'ಮುಗಿಯಿತು', 500);
+  ok((await st(p)).stage === 'final', 'A done -> ready');
+  await shot(p, 'A3-ready');
+  const pdf = await p.evaluate(async () => { const r = await fetch('/api/pdf', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ draft: window.mahiti.app.state.draft }) }); return { ok: r.ok, type: r.headers.get('content-type'), size: (await r.arrayBuffer()).byteLength }; });
+  ok(pdf.ok && pdf.type === 'application/pdf' && pdf.size > 20000, `A PDF made (${pdf.size} bytes)`);
+  ok(p.errors.length === 0, `A no console errors ${p.errors.join(' | ')}`);
+  await p.close();
+}
+
+// B. Hindi pension, BPL yes, choose office, language switch, back, restart.
+{
+  const p = await page(`${BASE}/?browservoice`);
+  await p.click('[data-setlang="hi"]');
+  await p.click('#rtiTile');
+  await p.waitForTimeout(200);
+  await say(p, 'मेरी विधवा पेंशन तीन महीने से बंद है');
+  await say(p, 'होसकोटे तालुक');
+  await say(p, 'हाँ');
+  await say(p, 'अगस्त 2026 से');
+  await say(p, 'पीछे');
+  ok((await st(p)).stage === 'ask_period', 'B go back works');
+  await say(p, 'अगस्त 2026 से');
+  await say(p, 'सुनीता देवी');
+  await say(p, 'होसकोटे');
+  await say(p, 'हाँ', 400);
+  let s = await st(p);
+  ok(s.stage === 'review' && s.bpl === true && s.office === 'tahsildar', `B Hindi pension BPL review (${JSON.stringify(s)})`);
+  await say(p, 'English', 300);
+  ok((await st(p)).lang === 'en', 'B language switch to English mid-review');
+  await shot(p, 'B1-hi-to-en');
+  await say(p, 'done', 400);
+  ok((await st(p)).stage === 'final', 'B done');
+  ok((await p.textContent('#draft')).includes('100'), 'B BPL shows free up to 100 pages');
+  ok(p.errors.length === 0, `B no console errors ${p.errors.join(' | ')}`);
+  await p.close();
+}
+
+// C. English unclear place: choose office by buttons; generic request (live model).
+{
+  const p = await page(`${BASE}/?browservoice`);
+  await p.click('[data-setlang="en"]');
+  await p.click('#rtiTile');
+  await p.waitForTimeout(200);
+  await say(p, 'The streetlights on our road have not worked for months');
+  await say(p, 'Jayanagar 4th block');
+  await say(p, 'yes');
+  ok((await st(p)).stage === 'choose_office', 'C unclear place -> choose office');
+  ok((await p.locator('#choices .btn').count()) === 2, 'C two office buttons');
+  await shot(p, 'C1-choose-office');
+  await p.click('#choices .btn:nth-child(1)');
+  await p.waitForTimeout(300);
+  ok((await st(p)).stage === 'ask_period', 'C office picked by button');
+  await p.close();
+  const g = await page(`${BASE}/?browservoice`);
+  await g.click('[data-setlang="en"]');
+  await g.click('#rtiTile');
+  await g.waitForTimeout(200);
+  for (const t of ['How many trees were cut near Bellandur lake', 'Forest department', 'Bellandur, Bengaluru', 'yes', 'this year', 'Asha', 'Bellandur', 'no']) await say(g, t);
+  await g.waitForTimeout(6000);
+  const d = await g.evaluate(() => window.mahiti.app.state.draft);
+  ok(d && d.caseId === 'generic', `C generic draft (${d?.drafter})`);
+  ok(g.errors.length === 0, `C no console errors ${g.errors.join(' | ')}`);
+  await g.close();
+}
+
+// D. How do I apply, by voice.
+{
+  const p = await page(`${BASE}/?browservoice`);
+  await p.click('#guideTile');
+  await p.waitForTimeout(400);
+  await say(p, 'ಪಾಸ್‌ಪೋರ್ಟ್ ಬೇಕು', 400);
+  ok((await p.textContent('#gTitle')).includes('ಪಾಸ್‌ಪೋರ್ಟ್'), 'D passport by voice');
+  await say(p, 'ಮುಂದೆ');
+  ok((await p.textContent('.g-doc.now')).length > 3, 'D next document');
+  await say(p, 'ರೇಷನ್ ಕಾರ್ಡ್', 400);
+  ok((await p.textContent('.g-now')).includes('1967'), 'D switch to ration card, honest status');
+  await shot(p, 'D1-guide');
+  ok(p.errors.length === 0, `D no console errors ${p.errors.join(' | ')}`);
+  await p.close();
+}
+
+// E. My requests: seeded overdue pension, voice appeal, filed-on by voice.
+{
+  const p = await page(`${BASE}/?seed=demo&browservoice`);
+  ok((await p.textContent('#reqTileSub')).length > 0, 'E home shows the late request');
+  await p.evaluate(() => window.mahiti.openRequests());
+  await p.waitForTimeout(300);
+  await p.click('#dockMic');
+  await say(p, 'ಮೇಲ್ಮನವಿ', 500);
+  ok(await p.isVisible('#appealView .done'), 'E ಮೇಲ್ಮನವಿ opens the appeal sheet');
+  const ap = await p.evaluate(async () => { const it = window.mahiti.loadRequests()[0]; const r = await fetch('/api/appeal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ draft: it.draft, filedOn: it.filedOn }) }); return { ok: r.ok, size: (await r.arrayBuffer()).byteLength }; });
+  ok(ap.ok && ap.size > 20000, `E appeal PDF made (${ap.size} bytes)`);
+  await shot(p, 'E1-appeal');
+  ok(p.errors.length === 0, `E no console errors ${p.errors.join(' | ')}`);
+  await p.close();
+}
+
+// F. Extension on the demo form, by voice, with a careless "ಸರಿ" for the name.
+{
+  const p = await page(`${BASE}/demo/ration-card-form.html`, 1280);
+  await p.waitForFunction(() => window.mahitiForm);
+  await p.evaluate(() => window.mahitiForm.start());
+  await p.waitForTimeout(400);
+  ok(await p.evaluateHandle(() => [...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot).shadowRoot.querySelector('#talk')).then((h) => h.evaluate((b) => b && b.offsetParent !== null)), 'F speak button visible');
+  for (const t of ['ತುಮಕೂರು', 'ಸರಿ', 'ಗುಬ್ಬಿ', 'ಸರಿ']) await say(p, t, 300);
+  await say(p, 'ಸರಿ', 300); // said OK instead of a name
+  const nameNow = await p.evaluate(() => document.getElementById('f').name.value);
+  ok(nameNow === '', `F "ಸರಿ" is not taken as a name (${nameNow})`);
+  await say(p, 'ಸಿದ್ದಮ್ಮ', 300);
+  const confirming = await p.evaluate(() => [...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot).shadowRoot.querySelector('.panel').classList.contains('confirming'));
+  ok(confirming, 'F confirm step hides the text box');
+  await p.screenshot({ path: `${out}/e2e-F1-ext-name.png` });
+  for (const t of ['ಸರಿ', 'ಹೆಣ್ಣು', 'ಸರಿ', 'ಬಿಡಿ', '50000', 'ಸರಿ']) await say(p, t, 300);
+  await p.waitForTimeout(500);
+  const v = await p.evaluate(() => { const f = document.getElementById('f'); return { d: f.district.value, t: f.taluk.value, n: f.name.value, g: f.gender.value, a: f.aadhaar.value, i: f.income.value, c: f.captcha.value, sent: document.getElementById('sent').textContent }; });
+  ok(v.d === 'TMK' && v.t === 'Gubbi' && v.n === 'Siddamma' && v.g === 'F' && v.a === '' && v.i === '50000' && v.c === '' && v.sent === '', `F form filled right, Aadhaar skipped, captcha empty, not submitted (${JSON.stringify(v)})`);
+  await p.screenshot({ path: `${out}/e2e-F2-ext-done.png` });
+  ok(p.errors.length === 0, `F no console errors ${p.errors.join(' | ')}`);
+  await p.close();
+}
+
+await browser.close();
+console.log(fails.length ? `\n${fails.length} FAILED` : '\nALL PASSED');
+process.exit(fails.length ? 1 : 0);

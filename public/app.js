@@ -85,6 +85,7 @@ function show(name) {
   for (const s of document.querySelectorAll('.screen')) s.classList.toggle('active', s.id === `screen-${name}`);
   $('dock').classList.toggle('hidden', !['talk', 'guide', 'requests'].includes(name));
   document.body.dataset.screen = name;
+  renderChoices();
   if (name !== 'talk') { abortListening(); stopSpeaking(); }
   window.scrollTo({ top: 0 });
 }
@@ -198,7 +199,29 @@ function submit(text, confidence, { silentUser = false } = {}) {
   reply(r.say);
 }
 
+// Yes/no and first/second questions get big buttons, never a text box.
+function renderChoices() {
+  const box = $('choices');
+  const s = app.state;
+  box.innerHTML = '';
+  let opts = null;
+  if (app.mode === 'rti' && s && ['confirm_place', 'ask_bpl', 'confirm_heard'].includes(s.stage)) {
+    opts = [['yes', ui('yesBtn'), 'yes'], ['no', ui('noBtn'), '']];
+  } else if (app.mode === 'rti' && s?.stage === 'choose_office' && s.options) {
+    opts = s.options.map((k, i) => [i === 0 ? 'first' : 'second', officeShort(k, s.lang, { place: s.data.place, office: s.data.officeText }), '']);
+  }
+  const on = Boolean(opts);
+  document.body.classList.toggle('choosing', on);
+  box.classList.toggle('hidden', !on);
+  if (!on) return;
+  const word = { yes: { kn: 'ಹೌದು', hi: 'हाँ', en: 'yes' }, no: { kn: 'ಇಲ್ಲ', hi: 'नहीं', en: 'no' }, first: { kn: 'ಮೊದಲನೆಯದು', hi: 'पहला', en: 'first' }, second: { kn: 'ಎರಡನೆಯದು', hi: 'दूसरा', en: 'second' } };
+  for (const [cmd, label, cls] of opts) {
+    box.append(el('button', { type: 'button', class: `btn ${cls}`, onclick: () => { abortListening(); stopSpeaking(); submit(word[cmd][s.lang] ?? cmd, 1); } }, label));
+  }
+}
+
 function reply(lines) {
+  renderChoices();
   for (const l of lines) addMsg('app', l);
   showReply(lines);
   speak(lines, () => {
@@ -263,21 +286,47 @@ function speak(lines, done) {
   browserSpeak(lines, done);
 }
 
+// Join the reply into a few longer pieces so the voice flows, ask for all
+// of them at once, and play them back to back (no wait between sentences).
+function speechChunks(lines, max = 320) {
+  const out = [];
+  let cur = '';
+  for (const raw of lines) {
+    const line = String(raw).trim();
+    if (!line) continue;
+    if (cur && (cur.length + line.length + 1) > max) { out.push(cur); cur = ''; }
+    cur = cur ? `${cur} ${line}` : line;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
 async function serverSpeak(lines, done) {
   stopSpeaking();
   const token = (app.speakToken = (app.speakToken ?? 0) + 1);
   app.speaking = true;
   setStatus();
-  try {
-    for (const line of lines) {
-      const res = await fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: line, lang: app.lang }) });
-      if (token !== app.speakToken) return;
-      if (!res.ok) throw new Error(String(res.status));
-      const url = URL.createObjectURL(await res.blob());
+  const chunks = speechChunks(lines);
+  const lang = app.lang;
+  // Start every request now; each resolves to a ready-to-play Audio.
+  const ready = chunks.map((text) => fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang }) })
+    .then((res) => { if (!res.ok) throw new Error(String(res.status)); return res.blob(); })
+    .then((blob) => {
+      const url = URL.createObjectURL(blob);
       const audio = new Audio(url);
+      audio.preload = 'auto';
+      audio._url = url;
+      return new Promise((resolve) => { audio.oncanplaythrough = () => resolve(audio); audio.onerror = () => resolve(audio); audio.load(); });
+    }));
+  ready.forEach((p) => p.catch(() => {}));
+  let i = 0;
+  try {
+    for (; i < chunks.length; i += 1) {
+      const audio = await ready[i];
+      if (token !== app.speakToken) return;
       app.audio = audio;
       await new Promise((resolve, reject) => { audio.onended = resolve; audio.onerror = reject; audio.play().catch(reject); });
-      URL.revokeObjectURL(url);
+      URL.revokeObjectURL(audio._url);
       if (token !== app.speakToken) return;
     }
     app.speaking = false;
@@ -286,7 +335,7 @@ async function serverSpeak(lines, done) {
   } catch {
     if (token !== app.speakToken) return;
     app.speaking = false;
-    browserSpeak(lines, done);
+    browserSpeak(chunks.slice(i), done);
   }
 }
 
@@ -301,17 +350,24 @@ function browserSpeak(lines, done) {
   speechSynthesis.cancel();
   app.speaking = true;
   setStatus();
-  lines.forEach((line, i) => {
-    const u = new SpeechSynthesisUtterance(line);
-    u.voice = voice;
-    u.lang = voice.lang;
-    u.rate = 0.95;
-    if (i === lines.length - 1) {
-      u.onend = () => { app.speaking = false; setStatus(); done?.(); };
-      u.onerror = () => { app.speaking = false; setStatus(); done?.(); };
-    }
-    speechSynthesis.speak(u);
-  });
+  try {
+    lines.forEach((line, i) => {
+      const u = new SpeechSynthesisUtterance(line);
+      u.voice = voice;
+      u.lang = voice.lang;
+      u.rate = 0.95;
+      if (i === lines.length - 1) {
+        u.onend = () => { app.speaking = false; setStatus(); done?.(); };
+        u.onerror = () => { app.speaking = false; setStatus(); done?.(); };
+      }
+      speechSynthesis.speak(u);
+    });
+  } catch {
+    // A broken voice must never leave the app stuck: show the text, listen on.
+    app.speaking = false;
+    setStatus();
+    done?.();
+  }
 }
 
 function stopSpeaking() {
@@ -371,6 +427,9 @@ function startListening() {
     if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { notice(ui('noMic')); toggleText(true); app.autoListen = false; }
   };
   rec.onend = () => {
+    // A session stopped by a button may end after a new one started: it
+    // must not touch the new one.
+    if (app.rec !== rec) return;
     app.listening = false;
     stopMeter();
     setStatus();
@@ -417,7 +476,15 @@ function pickHeard(first, alts) {
 // Stop without submitting what was heard (a button was used instead).
 function abortListening() {
   if (app.recorder) { app.recorder.abort(); return; }
-  if (app.rec) { app.rec._aborted = true; app.rec.abort(); }
+  if (app.rec) {
+    const rec = app.rec;
+    rec._aborted = true;
+    app.rec = null;
+    app.listening = false;
+    stopMeter();
+    setStatus();
+    try { rec.abort(); } catch { /* already stopped */ }
+  }
 }
 
 // Record one answer and send it to our server's speech-to-text (VerbX).
