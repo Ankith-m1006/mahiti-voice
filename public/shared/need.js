@@ -3,6 +3,16 @@
 // the documents still missing) so Mahiti can pick up where they stopped.
 
 export const NEED_SAY = {
+  ackHere: { kn: 'ಸರಿ, {s}. ಇದಕ್ಕೆ ಇಲ್ಲೇ ಅರ್ಜಿ ಹಾಕಬಹುದು.', hi: 'ठीक है, {s}। इसके लिए यहीं आवेदन कर सकते हैं।', en: 'OK, {s}. You can apply for it right here.' },
+  ackCentre: { kn: 'ಸರಿ, {s}. ಇದನ್ನು ನೀವೊಬ್ಬರೇ ಹಾಕಲು ಆಗುವುದಿಲ್ಲ; ಹತ್ತಿರದ ಗ್ರಾಮ ಒನ್ ಅಥವಾ ಬಾಪೂಜಿ ಸೇವಾ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಬೇಕು.', hi: 'ठीक है, {s}। यह आप अकेले नहीं कर सकते; नज़दीकी ग्राम वन या बापूजी सेवा केंद्र जाना होगा।', en: "OK, {s}. You can't apply alone; you need to visit your nearest Grama One or Bapuji Seva Kendra." },
+  ackPlain: { kn: 'ಸರಿ, {s}.', hi: 'ठीक है, {s}।', en: 'OK, {s}.' },
+  docCount: { kn: 'ಇದಕ್ಕೆ {n} ದಾಖಲೆಗಳು ಬೇಕು. ಪಟ್ಟಿ ಪರದೆಯ ಮೇಲಿದೆ.', hi: 'इसके लिए {n} दस्तावेज़ चाहिए। सूची स्क्रीन पर है।', en: 'You need {n} documents. The list is on the screen.' },
+  askReady: { kn: 'ಈ ದಾಖಲೆಗಳು ನಿಮ್ಮ ಬಳಿ ಸಿದ್ಧವಿದೆಯೇ? ಹೌದು ಅಥವಾ ಇಲ್ಲ ಎನ್ನಿ.', hi: 'क्या ये दस्तावेज़ आपके पास तैयार हैं? हाँ या नहीं बोलिए।', en: 'Do you have these documents ready? Say yes or no.' },
+  readyYes: { kn: 'ಸರಿ, ಈಗಲೇ ಅರ್ಜಿ ಹಾಕೋಣ. ಅರ್ಜಿ ಪುಟ ತೆರೆಯುತ್ತಿದ್ದೇನೆ; ಅಲ್ಲಿ ತುಂಬಲು ನಾನು ಸಹಾಯ ಮಾಡುತ್ತೇನೆ.', hi: 'ठीक है, अभी आवेदन करते हैं। आवेदन पेज खोल रही हूँ; वहाँ भरने में मदद करूँगी।', en: "OK, let's apply now. I am opening the application page; I will help you fill it there." },
+  readyNo: { kn: 'ಸರಿ. ಪರದೆಯ ಮೇಲಿನ ದಾಖಲೆಗಳನ್ನು ಸಿದ್ಧ ಮಾಡಿಕೊಂಡು ಬನ್ನಿ. ನೀವು ಮತ್ತೆ ಬಂದಾಗ, ಇಲ್ಲಿಂದಲೇ ಮುಂದುವರಿಸೋಣ.', hi: 'ठीक है। स्क्रीन पर दिए दस्तावेज़ तैयार करके आइए। आप फिर आएँगे तो यहीं से आगे बढ़ेंगे।', en: "All right. Get the documents on the screen ready and come back. When you return, we'll continue from here." },
+  welcomeBack: { kn: 'ಮತ್ತೆ ಸ್ವಾಗತ. ನೀವು {s} ಗೆ ದಾಖಲೆಗಳನ್ನು ಸಿದ್ಧ ಮಾಡುತ್ತಿದ್ದೀರಿ. ಈಗ ದಾಖಲೆಗಳು ಸಿದ್ಧವಿದೆಯೇ?', hi: 'फिर से स्वागत है। आप {s} के लिए दस्तावेज़ तैयार कर रहे थे। क्या अब दस्तावेज़ तैयार हैं?', en: 'Welcome back. You were getting the documents ready for {s}. Are they ready now?' },
+  readyAgain: { kn: 'ಸರಿ, ಸಿದ್ಧ ಮಾಡಿಕೊಂಡು ಬನ್ನಿ. ಯಾವಾಗ ಬೇಕಾದರೂ ಬನ್ನಿ.', hi: 'ठीक है, तैयार करके आइए। कभी भी आइए।', en: 'All right, get them ready and come back any time.' },
+  yesOrNo: { kn: 'ದಯವಿಟ್ಟು ಹೌದು ಅಥವಾ ಇಲ್ಲ ಎನ್ನಿ.', hi: 'कृपया हाँ या नहीं बोलिए।', en: 'Please say yes or no.' },
   wait: { kn: 'ಸ್ವಲ್ಪ ಕಾಯಿರಿ, ನಾನು ನೋಡುತ್ತೇನೆ.', hi: 'थोड़ा रुकिए, मैं देखती हूँ।', en: 'Please wait, let me check.' },
   service: { kn: 'ಇದು {s}.', hi: 'यह {s} है।', en: 'This is {s}.' },
   dept: { kn: 'ಇದನ್ನು {d} ನೋಡಿಕೊಳ್ಳುತ್ತದೆ.', hi: 'यह {d} देखता है।', en: 'It is handled by {d}.' },
@@ -26,6 +36,10 @@ export const NEED_SAY = {
 };
 
 export const NEED_UI = {
+  readyQ: { kn: 'ದಾಖಲೆಗಳು ಸಿದ್ಧವಿದೆಯೇ?', hi: 'दस्तावेज़ तैयार हैं?', en: 'Documents ready?' },
+  readyY: { kn: 'ಹೌದು, ಸಿದ್ಧವಿದೆ · ಅರ್ಜಿ ಹಾಕೋಣ', hi: 'हाँ, तैयार हैं · आवेदन करें', en: "Yes, ready · let's apply" },
+  readyN: { kn: 'ಇಲ್ಲ, ಇನ್ನೂ ಇಲ್ಲ', hi: 'नहीं, अभी नहीं', en: 'No, not yet' },
+  docsNeeded: { kn: 'ಬೇಕಾದ ದಾಖಲೆಗಳು', hi: 'ज़रूरी दस्तावेज़', en: 'Documents needed' },
   dept: { kn: 'ಇಲಾಖೆ', hi: 'विभाग', en: 'Department' },
   alone: { kn: 'ನೀವೇ ಹಾಕಬಹುದೇ?', hi: 'खुद आवेदन?', en: 'Apply yourself?' },
   yes: { kn: 'ಹೌದು, ಆನ್‌ಲೈನ್', hi: 'हाँ, ऑनलाइन', en: 'Yes, online' },
@@ -54,17 +68,18 @@ export const ui = (k, lang) => NEED_UI[k]?.[lang] ?? NEED_UI[k]?.en ?? '';
 // The lines Mahiti speaks for a need answer.
 export function needLines(n) {
   const L = n.lang;
-  const lines = [];
-  if (n.name_text) lines.push(say('service', L, { s: n.name_text }));
-  if (n.department?.text) lines.push(say('dept', L, { d: n.department.text }));
-  lines.push(say(n.apply_alone === 'yes' ? 'aloneYes' : n.apply_alone === 'no' ? 'aloneNo' : 'aloneUnsure', L));
-  const docs = n.documents?.value_list ?? n.documents?.value ?? [];
-  if (docs.length) lines.push(say('docs', L, { l: docs.slice(0, 3).join(', ') }) + (docs.length > 3 ? ` ${say('docsMore', L, { n: docs.length - 3 })}` : ''));
-  if (n.fee?.value) lines.push(say('fee', L, { t: n.fee.value }));
-  if (n.time?.value) lines.push(say('time', L, { t: n.time.value }));
+  const name = n.name_text || n.name_en;
+  const lines = [say(n.apply_alone === 'no' ? 'ackCentre' : n.apply_alone === 'yes' ? 'ackHere' : 'ackPlain', L, { s: name })];
+  const facts = [];
+  if (n.department?.text) facts.push(say('dept', L, { d: n.department.text }));
+  if (n.time?.value) facts.push(say('time', L, { t: n.time.value }));
+  if (n.fee?.value) facts.push(say('fee', L, { t: n.fee.value }));
+  if (facts.length) lines.push(facts.join(' '));
   if (n.amountUnknown) lines.push(say('amount', L));
+  const docs = n.documents?.value_list ?? n.documents?.value ?? [];
+  if (docs.length) lines.push(say('docCount', L, { n: docs.length }));
   if (n.confirmAll || [n.department, n.documents, n.fee, n.time].some((f) => f && f.verified === false)) lines.push(say('confirm', L));
-  if (n.portal?.official_url) lines.push(say('next', L));
+  lines.push(say('askReady', L));
   return lines;
 }
 

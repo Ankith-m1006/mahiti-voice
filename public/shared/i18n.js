@@ -9,9 +9,9 @@ export const LANGS = {
 
 export const SAY = {
   greet: {
-    en: 'Namaskara. What do you want to know from the government? Say it in your own words.',
-    kn: 'ನಮಸ್ಕಾರ. ಸರ್ಕಾರದಿಂದ ನಿಮಗೆ ಯಾವ ಮಾಹಿತಿ ಬೇಕು? ನಿಮ್ಮದೇ ಮಾತಿನಲ್ಲಿ ಹೇಳಿ.',
-    hi: 'नमस्ते। आप सरकार से क्या जानना चाहते हैं? अपने शब्दों में बताइए।',
+    en: 'Namaskara. What do you need from the government? Any service or any information; say it in your own words.',
+    kn: 'ನಮಸ್ಕಾರ. ಸರ್ಕಾರದಿಂದ ನಿಮಗೆ ಏನು ಬೇಕು? ಯಾವುದೇ ಸೇವೆ ಅಥವಾ ಮಾಹಿತಿ, ನಿಮ್ಮದೇ ಮಾತಿನಲ್ಲಿ ಹೇಳಿ.',
+    hi: 'नमस्ते। आपको सरकार से क्या चाहिए? कोई भी सेवा या जानकारी, अपने शब्दों में बताइए।',
   },
   restateCase: {
     en: 'You want information about {topic}.',
@@ -22,6 +22,11 @@ export const SAY = {
     en: 'You want information about this: {q}.',
     kn: 'ನಿಮಗೆ ಈ ವಿಷಯದ ಬಗ್ಗೆ ಮಾಹಿತಿ ಬೇಕು: {q}.',
     hi: 'आपको इस बारे में जानकारी चाहिए: {q}।',
+  },
+  welcome: {
+    en: 'Welcome to Mahiti. If you are new, please create your profile. If you already have a profile, please log in.',
+    kn: 'ಮಾಹಿತಿಗೆ ಸ್ವಾಗತ. ನೀವು ಹೊಸಬರಾದರೆ, ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಮಾಡಿ. ಈಗಾಗಲೇ ಪ್ರೊಫೈಲ್ ಇದ್ದರೆ, ಲಾಗಿನ್ ಮಾಡಿ.',
+    hi: 'माहिती में आपका स्वागत है। नए हैं तो अपनी प्रोफ़ाइल बनाइए। प्रोफ़ाइल है तो लॉग इन कीजिए।',
   },
   villagePick: {
     en: 'Which of these is your village? Say one, two or three. If none, say the name again.',
@@ -342,7 +347,7 @@ export const UI = {
   lateN: { en: '{n} late', kn: '{n} ತಡ', hi: '{n} देर से' },
   appealReady: { en: 'appeal ready', kn: 'ಮೇಲ್ಮನವಿ ಸಿದ್ಧ', hi: 'अपील तैयार' },
   activeN: { en: '{n} on watch', kn: '{n} ಗಮನದಲ್ಲಿ', hi: '{n} पर नज़र' },
-  liveDraft: { en: 'RTI · LIVE DRAFT', kn: 'RTI · LIVE DRAFT', hi: 'RTI · LIVE DRAFT' },
+  liveDraft: { en: 'MAHITI · TALK', kn: 'ಮಾಹಿತಿ · ಮಾತನಾಡಿ', hi: 'MAHITI · बात करें' },
   conversation: { en: 'Conversation', kn: 'ಸಂಭಾಷಣೆ', hi: 'बातचीत' },
   you: { en: 'You', kn: 'ನೀವು', hi: 'आप' },
   was: { en: 'was', kn: 'was', hi: 'पहले' },

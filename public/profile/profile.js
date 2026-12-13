@@ -129,7 +129,18 @@ $('create').addEventListener('click', async () => {
   try { await vault.create($('newName').value.trim() || 'ನಾನು', $('newPin').value.trim()); $('msg').textContent = ''; showOpen(); speak('ಪ್ರೊಫೈಲ್ ಸಿದ್ಧ. DigiLocker ನಿಂದ ಅಥವಾ ಮಾತಿನಲ್ಲಿ ವಿವರ ಸೇರಿಸಿ.'); } catch { $('msg').textContent = 'PIN 4 ರಿಂದ 8 ಅಂಕೆ ಇರಬೇಕು.'; }
 });
 $('unlock').addEventListener('click', async () => {
-  try { await vault.unlock(chosen, $('pin').value.trim()); $('pin').value = ''; $('msg').textContent = ''; showOpen(); } catch { $('msg').textContent = 'PIN ತಪ್ಪು.'; }
+  try {
+    await vault.unlock(chosen, $('pin').value.trim()); $('pin').value = ''; $('msg').textContent = ''; showOpen();
+    // Logged in from the welcome screen: back to Mahiti, which asks what you need.
+    if (new URLSearchParams(location.search).get('start') === 'login') {
+      try {
+        const a = await vault.all();
+        localStorage.setItem('mahiti.profile.v1', JSON.stringify({ consent: true, values: { name: a.name, district: a.district, taluk: a.taluk, gender: /female/i.test(a.gender ?? '') ? 'female' : a.gender ? 'male' : undefined, income: a.annual_income ? Number(a.annual_income) : undefined } }));
+      } catch { /* keep going */ }
+      $('msg').textContent = 'ಲಾಗಿನ್ ಆಗಿದೆ. ಮಾಹಿತಿಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ…';
+      setTimeout(() => { location.href = `/?from=profile${quiet ? '&browservoice' : ''}`; }, 900);
+    }
+  } catch { $('msg').textContent = 'PIN ತಪ್ಪು.'; }
 });
 $('lock').addEventListener('click', () => { vault.lock(); showOpen(); renderPeople(); });
 $('forget').addEventListener('click', async () => {
@@ -200,5 +211,10 @@ $('demoFill').addEventListener('click', async () => {
   const start = new URLSearchParams(location.search).get('start');
   if (start === 'demo') setTimeout(() => $('demoFill').click(), 300);
   // Voice needs a tap on this page (browser rule), so the button is pointed out.
+  if (start === 'new') {
+    for (const id of ['voiceStart', 'demoFill']) { $(id).style.outline = '4px solid #2f5bff'; $(id).style.outlineOffset = '4px'; }
+    speak('ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಮಾಡೋಣ. ಮಾತಿನಲ್ಲಿ ತುಂಬಲು ಮೇಲಿನ ಗುಂಡಿ ಒತ್ತಿ. ಡೆಮೊಗಾಗಿ, ಡೆಮೊ ವಿವರಗಳ ಗುಂಡಿ ಒತ್ತಿ.');
+  }
+  if (start === 'login') speak('ನಿಮ್ಮ ಹೆಸರನ್ನು ಒತ್ತಿ, ನಿಮ್ಮ PIN ಹಾಕಿ.');
   if (start === 'voice') { $('voiceStart').focus(); $('voiceStart').style.outline = '4px solid #2f5bff'; $('voiceStart').style.outlineOffset = '4px'; }
 }

@@ -102,6 +102,36 @@ async function boot() {
   translateStatic();
   renderHome();
   if (new URLSearchParams(location.search).get('seed') === 'demo') seedDemo();
+  firstScreen();
+}
+
+// Opening Mahiti: a new person is welcomed (and asked to sign up or log in);
+// someone with a profile goes straight to "what do you need?", or back to
+// the service they were getting documents ready for. (Scripted tests keep
+// the old home screen unless they ask for this.)
+function firstScreen() {
+  if (Array.isArray(window.__queue) && !window.__mahitiWelcome) return;
+  const q = new URLSearchParams(location.search);
+  if (q.has('home')) return;
+  let prof = null;
+  try { prof = JSON.parse(localStorage.getItem('mahiti.profile.v1') || 'null'); } catch { /* none */ }
+  if (!prof?.values?.name && !sessionStorage.getItem('mahiti.onboard.skip')) { showWelcome(); return; }
+  const pending = loadRecent().find((r) => r.step === 'stepDocs' && r.need);
+  if (pending) { resumeRecent(pending); return; }
+  if (q.has('from') || !loadRecent().some((r) => r.gsc)) begin(app.lang);
+}
+
+function showWelcome() {
+  show('welcome');
+  const sayIt = () => { wakeAudio(); reply([t(SAY, 'welcome', app.lang)]); };
+  $('welcomeOrb').onclick = sayIt;
+  $('wHear').onclick = sayIt;
+  $('wSkip').onclick = () => { sessionStorage.setItem('mahiti.onboard.skip', '1'); renderHome(); show('lang'); };
+  if (location.search.includes('browservoice')) for (const a of [$('wNew'), $('wLogin')]) a.href += (a.href.includes('?') ? '&' : '?') + 'browservoice';
+  // Speak at once if the browser allows sound now; otherwise the first tap.
+  sayIt();
+  const once = (e) => { if (e.target.closest('a')) return; document.removeEventListener('pointerdown', once, true); if (!app.welcomed) sayIt(); };
+  setTimeout(() => { app.welcomed = keepAwake?.state === 'running'; if (!app.welcomed) document.addEventListener('pointerdown', once, true); }, 600);
 }
 
 function show(name) {
@@ -226,19 +256,41 @@ function openNeed(n, { resume = false } = {}) {
   useLang(n.lang);
   app.mode = 'guide';
   const docs = n.documents?.value_list ?? [];
-  app.guide = { lang: n.lang, service: n, doc: docs.length ? 0 : -1, need: true, resume };
+  // Documents are a checklist on screen; Mahiti asks once: are they ready?
+  app.guide = { lang: n.lang, service: n, doc: -1, need: true, askReady: true };
   show('guide');
   renderGuide();
-  saveRecent({ id: n.id, title: n.name_text || n.name_en, lang: n.lang, step: 'stepInfo', missing: docs, need: n });
+  if (!resume) saveRecent({ id: n.id, title: n.name_text || n.name_en, lang: n.lang, step: 'stepInfo', missing: docs, need: n });
   if (demoOn()) tick('found');
   if (!resume) reply(needLines(n));
+}
+
+// "Are the documents ready?" Yes: open the application page (same tab, after
+// Mahiti has said so). No: save it and ask again when the person comes back.
+function readyAnswer(yes) {
+  const n = app.guide?.service;
+  if (!n) return;
+  abortListening();
+  stopSpeaking();
+  app.guide = { ...app.guide, askReady: false, done: true };
+  renderGuide();
+  if (yes) {
+    saveRecent({ id: n.id, title: n.name_text || n.name_en, lang: n.lang, step: 'stepSite', missing: [], need: n });
+    const lines = [needSay('readyYes', n.lang)];
+    for (const l of lines) addMsg('app', l);
+    showReply(lines);
+    speak(lines, () => openSite(n, { sameTab: true }));
+    return;
+  }
+  saveRecent({ id: n.id, title: n.name_text || n.name_en, lang: n.lang, step: 'stepDocs', missing: n.documents?.value_list ?? [], need: n });
+  reply([needSay('readyNo', n.lang)]);
 }
 
 // Open the official site in a new tab, telling the Mahiti extension why:
 // the service, the step, and the non-sensitive profile fields to use.
 // In the demo journey, the service's site is our DEMO form (no live site).
 const DEMO_SITES = { income_certificate: '/demo/income-certificate.html' };
-function openSite(n) {
+function openSite(n, { sameTab = false } = {}) {
   const demoUrl = demoOn() && DEMO_SITES[n.id] ? `${location.origin}${DEMO_SITES[n.id]}${location.search.includes('browservoice') ? '?browservoice' : ''}` : null;
   const url = demoUrl ?? n.portal?.official_url;
   if (!url) return;
@@ -249,7 +301,7 @@ function openSite(n) {
   window.postMessage({ type: 'mahiti-intent', intent }, location.origin);
   const hash = `mahiti=${btoa(unescape(encodeURIComponent(JSON.stringify(intent))))}`;
   // A voice "open" is not a click, so a blocked new tab opens here instead.
-  const w = window.open(`${url}#${hash}`, '_blank');
+  const w = sameTab ? null : window.open(`${url}#${hash}`, '_blank');
   if (w) { try { w.opener = null; } catch { /* other site */ } } else location.href = `${url}#${hash}`;
   saveRecent({ id: n.id, title: n.name_text || n.name_en, lang: n.lang, step: 'stepSite', missing: n.documents?.value_list ?? [], need: n });
 }
@@ -264,7 +316,7 @@ function resumeRecent(r) {
   wakeAudio();
   if (!r.need) return;
   openNeed(r.need, { resume: true });
-  reply([needSay('resume', r.lang, { s: r.title, step: needUi(r.step, r.lang) })]);
+  reply([needSay('welcomeBack', r.lang, { s: r.need.name_text || r.title })]);
 }
 
 function startClaim(lang) {
@@ -1202,12 +1254,11 @@ function guideSubmit(text) {
   addMsg('user', text);
   const n = app.guide.service;
   if (app.guide.claim) { checkClaim(text); return; }
-  if (app.guide.resume) {
-    app.guide = { ...app.guide, resume: false };
-    if (isCommand(text, 'yes')) { reply(needLines(n)); return; }
-    if (isCommand(text, 'no')) { app.guide = { ...app.guide, done: true }; reply([needSay('saved', n.lang)]); return; }
+  if (app.guide.askReady && n) {
+    if (isCommand(text, 'yes') || /ಸಿದ್ಧವಿದೆ|ಇದೆ|ready|तैयार हैं/i.test(text) && !/ಇಲ್ಲ|not|नहीं/i.test(text)) { readyAnswer(true); return; }
+    if (isCommand(text, 'no') || /ಇಲ್ಲ|ಇನ್ನೂ|not yet|नहीं/i.test(text)) { readyAnswer(false); return; }
   }
-  if (n?.portal?.official_url && /ತೆರೆ|ತೆಗೆ|open|खोल|ಓಪನ್|ಹೌದು|हाँ|yes/i.test(text)) { openSite(n); return; }
+  if (n?.portal?.official_url && /ತೆರೆ|ತೆಗೆ|open|खोल|ಓಪನ್/i.test(text)) { openSite(n); return; }
   if (n && /ಆಮೇಲೆ|ನಂತರ|later|बाद में|ದಾಖಲೆ ಇಲ್ಲ/i.test(text)) { needLater(n); return; }
   if (!findServiceLocal(text) && !isCommand(text, 'yes') && !isCommand(text, 'ok') && !isCommand(text, 'back') && String(text).trim().split(/\s+/).length >= 2) {
     const lang = scriptLang(text) ?? app.lang;
@@ -1215,6 +1266,7 @@ function guideSubmit(text) {
     askNeed(text, lang).then((need) => (need ? openNeed(need) : reply([needSay('offline', lang)])));
     return;
   }
+  if (app.guide.askReady && n) { reply([needSay('yesOrNo', n.lang)]); return; }
   const r = guideHandle(app.guide, text, app.services ?? []);
   app.guide = { ...r.state, done: r.effects.includes('docsDone') };
   renderGuide();
@@ -1262,9 +1314,18 @@ function renderGuide() {
       el('span', { class: 'src' }, `${ui('sourceWord')} · ${new URL(s.status.source).hostname}${s.status.verified ? '' : ` · ${ui('pleaseConfirmSmall')}`}`)) : '',
     el('div', { class: 'g-cards' },
       card(ui('whereLabel'), s.portal, l === 'kn' && s.portal?.where_kn ? s.portal.where_kn : (s.offline?.value?.[0] ?? '-')),
-      card(ui('feeLabel'), s.fee, factText(s.fee, l)),
-      card(ui('daysLabel'), s.time, factText(s.time, l))),
-    docs.length ? el('div', { class: 'g-docs' },
+      card(ui('feeLabel'), s.fee, factText(s.fee, l) || '—'),
+      card(ui('daysLabel'), s.time, factText(s.time, l) || '—')),
+    s.department && g.askReady ? el('div', { class: 'ready-box' },
+      el('b', {}, needUi('readyQ', L)),
+      el('div', { class: 'ready-row' },
+        el('button', { type: 'button', class: 'btn primary', id: 'readyYes', onclick: () => readyAnswer(true) }, needUi('readyY', L)),
+        el('button', { type: 'button', class: 'btn', id: 'readyNo', onclick: () => readyAnswer(false) }, needUi('readyN', L)))) : '',
+    s.department && docs.length ? el('div', { class: 'g-docs' },
+      el('div', { class: 'row' }, el('span', { class: 'label' }, `${needUi('docsNeeded', L)} · ${docs.length}`)),
+      docs.map((d) => el('div', { class: 'g-doc' }, el('span', { class: 'ring0' }), d)),
+      s.documents?.verified === false ? el('p', { class: 'note unverified' }, ui('docsConfirm')) : '') : '',
+    !s.department && docs.length ? el('div', { class: 'g-docs' },
       el('div', { class: 'row' }, el('span', { class: 'label' }, `${ui('docsLabel')} · ${Math.min(g.doc + 1, docs.length)} / ${docs.length}`), el('span', { class: 'heard', style: 'margin:0' }, ui('sayNext'))),
       docs.map((d, i) => el('div', { class: `g-doc${i === g.doc ? ' now' : ''}`, onclick: () => { app.guide = { ...app.guide, doc: i }; renderGuide(); } },
         i < g.doc ? tick() : i === g.doc ? el('span', { class: 'dotorb' }) : el('span', { class: 'ring0' }),
@@ -1273,7 +1334,6 @@ function renderGuide() {
     el('div', { class: 'g-actions' },
       s.form_url ? el('a', { class: 'btn primary', href: s.form_url, target: '_blank', rel: 'noopener' }, ui('fillWithMahiti')) : el('p', { class: 'note plain' }, ui('fillHint')),
       official ? el('button', { type: 'button', class: 'btn', style: 'background:var(--slab);color:var(--slab-ink);box-shadow:none', onclick: () => openSite(s) }, s.department ? `${needUi('open', L)} · ${new URL(official).hostname}` : ui('openOfficial')) : '',
-      s.department ? el('button', { type: 'button', class: 'btn', onclick: () => needLater(s) }, needUi('later', L)) : '',
       el('button', { type: 'button', class: 'btn', onclick: () => startClaim(L) }, needUi('claim', L))),
     app.guide.claimResult ? el('div', { class: 'claim-box' }, el('div', { class: 'verdict' }, app.guide.claimResult.head), el('p', {}, app.guide.claimResult.answer), app.guide.claimResult.source ? el('span', { class: 'g-src' }, `${needUi('sources', L)} · ${app.guide.claimResult.source}`) : el('span', { class: 'g-src' }, `${needUi('fromModel', L)} · ${needUi('confirm', L)}`)) : '',
     s.sources?.length ? el('p', { class: 'fine' }, `${needUi('sources', L)}: ${s.sources.join(' · ')}`) : '',

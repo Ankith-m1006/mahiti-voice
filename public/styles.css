@@ -330,3 +330,16 @@ body.choosing .text-row, body.choosing #textToggle { display: none !important; }
 .unofficial a { color: inherit; font-weight: 700; }
 .call-later { font-size: .85rem; color: var(--muted); margin: 4px 2px 0; }
 .call-later a { color: inherit; font-weight: 700; }
+
+.ready-box { margin: 16px 0 6px; padding: 16px; border-radius: 18px; background: #eef2ff; box-shadow: var(--hair); }
+.ready-box b { display: block; font: 700 1.15rem var(--body); margin-bottom: 10px; }
+.ready-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.ready-row .btn { min-height: 56px; font-size: 1rem; padding: 0 22px; }
+
+.welcome { min-height: calc(100vh - 160px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+.welcome .hero-kn { margin: 8px 0 0; }
+.welcome-line { font: 600 1.05rem var(--body); max-width: 560px; margin: 6px 0 10px; }
+.welcome-line small { display: block; font-weight: 500; color: var(--muted); margin-top: 4px; }
+.welcome-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.welcome-row .btn { min-height: 60px; padding: 0 26px; font-size: 1.05rem; text-decoration: none; }
+.welcome .linkish { background: none; border: 0; color: var(--muted); font: 600 .9rem var(--body); text-decoration: underline; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
