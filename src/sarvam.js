@@ -30,19 +30,24 @@ export async function sarvamTts(text, lang, { fetchImpl = fetch } = {}) {
       body: JSON.stringify({
         text: t,
         target_language_code: LANG[lang] ?? 'kn-IN',
-        speaker: process.env.SARVAM_SPEAKER || 'anushka',
-        model: process.env.SARVAM_TTS_MODEL || 'bulbul:v2',
+        speaker: process.env.SARVAM_SPEAKER || 'kavya',
+        model: process.env.SARVAM_TTS_MODEL || 'bulbul:v3',
         pace: 0.95,
       }),
       signal: ctl.signal,
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      // The reason only (never the key), so a bad model or speaker name is easy to fix.
+      console.warn(`sarvam tts ${res.status}: ${(await res.text().catch(() => '')).slice(0, 300)}`);
+      return null;
+    }
     const j = await res.json();
     const b64 = Array.isArray(j.audios) ? j.audios.join('') : j.audio;
     if (!b64) return null;
     const buf = Buffer.from(b64, 'base64');
     return buf.length ? { buf, type: audioType(buf) } : null;
-  } catch {
+  } catch (e) {
+    console.warn(`sarvam tts failed: ${e?.name ?? 'error'}`);
     return null;
   } finally {
     clearTimeout(timer);

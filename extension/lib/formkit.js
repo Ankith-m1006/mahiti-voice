@@ -362,3 +362,143 @@ export function findSubmit(root = document) {
   return root.querySelector('button[type="submit"], input[type="submit"]')
     || [...root.querySelectorAll('button, a, input[type="button"]')].find((b) => /submit|ಸಲ್ಲಿಸಿ|जमा/i.test(b.textContent || b.value || ''));
 }
+
+// ---------- page-aware guide: amounts, eligibility, grounding -------------
+
+const LAKH = ['lakh', 'lakhs', 'lac', 'ಲಕ್ಷ', 'लाख'];
+const THOUSAND = ['thousand', 'ಸಾವಿರ', 'हज़ार', 'हजार'];
+const KN_HALF = /ವರೆ|and a half|ಮುಕ್ಕಾಲು|साढ़े|ढाई/;
+
+// "₹2,50,000", "2.5 lakh", "ಎರಡು ಲಕ್ಷ", "50 ಸಾವಿರ", "ಎರಡೂವರೆ ಲಕ್ಷ" -> rupees.
+export function parseAmount(text) {
+  const raw = asciiDigits(text).toLowerCase().replace(/[₹,]/g, '').replace(/rs\.?|rupees|ರೂ\.?|ರೂಪಾಯಿ|रुपये|रु\.?/g, ' ');
+  const words = { 'ಒಂದು': 1, 'ಎರಡು': 2, 'ಎರಡೂ': 2, 'ಮೂರು': 3, 'ನಾಲ್ಕು': 4, 'ಐದು': 5, 'ಆರು': 6, 'ಏಳು': 7, 'ಎಂಟು': 8, 'ಒಂಬತ್ತು': 9, 'ಹತ್ತು': 10, 'ಇಪ್ಪತ್ತು': 20, 'ಮೂವತ್ತು': 30, 'ನಲವತ್ತು': 40, 'ಐವತ್ತು': 50, 'ಅರವತ್ತು': 60, 'ಎಪ್ಪತ್ತು': 70, 'ಎಂಬತ್ತು': 80, 'ತೊಂಬತ್ತು': 90, 'ನೂರು': 100,
+    one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twenty: 20, thirty: 30, forty: 40, fifty: 50, 'दो': 2, 'तीन': 3, 'चार': 4, 'पांच': 5, 'पाँच': 5, 'छह': 6, 'एक': 1 };
+  let n = null;
+  const num = raw.match(/\d+(\.\d+)?/);
+  if (num) n = Number(num[0]);
+  else for (const [w, v] of Object.entries(words)) if (raw.includes(w)) { n = v; break; }
+  if (n === null) return null;
+  if (KN_HALF.test(raw) && n < 100) n += 0.5;
+  if (LAKH.some((w) => raw.includes(w))) n *= 100000;
+  else if (THOUSAND.some((w) => raw.includes(w))) n *= 1000;
+  return Math.round(n);
+}
+
+export const CATEGORIES = {
+  sc: ['sc', 'scheduled caste', 'ಪರಿಶಿಷ್ಟ ಜಾತಿ', 'ಎಸ್‌ಸಿ', 'ಎಸ್ ಸಿ', 'अनुसूचित जाति'],
+  st: ['st', 'scheduled tribe', 'ಪರಿಶಿಷ್ಟ ಪಂಗಡ', 'ಎಸ್‌ಟಿ', 'ಎಸ್ ಟಿ', 'अनुसूचित जनजाति'],
+  obc: ['obc', 'backward', 'ಹಿಂದುಳಿದ', 'ಒಬಿಸಿ', 'पिछड़ा', 'ओबीसी'],
+  general: ['general', 'gm', 'ಸಾಮಾನ್ಯ', 'सामान्य'],
+};
+export const LEVELS = {
+  class9: ['class 9', 'class ix', '9th', 'ಒಂಬತ್ತನೇ', '9ನೇ', 'कक्षा 9'],
+  class10: ['class 10', 'class x', '10th', 'sslc', 'ಹತ್ತನೇ', '10ನೇ', 'कक्षा 10'],
+  puc: ['puc', 'pre-university', 'class 11', 'class 12', '12th', 'ಪಿಯುಸಿ', 'ಪಿ ಯು ಸಿ', 'इंटर'],
+  degree: ['degree', 'graduation', 'b.a', 'b.com', 'b.sc', 'ಪದವಿ', 'ಡಿಗ್ರಿ', 'स्नातक', 'डिग्री'],
+  diploma: ['diploma', 'polytechnic', 'ಡಿಪ್ಲೊಮಾ', 'डिप्लोमा'],
+};
+const GIRL = /\b(girl|girls|women|woman|female)\b|ಹೆಣ್ಣು|ವಿದ್ಯಾರ್ಥಿನಿ|ಮಹಿಳೆ|लड़की|छात्रा|महिला/i;
+const BOY = /\b(boy|male|man)\b|ಹುಡುಗ|ಗಂಡು|लड़का/i;
+
+function findKeys(text, table) {
+  const t = ` ${norm(text)} `;
+  return Object.entries(table).filter(([, ws]) => ws.some((w) => (/^[a-z0-9 .-]+$/.test(w) ? new RegExp(`(^|[^a-z0-9])${w.replace(/[.]/g, '\\.')}([^a-z0-9]|$)`).test(t) : t.includes(w)))).map(([k]) => k);
+}
+
+// Rules from a scheme's "who can apply" line. Anything not understood is
+// kept as a plain condition for the person to check.
+export function parseRules(who) {
+  const t = String(who ?? '');
+  const lower = t.toLowerCase();
+  const rules = { categories: [], levels: [], gender: null, maxIncome: null, unchecked: [] };
+  if (!/any category|all categories/.test(lower)) rules.categories = findKeys(t, CATEGORIES).filter((k) => k !== 'general');
+  rules.levels = findKeys(t, LEVELS);
+  if (GIRL.test(t)) rules.gender = 'female';
+  const inc = t.match(/income[^.;]*?(?:below|under|less than|up to|upto|not more than|not exceeding)\s*([₹\d,. ]+(?:lakh|lakhs|lac)?)/i);
+  if (inc) rules.maxIncome = parseAmount(inc[1]);
+  const marks = t.match(/(at least|minimum of|scored)\s*\d+\s*%[^.;]*/i);
+  if (marks) rules.unchecked.push(marks[0].trim());
+  return rules;
+}
+
+// answers: { category, level, gender, income }. Returns
+// { status: 'maybe' | 'no', reasons: [...], unchecked: [...] }. Never "yes":
+// the office decides.
+export function checkEligibility(rules, answers) {
+  const reasons = [];
+  if (rules.categories.length && answers.category && !rules.categories.includes(answers.category)) reasons.push('category');
+  if (rules.levels.length && answers.level && !rules.levels.includes(answers.level)) reasons.push('level');
+  if (rules.gender === 'female' && answers.gender === 'male') reasons.push('gender');
+  if (rules.maxIncome && Number.isFinite(answers.income) && answers.income > rules.maxIncome) reasons.push('income');
+  return { status: reasons.length ? 'no' : 'maybe', reasons, unchecked: rules.unchecked };
+}
+
+// Grounding: a claim is kept only if its words are on the page block it
+// cites. Small differences (case, punctuation, ₹ signs) are allowed.
+function squash(s) { return norm(s).replace(/[^\p{L}\p{N}%]+/gu, ' ').trim(); }
+export function onPage(claim, sourceText) {
+  const c = squash(claim);
+  const src = squash(sourceText);
+  if (!c || !src) return false;
+  if (src.includes(c)) return true;
+  const words = c.split(' ').filter((w) => w.length > 2);
+  if (!words.length) return false;
+  const hit = words.filter((w) => src.includes(w)).length;
+  return hit / words.length >= 0.8;
+}
+
+// Keep only grounded fields of a model's reading of the page.
+// read = { portal: {name, source[]}, schemes: [{name, who, deadline, amount, documents[], source[]}] }
+// blocks = [{ id, text }]
+export function groundRead(read, blocks) {
+  const byId = new Map(blocks.map((b) => [b.id, b.text]));
+  const textOf = (ids) => (Array.isArray(ids) ? ids : []).map((i) => byId.get(i)).filter(Boolean).join(' \n ');
+  const keep = (v, ids) => (v && onPage(v, textOf(ids)) ? String(v).trim() : null);
+  const schemes = (Array.isArray(read?.schemes) ? read.schemes : []).slice(0, 6).map((s) => {
+    const src = (Array.isArray(s.source) ? s.source : []).filter((i) => byId.has(i));
+    const name = keep(s.name, src);
+    if (!name) return null;
+    return {
+      name,
+      name_kn: typeof s.name_kn === 'string' ? s.name_kn.slice(0, 120) : null,
+      who: keep(s.who, src),
+      deadline: keep(s.deadline, src),
+      amount: keep(s.amount, src),
+      documents: (Array.isArray(s.documents) ? s.documents : []).map((d) => keep(d, src)).filter(Boolean).slice(0, 10),
+      source: src,
+    };
+  }).filter(Boolean);
+  const psrc = (Array.isArray(read?.portal?.source) ? read.portal.source : []).filter((i) => byId.has(i));
+  const portal = { name: keep(read?.portal?.name, psrc), name_kn: typeof read?.portal?.name_kn === 'string' ? read.portal.name_kn.slice(0, 120) : null, source: psrc };
+  return { portal, schemes };
+}
+
+// No model needed: read schemes from headings followed by "Who can apply",
+// "Last date", "Amount" and a document list. Works on well-structured pages.
+export function readSchemesPlain(blocks) {
+  const schemes = [];
+  let cur = null;
+  let inDocs = false;
+  for (const b of blocks) {
+    const t = b.text.trim();
+    if (b.tag === 'h2' || b.tag === 'h3') {
+      if (/scholarship|scheme|yojana|ಯೋಜನೆ|ವೇತನ|योजना|pension|card/i.test(t)) { cur = { name: t, who: null, deadline: null, amount: null, documents: [], source: [b.id] }; schemes.push(cur); inDocs = false; continue; }
+      cur = null; inDocs = false; continue;
+    }
+    if (!cur) continue;
+    const kv = t.match(/^(who can apply|eligibility|last date(?: to apply)?|deadline|amount|documents(?: needed| required)?)\s*[:\-]\s*(.*)$/i);
+    if (kv) {
+      const k = kv[1].toLowerCase();
+      cur.source.push(b.id);
+      if (k.startsWith('who') || k.startsWith('elig')) cur.who = kv[2];
+      else if (k.startsWith('last') || k.startsWith('dead')) cur.deadline = kv[2];
+      else if (k.startsWith('amount')) cur.amount = kv[2];
+      else { inDocs = true; if (kv[2]) cur.documents.push(...kv[2].split(/,\s*/).filter(Boolean)); }
+      continue;
+    }
+    if (inDocs && b.tag === 'li') { cur.documents.push(t); cur.source.push(b.id); }
+  }
+  const title = blocks.find((b) => b.tag === 'h1') ?? blocks[0];
+  return { portal: { name: title?.text ?? '', source: title ? [title.id] : [] }, schemes };
+}
