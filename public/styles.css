@@ -273,7 +273,13 @@ body.choosing .text-row, body.choosing #textToggle { display: none !important; }
   main { max-width: 1040px; }
   #screen-talk.active { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; align-items: start; }
   #screen-talk .label-row { grid-column: 1 / -1; }
-  #screen-talk .stage { position: sticky; top: 90px; margin-top: 30px; }
+  #screen-talk .stage { position: sticky; top: 90px; margin-top: 30px; min-height: calc(100vh - 230px); justify-content: center; }
+  /* A bigger orb on a laptop or projector, also once the draft is showing. */
+  #screen-talk .orb-wrap.big, body.has-draft #screen-talk .orb-wrap.big { width: 250px; height: 250px; }
+  #screen-talk .orb-wrap.big .orb, body.has-draft #screen-talk .orb-wrap.big .orb { width: 144px; height: 144px; }
+  #screen-talk .orb-wrap.big .r2, body.has-draft #screen-talk .orb-wrap.big .r2 { inset: 18px; }
+  #screen-talk .orb-wrap.big .r3, body.has-draft #screen-talk .orb-wrap.big .r3 { inset: 36px; }
+  #screen-talk .reply { font-size: 1.7rem; }
   /* Right side: the conversation as a chat, then the live draft. */
   #screen-talk .talk-side { display: flex; flex-direction: column; gap: 18px; margin-top: 30px; }
   #screen-talk .draft { margin-top: 0; }
