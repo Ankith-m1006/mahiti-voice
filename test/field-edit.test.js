@@ -19,6 +19,8 @@ test('Kannada number words and digits are read as numbers', () => {
   assert.deepEqual(spokenNumbers('ನೂರ ಹನ್ನೆರಡು'), [112]);
   assert.deepEqual(spokenNumbers('ward ೧೪ not twelve'), [14, 12]);
   assert.equal(wardDigits('ವಾರ್ಡ್ ಹನ್ನೆರಡು, ಜಯನಗರ'), 'ವಾರ್ಡ್ 12, ಜಯನಗರ');
+  assert.equal(wardDigits('ವಾರ್ಡ್ ಹನ್ನೆರಡು ತುಮಕೂರು'), 'ವಾರ್ಡ್ 12 ತುಮಕೂರು'); // speech gives no comma
+  assert.equal(wardDigits('ವಾರ್ಡ್ ನೂರ ಹನ್ನೆರಡು ಜಯನಗರ'), 'ವಾರ್ಡ್ 112 ಜಯನಗರ');
 });
 
 test('ward change mid-review keeps the points and the point being read', () => {
@@ -81,4 +83,12 @@ test('nonsense changes nothing; dictating a point is never read as a field edit'
   c = handle(c.state, { text: 'ವಾರ್ಡ್ 14 ರಸ್ತೆಯ ಬಿಲ್ಲುಗಳ ಪ್ರತಿ' }, ctx);
   assert.equal(c.state.draft.place, 'ವಾರ್ಡ್ 12, ತುಮಕೂರು');
   assert.equal(c.state.draft.points[1].text.kn, 'ವಾರ್ಡ್ 14 ರಸ್ತೆಯ ಬಿಲ್ಲುಗಳ ಪ್ರತಿ');
+});
+
+test('speech-to-text phrasing with number words and no commas keeps the town', () => {
+  let r = start('kn');
+  for (const t of ['ನಮ್ಮ ವಾರ್ಡ್ ಹನ್ನೆರಡು ರಸ್ತೆ ದುರಸ್ತಿಯ ದಾಖಲೆಗಳು ಬೇಕು', 'ವಾರ್ಡ್ ಹನ್ನೆರಡು ತುಮಕೂರು', 'ಹೌದು', 'ಮಾರ್ಚ್ ಇಂದ', 'ಸಿದ್ದಮ್ಮ', 'ಗುಬ್ಬಿ ರಸ್ತೆ ತುಮಕೂರು', 'ಇಲ್ಲ', 'ಸರಿ', 'ಸರಿ ವಾರ್ಡ್ ಹನ್ನೆರಡು ಅಲ್ಲ ವಾರ್ಡ್ ಹದಿನಾಲ್ಕು']) r = handle(r.state, { text: t }, ctx);
+  assert.equal(r.state.data.place, 'ವಾರ್ಡ್ 14 ತುಮಕೂರು');
+  assert.equal(r.state.draft.officeKey, 'town_corporation');
+  assert.deepEqual(r.change, { field: 'ward', from: '12', to: '14' });
 });

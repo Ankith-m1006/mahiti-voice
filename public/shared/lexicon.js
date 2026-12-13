@@ -215,7 +215,10 @@ export function wardDigits(place) {
   const m = s.match(re);
   if (!m || /\d/.test(m[3])) return s;
   const parts = m[3].split(' ');
-  for (const take of [parts.length, 1]) {
+  // Only "ನೂರ ಹನ್ನೆರಡು" (a hundred and twelve) spans two words; otherwise the
+  // second word is the area or town and must be kept.
+  const takes = /^(ನೂರ|hundred)/.test(parts[0]) && parts.length > 1 ? [2] : [1];
+  for (const take of takes) {
     const phrase = parts.slice(0, take).join(' ');
     const nums = spokenNumbers(phrase);
     if (nums.length === 1 || (nums.length === 2 && nums[0] === 100)) {
