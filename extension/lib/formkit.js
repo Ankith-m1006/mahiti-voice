@@ -183,17 +183,27 @@ function similarity(a, b) {
 }
 
 const SAME = [
-  ['male', 'ಗಂಡು', 'ಪುರುಷ', 'पुरुष', 'man'], ['female', 'ಹೆಣ್ಣು', 'ಮಹಿಳೆ', 'ಸ್ತ್ರೀ', 'महिला', 'स्त्री', 'woman'],
-  ['other', 'ಇತರ', 'ತೃತೀಯ', 'अन्य'], ['yes', 'ಹೌದು', 'हाँ', 'हां'], ['no', 'ಇಲ್ಲ', 'नहीं'],
+  // Female before male: in Kannada letters ಫೀಮೇಲ್ contains ಮೇಲ್.
+  ['female', 'ಹೆಣ್ಣು', 'ಮಹಿಳೆ', 'ಸ್ತ್ರೀ', 'ಫೀಮೇಲ್', 'ಫಿಮೇಲ್', 'महिला', 'स्त्री', 'फीमेल', 'woman'],
+  ['male', 'ಗಂಡು', 'ಪುರುಷ', 'ಮೇಲ್', 'पुरुष', 'मेल', 'man'],
+  ['other', 'ಇತರ', 'ತೃತೀಯ', 'ಅದರ್', 'ಓದರ್', 'अन्य'], ['yes', 'ಹೌದು', 'हाँ', 'हां'], ['no', 'ಇಲ್ಲ', 'नहीं'],
 ];
 
 // Best option for a spoken answer: matches either script, by sound too.
 // options: [{ value, text }]. Returns the option or null if nothing is close.
+// English words must match whole ("female" contains "male"); Kannada and
+// Hindi words may carry suffixes, so they match inside a word.
+function hasWord(text, w) {
+  const t = norm(text);
+  if (/^[a-z ]+$/.test(w)) return new RegExp(`(^|\\s)${w}(\\s|$)`).test(t);
+  return t.includes(w);
+}
+
 export function matchOption(answer, options) {
   const said = [answer, transliterate(answer)];
   for (const group of SAME) {
-    if (said.some((s) => group.some((g) => norm(s) === g || norm(s).includes(g)))) {
-      const hit = options.find((o) => group.some((g) => norm(o.text).includes(g)));
+    if (said.some((s) => group.some((g) => hasWord(s, g)))) {
+      const hit = options.find((o) => group.some((g) => hasWord(o.text, g)));
       if (hit) return hit;
     }
   }

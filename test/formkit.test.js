@@ -70,3 +70,15 @@ test('spoken labels drop the "(in English)" note', () => {
   assert.equal(labelFor('ಅರ್ಜಿದಾರರ ಹೆಸರು (ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ) / Applicant name in English *', 'kn'), 'ಅರ್ಜಿದಾರರ ಹೆಸರು');
   assert.equal(labelFor('ಅರ್ಜಿದಾರರ ಹೆಸರು (ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ) / Applicant name in English *', 'en'), 'Applicant name');
 });
+
+test('"Female" is never matched as "Male" (the word contains it)', () => {
+  const gender = [{ value: 'M', text: 'Male' }, { value: 'F', text: 'Female' }, { value: 'O', text: 'Other' }];
+  assert.equal(matchOption('Female', gender).value, 'F');
+  assert.equal(matchOption('female', gender).value, 'F');
+  assert.equal(matchOption('Male', gender).value, 'M');
+  assert.equal(matchOption('ಫೀಮೇಲ್', gender).value, 'F');
+  assert.equal(matchOption('ಹೆಣ್ಣು', gender).value, 'F');
+  assert.equal(matchOption('ಗಂಡು', gender).value, 'M');
+  const gender2 = [{ value: 'F', text: 'ಮಹಿಳೆ / Female' }, { value: 'M', text: 'ಪುರುಷ / Male' }];
+  assert.equal(matchOption('Male', gender2).value, 'M');
+});
