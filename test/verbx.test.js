@@ -79,3 +79,12 @@ test('voice order: Sarvam first, VerbX when Sarvam fails', async () => {
   delete process.env.SARVAM_API_KEY;
   assert.equal(await sarvamTts('ನಮಸ್ಕಾರ', 'kn', { fetchImpl: ok }), null);
 });
+
+test('several Sarvam WAV pieces are joined under one header', async () => {
+  const { joinWav } = await import('../src/sarvam.js');
+  const wav = (n) => { const b = Buffer.alloc(44 + n); b.write('RIFF', 0, 'ascii'); b.writeUInt32LE(36 + n, 4); b.write('WAVEfmt ', 8, 'ascii'); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(22050, 24); b.writeUInt32LE(44100, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36, 'ascii'); b.writeUInt32LE(n, 40); b.fill(7, 44); return b; };
+  const out = joinWav([wav(100), wav(60)]);
+  assert.equal(out.readUInt32LE(40), 160);
+  assert.equal(out.length, 44 + 160);
+  assert.equal(out.readUInt32LE(4), 36 + 160);
+});

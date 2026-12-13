@@ -16,7 +16,8 @@ export async function speakLine(text, lang, opts = {}) {
   if (!t) return null;
   const key = createHash('sha256').update(`${lang}|${t}`).digest('hex');
   if (cache.has(key)) return cache.get(key);
-  let out = await sarvamTts(t, lang, opts);
+  // Sarvam twice before VerbX, so one slow reply does not change the voice.
+  let out = (await sarvamTts(t, lang, opts)) ?? (await sarvamTts(t, lang, opts));
   if (out) out.engine = 'sarvam';
   if (!out) {
     const mp3 = await verbxTts(t, lang, opts);

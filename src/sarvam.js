@@ -42,9 +42,9 @@ export async function sarvamTts(text, lang, { fetchImpl = fetch } = {}) {
       return null;
     }
     const j = await res.json();
-    const b64 = Array.isArray(j.audios) ? j.audios.join('') : j.audio;
-    if (!b64) return null;
-    const buf = Buffer.from(b64, 'base64');
+    const parts = (Array.isArray(j.audios) ? j.audios : [j.audio]).filter(Boolean).map((a) => Buffer.from(a, 'base64'));
+    if (!parts.length) return null;
+    const buf = parts.length === 1 ? parts[0] : joinWav(parts);
     return buf.length ? { buf, type: audioType(buf) } : null;
   } catch (e) {
     console.warn(`sarvam tts failed: ${e?.name ?? 'error'}`);
@@ -52,4 +52,29 @@ export async function sarvamTts(text, lang, { fetchImpl = fetch } = {}) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+// Sarvam may return a long text as several WAV files. Gluing them as bytes
+// would leave the first header's length, and players stop there (the rest
+// of the sentence is lost), so the PCM data is joined under one header.
+export function joinWav(parts) {
+  const dataOf = (b) => {
+    let o = 12;
+    while (o + 8 <= b.length) {
+      const id = b.toString('ascii', o, o + 4);
+      const size = b.readUInt32LE(o + 4);
+      if (id === 'data') return { head: b.subarray(0, o), data: b.subarray(o + 8, Math.min(b.length, o + 8 + size)) };
+      o += 8 + size + (size % 2);
+    }
+    return null;
+  };
+  const pieces = parts.map(dataOf);
+  if (pieces.some((p) => !p) || parts.some((b) => b.toString('ascii', 0, 4) !== 'RIFF')) return parts[0];
+  const data = Buffer.concat(pieces.map((p) => p.data));
+  const head = Buffer.from(pieces[0].head);
+  head.writeUInt32LE(head.length + 8 + data.length - 8, 4);
+  const dh = Buffer.alloc(8);
+  dh.write('data', 0, 'ascii');
+  dh.writeUInt32LE(data.length, 4);
+  return Buffer.concat([head, dh, data]);
 }

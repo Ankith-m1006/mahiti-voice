@@ -478,38 +478,84 @@ function speechChunks(lines, max = 320) {
   return out;
 }
 
+// Sentence by sentence: every sentence is requested at once (Sarvam takes
+// 3-6 s per request, longer for longer text), then played back to back on
+// one Web Audio clock, so there is no gap or cut between them. A sentence
+// that fails is asked for once more before any other voice is used, so the
+// voice does not change in the middle of an answer.
+function sentenceChunks(lines, max = 160) {
+  const out = [];
+  for (const line of lines.map((l) => String(l).trim()).filter(Boolean)) {
+    const parts = line.match(/[^.?!।]+[.?!।]*\s*/g) ?? [line];
+    let cur = '';
+    for (const part of parts.map((x) => x.trim()).filter(Boolean)) {
+      if (cur && cur.length + part.length + 1 > max) { out.push(cur); cur = ''; }
+      cur = cur ? `${cur} ${part}` : part;
+      // Very short pieces ("ಸರಿ.") are joined to the next sentence.
+      if (cur.length >= 24) { out.push(cur); cur = ''; }
+    }
+    if (cur) out.push(cur);
+  }
+  // Join a trailing tiny piece to the one before it.
+  for (let i = out.length - 1; i > 0; i -= 1) if (out[i].length < 12) { out[i - 1] = `${out[i - 1]} ${out[i]}`; out.splice(i, 1); }
+  return out;
+}
+
+const ttsCache = new Map();
+function ttsBytes(text, lang) {
+  const key = `${lang}|${text}`;
+  if (ttsCache.has(key)) return ttsCache.get(key);
+  const get = () => fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang }) })
+    .then((res) => { if (!res.ok) throw new Error(String(res.status)); return res.arrayBuffer(); });
+  const p = get().catch(() => get());
+  ttsCache.set(key, p);
+  p.catch(() => ttsCache.delete(key));
+  if (ttsCache.size > 200) ttsCache.delete(ttsCache.keys().next().value);
+  return p;
+}
+
+function audioCtx() {
+  wakeAudio();
+  if (keepAwake?.state === 'suspended') keepAwake.resume().catch(() => {});
+  return keepAwake;
+}
+
 async function serverSpeak(lines, done) {
   stopSpeaking();
   const token = (app.speakToken = (app.speakToken ?? 0) + 1);
   app.speaking = true;
   setStatus();
-  const chunks = speechChunks(lines);
+  const chunks = sentenceChunks(lines);
   const lang = app.lang;
-  // Start every request now; each resolves to a ready-to-play Audio.
-  const ready = chunks.map((text) => fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang }) })
-    .then((res) => { if (!res.ok) throw new Error(String(res.status)); return res.blob(); })
-    .then((blob) => {
-      const url = URL.createObjectURL(blob);
-      const audio = new Audio(url);
-      audio.preload = 'auto';
-      audio._url = url;
-      return new Promise((resolve) => { audio.oncanplaythrough = () => resolve(audio); audio.onerror = () => resolve(audio); audio.load(); });
-    }));
+  const ctx = audioCtx();
+  const ready = chunks.map((text) => ttsBytes(text, lang).then((buf) => (ctx ? ctx.decodeAudioData(buf.slice(0)) : buf)));
   ready.forEach((p) => p.catch(() => {}));
+  app.sources = [];
+  let at = 0;
   let i = 0;
+  const waitUntil = (t) => new Promise((r) => setTimeout(r, Math.max(0, (t - ctx.currentTime) * 1000)));
   try {
+    if (!ctx) throw new Error('no audio context');
     for (; i < chunks.length; i += 1) {
-      const audio = await ready[i];
+      const buf = await ready[i];
       if (token !== app.speakToken) return;
-      app.audio = audio;
-      await new Promise((resolve, reject) => { audio.onended = resolve; audio.onerror = reject; audio.play().catch(reject); });
-      URL.revokeObjectURL(audio._url);
-      if (token !== app.speakToken) return;
+      at = Math.max(at, ctx.currentTime + 0.03);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start(at);
+      app.sources.push(src);
+      at += buf.duration + 0.18;
     }
+    await waitUntil(at - 0.18);
+    if (token !== app.speakToken) return;
     app.speaking = false;
     setStatus();
     done?.();
   } catch {
+    if (token !== app.speakToken) return;
+    // Finish what is already playing, then say the rest in the browser voice.
+    if (ctx && at) await waitUntil(at);
     if (token !== app.speakToken) return;
     app.speaking = false;
     browserSpeak(chunks.slice(i), done);
@@ -550,6 +596,8 @@ function browserSpeak(lines, done) {
 function stopSpeaking() {
   app.speakToken = (app.speakToken ?? 0) + 1;
   if (app.audio) { app.audio.pause(); app.audio = null; }
+  for (const src of app.sources ?? []) { try { src.stop(); } catch { /* not started */ } }
+  app.sources = [];
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   app.speaking = false;
   setStatus();
@@ -1389,6 +1437,6 @@ function showAppeal(item, said) {
 }
 
 // For tests, demos and the console.
-window.mahiti = { app, submit, begin, openRequests, seedDemo, openGuide, showAppeal, loadRequests, saveRequests, renderHome, promptFor: () => promptFor(app.state) };
+window.mahiti = { app, submit, begin, speak, stopSpeaking, openRequests, seedDemo, openGuide, showAppeal, loadRequests, saveRequests, renderHome, promptFor: () => promptFor(app.state) };
 
 boot();
