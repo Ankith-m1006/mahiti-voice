@@ -240,6 +240,8 @@ const shot = (p, name) => p.screenshot({ path: `${out}/e2e-${name}.png` });
   const ui = () => p.evaluateHandle(() => [...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot).shadowRoot);
   await p.waitForFunction(() => [...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot).shadowRoot.querySelectorAll('.scheme').length >= 3, null, { timeout: 40000 });
   ok(true, 'G page read: 3 guarantee schemes shown');
+  const lit = await p.evaluate(() => [...document.querySelectorAll('body *')].filter((x) => /47,\s*91,\s*255/.test(x.style.outline)).map((x) => x.textContent.trim().slice(0, 40)));
+  ok(lit.length > 0, `G tour highlights the line it is reading (${lit[0]})`);
   await p.waitForTimeout(400);
   await p.screenshot({ path: `${out}/e2e-G1-guide.png` });
   for (const t of ['ಹೌದು', 'ಮಹಿಳೆ', 'ಇಲ್ಲ', 'ಯಾವುದೂ ಇಲ್ಲ']) await say(p, t, 400);
