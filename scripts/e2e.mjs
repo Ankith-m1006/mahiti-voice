@@ -198,7 +198,7 @@ const shot = (p, name) => p.screenshot({ path: `${out}/e2e-${name}.png` });
 
 // F. Extension on the demo form, by voice, with a careless "ಸರಿ" for the name.
 {
-  const p = await page(`${BASE}/demo/ration-card-form.html`, 1280);
+  const p = await page(`${BASE}/demo/ration-card-form.html?browservoice`, 1280);
   await p.waitForFunction(() => window.mahitiForm);
   await p.evaluate(() => window.mahitiForm.start());
   await p.waitForTimeout(400);

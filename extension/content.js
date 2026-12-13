@@ -132,20 +132,98 @@
   }
 
   // ---------- speech ----------
-  function speak(text, then) {
+  // Voice: Mahiti's own VerbX voice through the local server when it has a
+  // key (same voice as the app), the browser's voice otherwise.
+  let serverVoice = null; // null = not checked yet
+  let audioEl = null;
+  let speakToken = 0;
+  const SERVER = 'http://localhost:3000';
+  const onOurServer = location.origin === SERVER || (!inExtension && scriptSrc && scriptSrc.startsWith(location.origin));
+
+  async function checkServerVoice() {
+    if (serverVoice !== null) return serverVoice;
+    if (new URLSearchParams(location.search).has('browservoice')) { serverVoice = false; return false; }
+    try {
+      if (inExtension) {
+        const h = await chrome.runtime.sendMessage({ type: 'health' });
+        serverVoice = Boolean(h?.speech);
+      } else if (onOurServer) {
+        serverVoice = Boolean((await (await fetch('/api/health')).json()).speech);
+      } else serverVoice = false;
+    } catch { serverVoice = false; }
+    return serverVoice;
+  }
+
+  async function serverAudio(text) {
+    const tl = lang === 'kn' ? 'kn' : 'en';
+    if (inExtension) {
+      const r = await chrome.runtime.sendMessage({ type: 'tts', text, lang: tl });
+      if (!r?.b64) throw new Error('no audio');
+      return `data:audio/mpeg;base64,${r.b64}`;
+    }
+    const res = await fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang: tl }) });
+    if (!res.ok) throw new Error(String(res.status));
+    return URL.createObjectURL(await res.blob());
+  }
+
+  async function speak(text, then) {
     $('#say').textContent = text;
-    if (!('speechSynthesis' in window)) { then?.(); return; }
+    const token = ++speakToken;
+    stopVoice();
+    panel.classList.add('speaking');
+    const end = () => { if (token !== speakToken) return; panel.classList.remove('speaking'); then?.(); };
+    if (await checkServerVoice()) {
+      try {
+        const src = await serverAudio(text);
+        if (token !== speakToken) return;
+        audioEl = new Audio(src);
+        await new Promise((resolve, reject) => { audioEl.onended = resolve; audioEl.onerror = reject; audioEl.play().catch(reject); });
+        if (src.startsWith('blob:')) URL.revokeObjectURL(src);
+        end();
+        return;
+      } catch { if (token !== speakToken) return; /* fall back to the browser voice */ }
+    }
+    browserSpeak(text, end);
+  }
+
+  function browserSpeak(text, end) {
+    if (!('speechSynthesis' in window)) { end(); return; }
     const voices = speechSynthesis.getVoices();
     const v = voices.find((x) => x.lang.toLowerCase().startsWith(lang === 'kn' ? 'kn' : 'en'));
-    speechSynthesis.cancel();
-    if (!v) { then?.(); return; }
-    const u = new SpeechSynthesisUtterance(text);
-    u.voice = v; u.lang = v.lang; u.rate = 0.95;
-    panel.classList.add('speaking');
-    const end = () => { panel.classList.remove('speaking'); then?.(); };
-    u.onend = end; u.onerror = end;
-    speechSynthesis.speak(u);
+    if (!v) { end(); return; }
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = v; u.lang = v.lang; u.rate = 0.95;
+      // Chrome can drop an utterance mid-sentence if nothing holds on to it.
+      window.__mahitiUtterance = u;
+      u.onend = end; u.onerror = end;
+      speechSynthesis.speak(u);
+    } catch { end(); }
   }
+
+  function stopVoice() {
+    if (audioEl) { try { audioEl.pause(); } catch { /* ignore */ } audioEl = null; }
+    try { speechSynthesis.cancel(); } catch { /* ignore */ }
+  }
+
+  // Bluetooth headsets sleep between sentences and swallow the first word;
+  // a near-silent tone keeps them awake while the helper is open.
+  let keepAwake = null;
+  function wakeAudio(on) {
+    try {
+      if (on && !keepAwake) {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        gain.gain.value = 0.0008;
+        osc.frequency.value = 20;
+        osc.connect(gain).connect(ctx.destination);
+        osc.start();
+        keepAwake = ctx;
+      } else if (!on && keepAwake) { keepAwake.close(); keepAwake = null; }
+    } catch { /* optional */ }
+  }
+
   function listen() {
     if (!SR || !st.running) return;
     try { st.rec?.abort(); } catch { /* ignore */ }
@@ -209,6 +287,7 @@
     st.fields = kit.readForm(document);
     st.i = 0;
     st.running = true;
+    wakeAudio(true);
     panel.classList.remove('hidden');
     $('.fab').classList.add('hidden');
     if (!st.fields.length) { $('#question').textContent = ''; speak(tr('none')); return; }
@@ -261,7 +340,7 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = kit.labelFor(o.text, lang) || o.text;
-        b.addEventListener('click', () => { stopListening(); speechSynthesis?.cancel(); fill(current(), o.text); });
+        b.addEventListener('click', () => { stopListening(); stopVoice(); fill(current(), o.text); });
         box.appendChild(b);
       }
     }
@@ -345,7 +424,7 @@
   function stop() {
     st.running = false;
     stopListening();
-    speechSynthesis?.cancel();
+    stopVoice();
     st.fields.forEach((x) => highlight(x, false));
     speak(tr('stopped'));
   }
@@ -363,11 +442,11 @@
 
   // ---------- wiring ----------
   $('.fab').addEventListener('click', start);
-  $('.close').addEventListener('click', () => { stop(); panel.classList.add('hidden'); $('.fab').classList.remove('hidden'); });
-  $('#talk').addEventListener('click', () => { if (!st.running) { start(); return; } if (panel.classList.contains('listening')) { stopListening(); panel.classList.remove('listening'); $('#talkLabel').textContent = T[lang].speak; return; } speechSynthesis?.cancel(); panel.classList.remove('speaking'); listen(); });
-  $('#orb').addEventListener('click', () => { speechSynthesis?.cancel(); panel.classList.remove('speaking'); listen(); });
+  $('.close').addEventListener('click', () => { stop(); wakeAudio(false); panel.classList.add('hidden'); $('.fab').classList.remove('hidden'); });
+  $('#talk').addEventListener('click', () => { if (!st.running) { start(); return; } if (panel.classList.contains('listening')) { stopListening(); panel.classList.remove('listening'); $('#talkLabel').textContent = T[lang].speak; return; } stopVoice(); panel.classList.remove('speaking'); listen(); });
+  $('#orb').addEventListener('click', () => { stopVoice(); panel.classList.remove('speaking'); listen(); });
   root.querySelectorAll('[data-cmd]').forEach((b) => b.addEventListener('click', () => {
-    stopListening(); speechSynthesis?.cancel();
+    stopListening(); stopVoice();
     const c = b.dataset.cmd;
     if (!st.running && c !== 'stop') { start(); return; }
     if (c === 'next') { st.i += 1; ask(); } else if (c === 'redo') { if (current()) clear(current()); ask(); } else if (c === 'skip') { st.i += 1; ask(); } else stop();
@@ -377,7 +456,7 @@
     const v = $('#typedIn').value.trim();
     if (!v) return;
     $('#typedIn').value = '';
-    stopListening(); speechSynthesis?.cancel();
+    stopListening(); stopVoice();
     if (!st.running) return;
     onAnswer(v);
   });

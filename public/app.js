@@ -159,6 +159,7 @@ async function renderImpact() {
 // ---------- conversation -------------------------------------------------
 
 function begin(lang) {
+  wakeAudio();
   app.mode = 'rti';
   app.startedAt = 0;
   app.lang = lang;
@@ -269,6 +270,24 @@ function toggleText(force) {
 }
 
 // ---------- speech out ---------------------------------------------------
+
+// Bluetooth headsets sleep between sentences and swallow Mahiti's first
+// word; a near-silent tone (started on a tap, as browsers require) keeps
+// them awake.
+let keepAwake = null;
+function wakeAudio() {
+  if (keepAwake) { if (keepAwake.state === 'suspended') keepAwake.resume().catch(() => {}); return; }
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    gain.gain.value = 0.0008;
+    osc.frequency.value = 20;
+    osc.connect(gain).connect(ctx.destination);
+    osc.start();
+    keepAwake = ctx;
+  } catch { /* optional */ }
+}
 
 function pickVoice(lang) {
   const voices = speechSynthesis.getVoices();
@@ -393,6 +412,7 @@ function canListen() {
 }
 
 function onMic() {
+  wakeAudio();
   if (app.speaking) { stopSpeaking(); startListening(); return; }
   if (app.listening) { stopListening(); return; }
   if (!canListen()) { notice(ui('noMic')); toggleText(true); return; }
@@ -902,6 +922,7 @@ async function maybeImprove() {
 // ---------- How do I apply ----------------------------------------------
 
 async function openGuide() {
+  wakeAudio();
   app.mode = 'guide';
   if (!app.services) {
     try { app.services = (await (await fetch('/api/services')).json()).services; } catch { app.services = []; }

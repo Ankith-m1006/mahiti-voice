@@ -1,8 +1,28 @@
-// Forwards the anonymous "form filled" count to the local Mahiti server.
-// Nothing else leaves the browser.
+// Talks to the local Mahiti server for the extension: the anonymous "form
+// filled" count, and Mahiti's own voice (the VerbX key stays on the server).
 const SERVER = 'http://localhost:3000';
 
-chrome.runtime.onMessage.addListener((msg) => {
-  if (msg?.type !== 'stat') return;
-  fetch(`${SERVER}/api/stat`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: msg.body }).catch(() => {});
+function toBase64(buf) {
+  let bin = '';
+  const bytes = new Uint8Array(buf);
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (msg?.type === 'stat') {
+    fetch(`${SERVER}/api/stat`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: msg.body }).catch(() => {});
+    return false;
+  }
+  if (msg?.type === 'health') {
+    fetch(`${SERVER}/api/health`).then((r) => r.json()).then(reply, () => reply({ speech: false }));
+    return true;
+  }
+  if (msg?.type === 'tts') {
+    fetch(`${SERVER}/api/tts`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: String(msg.text).slice(0, 1200), lang: msg.lang }) })
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+      .then((buf) => reply({ b64: toBase64(buf) }), () => reply({ b64: null }));
+    return true;
+  }
+  return false;
 });
