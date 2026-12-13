@@ -1,8 +1,12 @@
 {
   "buildCommand": "",
   "outputDirectory": "public",
-  "rewrites": [{ "source": "/api/(.*)", "destination": "/api" }],
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/extension/(.*)", "destination": "/api" },
+    { "source": "/demo/ack.pdf", "destination": "/api" }
+  ],
   "functions": {
-    "api/index.js": { "includeFiles": "{rules,public/fonts,public/shared}/**", "maxDuration": 15 }
+    "api/index.js": { "includeFiles": "{rules,knowledge,extension,public/fonts,public/shared}/**", "maxDuration": 30 }
   }
 }
