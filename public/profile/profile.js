@@ -1,0 +1,167 @@
+// Mahiti Profile: tell Mahiti your details once (by voice, or from
+// DigiLocker: a demo mock until DigiLocker approves Mahiti as a requester),
+// hear each one read back, and keep them encrypted on this device.
+
+import { createVault, indexedStore, mask, refuse, SENSITIVE } from '/profile/vault.js';
+import { transliterate, hasIndic, parseAmount, parseDate } from '/extension/lib/formkit.js';
+
+const $ = (id) => document.getElementById(id);
+const vault = createVault(indexedStore());
+window.mahitiProfile = { vault };
+
+const LABEL = {
+  name: 'ಹೆಸರು', dob: 'ಜನ್ಮ ದಿನಾಂಕ', gender: 'ಲಿಂಗ', address: 'ವಿಳಾಸ', district: 'ಜಿಲ್ಲೆ', taluk: 'ತಾಲ್ಲೂಕು',
+  aadhaar: 'ಆಧಾರ್', ration_card: 'ಪಡಿತರ ಚೀಟಿ', caste_certificate: 'ಜಾತಿ ಪ್ರಮಾಣ ಪತ್ರ', income_certificate: 'ಆದಾಯ ಪ್ರಮಾಣ ಪತ್ರ',
+  annual_income: 'ವಾರ್ಷಿಕ ಆದಾಯ', bank_account: 'ಬ್ಯಾಂಕ್ ಖಾತೆ', ifsc: 'IFSC', marks: 'ಅಂಕಗಳು',
+};
+const INTERVIEW = [
+  ['name', 'ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು ಹೇಳಿ.'], ['gender', 'ನೀವು ಮಹಿಳೆಯೇ ಪುರುಷರೇ?'], ['dob', 'ನಿಮ್ಮ ಜನ್ಮ ದಿನಾಂಕ ಹೇಳಿ. ಉದಾ: 12 ಮಾರ್ಚ್ 1984.'],
+  ['address', 'ನಿಮ್ಮ ವಿಳಾಸ ಹೇಳಿ.'], ['district', 'ಯಾವ ಜಿಲ್ಲೆ?'], ['taluk', 'ಯಾವ ತಾಲ್ಲೂಕು?'],
+  ['annual_income', 'ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ ಎಷ್ಟು?'], ['bank_account', 'ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಹೇಳಿ. ಕಾರ್ಡ್ ಸಂಖ್ಯೆ ಅಲ್ಲ.'], ['ifsc', 'ಬ್ಯಾಂಕಿನ IFSC ಕೋಡ್ ಹೇಳಿ.'],
+];
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const quiet = new URLSearchParams(location.search).has('browservoice');
+let audio = null;
+
+async function speak(text) {
+  try { audio?.pause(); speechSynthesis?.cancel(); } catch { /* ignore */ }
+  if (!quiet) {
+    try {
+      const r = await fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang: 'kn' }) });
+      if (r.ok) { audio = new Audio(URL.createObjectURL(await r.blob())); await audio.play(); return; }
+    } catch { /* fall back */ }
+  }
+  try { const v = speechSynthesis.getVoices().find((x) => x.lang.startsWith('kn')); if (v) { const u = new SpeechSynthesisUtterance(text); u.voice = v; window.__u = u; speechSynthesis.speak(u); } } catch { /* text is shown */ }
+}
+function listen(onText) {
+  if (!SR) return;
+  const rec = new SR();
+  rec.lang = 'kn-IN';
+  rec.onresult = (e) => onText(e.results[0][0].transcript);
+  try { rec.start(); } catch { /* typed box works */ }
+}
+
+// ---------- people ----------
+let chosen = null;
+async function renderPeople() {
+  const box = $('people');
+  box.innerHTML = '';
+  for (const p of await vault.people()) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn'; b.textContent = p.label;
+    b.addEventListener('click', () => { chosen = p.id; $('unlockBox').hidden = false; $('newPerson').hidden = true; $('pin').focus(); });
+    box.appendChild(b);
+  }
+  const add = document.createElement('button');
+  add.type = 'button'; add.className = 'btn'; add.textContent = '+ ಹೊಸ ವ್ಯಕ್ತಿ';
+  add.addEventListener('click', () => { $('newPerson').hidden = false; $('unlockBox').hidden = true; $('newName').focus(); });
+  box.appendChild(add);
+}
+
+function showOpen() {
+  const on = vault.isUnlocked();
+  $('open').hidden = !on;
+  $('who').hidden = on;
+  if (on) renderList();
+}
+
+async function renderList() {
+  const box = $('list');
+  box.innerHTML = '';
+  const all = await vault.all();
+  const keys = Object.keys(all);
+  if (!keys.length) { box.textContent = 'ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.'; return; }
+  for (const k of keys) {
+    const a = document.createElement('span'); a.className = 'k'; a.textContent = LABEL[k] ?? k;
+    const b = document.createElement('span'); b.textContent = SENSITIVE.has(k) ? mask(k, all[k]) : all[k];
+    box.append(a, b);
+  }
+}
+
+// ---------- read back each value for a yes before saving ----------
+let queue = [];
+function askNext() {
+  const item = queue.shift();
+  if (!item) { $('ask').hidden = true; renderList(); speak('ಎಲ್ಲಾ ಉಳಿಸಿದೆ.'); return; }
+  $('ask').hidden = false;
+  $('askIn').hidden = !item.question;
+  $('askIn').value = '';
+  $('askStep').textContent = LABEL[item.field] ?? item.field;
+  if (item.question) {
+    $('askQ').textContent = item.question;
+    $('askV').textContent = '';
+    speak(item.question);
+    setTimeout(() => listen((t) => heard(item, t)), 2200);
+    $('askYes').onclick = () => { const v = $('askIn').value.trim(); if (v) heard(item, v); };
+    $('askNo').onclick = () => askNext();
+    return;
+  }
+  const shown = SENSITIVE.has(item.field) ? mask(item.field, item.value) : item.value;
+  const q = SENSITIVE.has(item.field) ? `${LABEL[item.field]} ಕೊನೆಯ 4 ಅಂಕೆ ${String(item.value).replace(/\D/g, '').slice(-4)}. ಉಳಿಸಲೇ?` : `${LABEL[item.field]}: ${item.value}. ಸರಿಯೇ?`;
+  $('askQ').textContent = q;
+  $('askV').textContent = shown;
+  speak(q);
+  const yes = async () => {
+    try { await vault.put(item.field, item.value); } catch (e) { speak(e.message === 'looks-like-card' ? 'ಇದು ಕಾರ್ಡ್ ಸಂಖ್ಯೆಯಂತೆ ಇದೆ. ಉಳಿಸುವುದಿಲ್ಲ.' : 'ಇದನ್ನು ಉಳಿಸಲು ಆಗಲಿಲ್ಲ.'); }
+    askNext();
+  };
+  $('askYes').onclick = yes;
+  $('askNo').onclick = () => askNext();
+  setTimeout(() => listen((t) => (/ಹೌದು|ಸರಿ|ಉಳಿಸಿ|yes/i.test(t) ? yes() : /ಬೇಡ|ಇಲ್ಲ|no/i.test(t) ? askNext() : null)), 2600);
+}
+
+// A spoken answer becomes the value to read back.
+function heard(item, text) {
+  let v = String(text).trim();
+  if (item.field === 'name' || item.field === 'address' || item.field === 'district' || item.field === 'taluk') v = hasIndic(v) ? transliterate(v) : v;
+  if (item.field === 'gender') v = /ಮಹಿಳೆ|ಹೆಣ್ಣು|female|woman/i.test(v) ? 'Female' : /ಪುರುಷ|ಗಂಡು|male|man/i.test(v) ? 'Male' : v;
+  if (item.field === 'dob') v = parseDate(v) ?? v;
+  if (item.field === 'annual_income') { const n = parseAmount(v); if (n) v = String(n); }
+  if (item.field === 'bank_account' || item.field === 'ifsc') v = v.replace(/\s/g, '').toUpperCase();
+  if (refuse(item.field, v) === 'looks-like-card') { speak('ಇದು ಕಾರ್ಡ್ ಸಂಖ್ಯೆಯಂತೆ ಇದೆ. ಖಾತೆ ಸಂಖ್ಯೆ ಹೇಳಿ.'); queue.unshift(item); askNext(); return; }
+  queue.unshift({ field: item.field, value: v });
+  askNext();
+}
+
+// ---------- wiring ----------
+$('create').addEventListener('click', async () => {
+  try { await vault.create($('newName').value.trim() || 'ನಾನು', $('newPin').value.trim()); $('msg').textContent = ''; showOpen(); speak('ಪ್ರೊಫೈಲ್ ಸಿದ್ಧ. DigiLocker ನಿಂದ ಅಥವಾ ಮಾತಿನಲ್ಲಿ ವಿವರ ಸೇರಿಸಿ.'); } catch { $('msg').textContent = 'PIN 4 ರಿಂದ 8 ಅಂಕೆ ಇರಬೇಕು.'; }
+});
+$('unlock').addEventListener('click', async () => {
+  try { await vault.unlock(chosen, $('pin').value.trim()); $('pin').value = ''; $('msg').textContent = ''; showOpen(); } catch { $('msg').textContent = 'PIN ತಪ್ಪು.'; }
+});
+$('lock').addEventListener('click', () => { vault.lock(); showOpen(); renderPeople(); });
+$('forget').addEventListener('click', async () => {
+  if ($('forget').dataset.sure !== '1') { $('forget').dataset.sure = '1'; $('forget').textContent = 'ಖಚಿತವೇ? ಮತ್ತೆ ಒತ್ತಿ'; return; }
+  await vault.forget(); try { localStorage.removeItem('mahiti.profile.v1'); } catch { /* ignore */ }
+  $('forget').dataset.sure = ''; $('forget').textContent = 'ನನ್ನನ್ನು ಮರೆತುಬಿಡಿ';
+  showOpen(); renderPeople(); speak('ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಅಳಿಸಿದೆ.');
+});
+$('digilocker').addEventListener('click', () => window.open('/profile/digilocker-demo.html', 'digilocker', 'width=520,height=720'));
+$('speakIn').addEventListener('click', () => { queue = INTERVIEW.map(([field, question]) => ({ field, question })); askNext(); });
+$('useInForms').addEventListener('click', async () => {
+  const a = await vault.all();
+  const values = {};
+  if (a.name) values.name = a.name;
+  if (a.district) values.district = a.district;
+  if (a.taluk) values.taluk = a.taluk;
+  if (a.annual_income) values.income = Number(a.annual_income);
+  if (a.gender) values.gender = /female/i.test(a.gender) ? 'female' : 'male';
+  try { localStorage.setItem('mahiti.profile.v1', JSON.stringify({ consent: true, values })); } catch { /* ignore */ }
+  speak('ಹೆಸರು, ಜಿಲ್ಲೆ, ತಾಲ್ಲೂಕು, ಆದಾಯ ಅರ್ಜಿಗಳಲ್ಲಿ ಬಳಸಲು ಸಿದ್ಧ. ಆಧಾರ್ ಮತ್ತು ಖಾತೆ ಗೂಢಲಿಪಿಯಲ್ಲೇ ಇರುತ್ತವೆ.');
+});
+
+function takeDigiLocker(data) {
+  if (!vault.isUnlocked() || !data) return;
+  queue = ['name', 'dob', 'gender', 'address', 'district', 'taluk', 'aadhaar', 'caste_certificate', 'income_certificate', 'annual_income']
+    .filter((f) => data[f]).map((f) => ({ field: f, value: String(data[f]) }));
+  speak('DigiLocker ನಿಂದ ಮಾದರಿ ವಿವರಗಳು ಬಂದಿವೆ. ಒಂದೊಂದಾಗಿ ಓದುತ್ತೇನೆ.');
+  setTimeout(askNext, 2500);
+}
+window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'mahiti-digilocker-demo') takeDigiLocker(e.data.data); });
+setInterval(() => { if (!$('open').hidden && !vault.isUnlocked()) { showOpen(); renderPeople(); } }, 3000);
+
+window.mahitiProfile.takeDigiLocker = takeDigiLocker;
+window.mahitiProfile.askNext = askNext;
+renderPeople();
+showOpen();

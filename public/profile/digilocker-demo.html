@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DigiLocker connection (demo data) · Mahiti</title>
+<style>
+  body { margin: 0; font: 15px/1.55 system-ui, "Noto Sans Kannada", sans-serif; background: #f5f3ee; color: #141414; }
+  main { max-width: 520px; margin: 0 auto; padding: 28px 22px; }
+  .tag { display: inline-block; background: #fff4e5; color: #8a4508; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+  h1 { font-size: 22px; margin: 12px 0 6px; }
+  .card { background: #fff; border-radius: 18px; box-shadow: 0 0 0 1px rgba(20,20,20,.06); padding: 16px; margin: 14px 0; }
+  .card li { margin: 4px 0; }
+  button { width: 100%; min-height: 54px; border: 0; border-radius: 16px; background: #2f5bff; color: #fff; font: 600 16px system-ui, sans-serif; cursor: pointer; }
+  .fine { color: #6e6b66; font-size: 13px; }
+</style>
+</head>
+<body>
+  <main>
+    <span class="tag">DEMO DATA · not connected to DigiLocker</span>
+    <h1>Share documents with Mahiti</h1>
+    <p>In the real app, you sign in to DigiLocker yourself and choose what to share. Mahiti can connect for real only after DigiLocker approves it as a requester. This demo page returns sample data instead.</p>
+    <div class="card">
+      <b>Mahiti is asking to read:</b>
+      <ul>
+        <li>Aadhaar details: name, date of birth, gender, address (sample)</li>
+        <li>Caste certificate (sample)</li>
+        <li>Income certificate (sample)</li>
+      </ul>
+      <p class="fine">Mahiti stores these only on this device, encrypted with your PIN. Nothing is sent to Mahiti's server.</p>
+    </div>
+    <button type="button" id="share">Share sample documents (demo)</button>
+    <p class="fine">ಮಾಹಿತಿ ಎಂದಿಗೂ OTP ಕೇಳುವುದಿಲ್ಲ. Mahiti never asks for your OTP.</p>
+  </main>
+  <script>
+    const SAMPLE = {
+      source: 'digilocker-demo',
+      name: 'Siddamma',
+      dob: '1984-03-12',
+      gender: 'Female',
+      address: 'Hosahalli, Gubbi taluk, Tumakuru district, Karnataka 572216',
+      district: 'Tumakuru',
+      taluk: 'Gubbi',
+      aadhaar: '999988887777',
+      caste_certificate: 'RD0123456789 (Scheduled Caste)',
+      income_certificate: 'RD0987654321',
+      annual_income: '180000',
+    };
+    document.getElementById('share').addEventListener('click', () => {
+      if (window.opener) window.opener.postMessage({ type: 'mahiti-digilocker-demo', data: SAMPLE }, location.origin);
+      else { sessionStorage.setItem('mahiti-digilocker-demo', JSON.stringify(SAMPLE)); location.href = '/profile/'; return; }
+      window.close();
+    });
+  </script>
+</body>
+</html>

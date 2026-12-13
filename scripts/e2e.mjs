@@ -318,6 +318,38 @@ const shot = (p, name) => p.screenshot({ path: `${out}/e2e-${name}.png` });
   await p.close();
 }
 
+// J. Profile: PIN, DigiLocker demo data read back for a yes, encrypted, masked, locked.
+{
+  const p = await page(`${BASE}/profile/?browservoice`, 520);
+  await p.waitForFunction(() => window.mahitiProfile);
+  await p.click('#people .btn:last-child');
+  await p.fill('#newName', 'Amma');
+  await p.fill('#newPin', '4821');
+  await p.click('#create');
+  await p.waitForFunction(() => !document.getElementById('open').hidden);
+  await p.evaluate(() => window.mahitiProfile.takeDigiLocker({ name: 'Siddamma', gender: 'Female', district: 'Tumakuru', aadhaar: '999988887777', annual_income: '180000' }));
+  await p.waitForTimeout(2800);
+  for (let k = 0; k < 5; k += 1) { await p.waitForFunction(() => !document.getElementById('ask').hidden); const q = await p.textContent('#askQ'); if (k === 3) ok(/7777/.test(q) && !/99998888/.test(q), `J Aadhaar read back by last 4 only (${q})`); await p.click('#askYes'); await p.waitForTimeout(150); }
+  await p.waitForTimeout(400);
+  const list = await p.textContent('#list');
+  ok(/Siddamma/.test(list) && /XXXX XXXX 7777/.test(list) && !/999988887777/.test(list), `J saved list shows masked Aadhaar (${list.slice(0, 80)})`);
+  const raw = await p.evaluate(() => new Promise((res) => { const r = indexedDB.open('mahiti-vault', 1); r.onsuccess = () => { const t = r.result.transaction('kv').objectStore('kv').getAll(); t.onsuccess = () => res(JSON.stringify(t.result)); }; }));
+  ok(!raw.includes('999988887777') && !raw.includes('Siddamma'), 'J nothing readable in storage (encrypted)');
+  await p.click('#lock');
+  await p.click('#people .btn:first-child');
+  await p.fill('#pin', '0000');
+  await p.click('#unlock');
+  await p.waitForFunction(() => document.getElementById('msg').textContent.length > 0, null, { timeout: 5000 }).catch(() => {});
+  ok(/ತಪ್ಪು/.test(await p.textContent('#msg')), 'J wrong PIN refused');
+  await p.fill('#pin', '4821');
+  await p.click('#unlock');
+  await p.waitForFunction(() => !document.getElementById('open').hidden);
+  ok(true, 'J right PIN opens');
+  await p.screenshot({ path: `${out}/e2e-J1-profile.png`, fullPage: true });
+  ok(p.errors.length === 0, `J no console errors ${p.errors.join(' | ')}`);
+  await p.close();
+}
+
 await browser.close();
 console.log(fails.length ? `\n${fails.length} FAILED` : '\nALL PASSED');
 process.exit(fails.length ? 1 : 0);

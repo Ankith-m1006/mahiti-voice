@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="kn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>Mahiti · ನನ್ನ ಪ್ರೊಫೈಲ್</title>
+  <link rel="icon" href="/pdf/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    [hidden] { display: none !important; }
+    main.prof { max-width: 560px; padding: 0 22px 120px; }
+    .p-card { background: var(--surface); border-radius: 22px; box-shadow: var(--hair), var(--drop); padding: 16px; display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .p-row { display: flex; gap: 8px; flex-wrap: wrap; } .p-row .btn { flex: 1; }
+    .p-in { width: 100%; font: 1.05rem var(--body); padding: 12px 14px; border-radius: 14px; border: 0; box-shadow: var(--hair-2); }
+    .p-list { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; font: .92rem/1.4 var(--body); }
+    .p-list .k { color: var(--muted); }
+    .p-ask { background: var(--slab); color: var(--slab-ink); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .p-ask .q { font-family: var(--serif-kn); font-weight: 700; font-size: 1.2rem; line-height: 1.4; }
+    .p-ask .v { font: 600 1.1rem var(--body); color: #8ea6ff; }
+    .never { background: #fff4e5; color: #8a4508; border-radius: 14px; padding: 10px 12px; font: 600 .88rem/1.45 var(--body); }
+    .msg { font: .88rem/1.45 var(--body); color: var(--late); min-height: 1.2em; margin: 0; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" style="text-decoration:none;color:inherit">ಮಾಹಿತಿ</a>
+    <span class="label">ನನ್ನ ಪ್ರೊಫೈಲ್ · PROFILE</span>
+  </header>
+  <main class="prof">
+    <p class="accent-line">Mahiti stays with you from the first form to the final answer.</p>
+    <h1 class="h1-kn" style="margin:4px 0 6px">ಒಮ್ಮೆ ಹೇಳಿ, ಎಲ್ಲ ಅರ್ಜಿಗೂ ಸಾಕು</h1>
+    <p class="fine" style="text-align:left;margin:0">ನಿಮ್ಮ ವಿವರಗಳು ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ, ನಿಮ್ಮ PIN ನಿಂದ ಗೂಢಲಿಪಿಯಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. ಮಾಹಿತಿಯ ಸರ್ವರ್‌ಗೆ ಏನೂ ಹೋಗುವುದಿಲ್ಲ.</p>
+    <p class="never" style="margin-top:12px">ಮಾಹಿತಿ ಎಂದಿಗೂ OTP ಕೇಳುವುದಿಲ್ಲ. ಕಾರ್ಡ್ ಸಂಖ್ಯೆ, CVV, PIN ಎಂದಿಗೂ ಉಳಿಸುವುದಿಲ್ಲ. Mahiti never asks for your OTP.</p>
+
+    <!-- 1. who is this -->
+    <section class="p-card" id="who">
+      <span class="label">ಯಾರು? · WHO IS USING THIS PHONE</span>
+      <div class="p-row" id="people"></div>
+      <div id="newPerson" hidden>
+        <input class="p-in" id="newName" placeholder="ಹೆಸರು (ಉದಾ: ಅಮ್ಮ)" autocomplete="off">
+        <input class="p-in" id="newPin" type="password" inputmode="numeric" maxlength="8" placeholder="ಹೊಸ PIN (4-8 ಅಂಕೆ)" style="margin-top:8px" autocomplete="off">
+        <button type="button" class="btn primary small" id="create" style="margin-top:8px;width:100%">ಪ್ರೊಫೈಲ್ ಮಾಡಿ</button>
+      </div>
+      <div id="unlockBox" hidden>
+        <input class="p-in" id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" autocomplete="off">
+        <button type="button" class="btn primary small" id="unlock" style="margin-top:8px;width:100%">ತೆರೆಯಿರಿ</button>
+      </div>
+      <p class="msg" id="msg"></p>
+    </section>
+
+    <!-- 2. unlocked -->
+    <section id="open" hidden>
+      <div class="p-card">
+        <span class="label">ವಿವರ ಸೇರಿಸಿ · TWO WAYS IN</span>
+        <div class="p-row">
+          <button type="button" class="btn primary small" id="digilocker">DigiLocker ಸಂಪರ್ಕಿಸಿ (demo)</button>
+          <button type="button" class="btn" id="speakIn">🎤 ಮಾತಿನಲ್ಲಿ ಹೇಳಿ</button>
+        </div>
+        <p class="fine" style="text-align:left;margin:0">DigiLocker ನಿಜವಾದ ಸಂಪರ್ಕ ಅವರ ಅನುಮೋದನೆಯ ನಂತರ. ಈಗ ಮಾದರಿ ಮಾಹಿತಿ (demo data).</p>
+      </div>
+      <div class="p-ask" id="ask" hidden>
+        <span class="label" style="color:#a9a6a0" id="askStep"></span>
+        <div class="q" id="askQ"></div>
+        <div class="v" id="askV"></div>
+        <input class="p-in" id="askIn" autocomplete="off" hidden>
+        <div class="p-row"><button type="button" class="btn primary small" id="askYes">ಹೌದು</button><button type="button" class="btn dark" id="askNo">ಬೇಡ</button></div>
+      </div>
+      <div class="p-card">
+        <span class="label">ಉಳಿಸಿದ ವಿವರ · SAVED (ENCRYPTED)</span>
+        <div class="p-list" id="list"></div>
+        <button type="button" class="btn" id="useInForms">ಅರ್ಜಿಗಳಲ್ಲಿ ಬಳಸಿ (ಹೆಸರು, ಜಿಲ್ಲೆ, ತಾಲ್ಲೂಕು, ಆದಾಯ)</button>
+        <p class="fine" style="text-align:left;margin:0">ಆಧಾರ್, ಬ್ಯಾಂಕ್ ಖಾತೆ ಗೂಢಲಿಪಿಯಲ್ಲೇ ಇರುತ್ತವೆ; ಬಳಸುವ ಮೊದಲು ಕೊನೆಯ 4 ಅಂಕೆ ಹೇಳಿ ಕೇಳುತ್ತೇನೆ.</p>
+        <div class="p-row"><button type="button" class="btn" id="lock">ಲಾಕ್ ಮಾಡಿ</button><button type="button" class="btn" id="forget" style="color:var(--late)">ನನ್ನನ್ನು ಮರೆತುಬಿಡಿ</button></div>
+        <p class="fine" style="text-align:left;margin:0">5 ನಿಮಿಷ ಬಳಸದಿದ್ದರೆ ತಾನಾಗಿ ಲಾಕ್ ಆಗುತ್ತದೆ.</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/profile/profile.js"></script>
+</body>
+</html>
