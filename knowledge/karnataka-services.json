@@ -1,0 +1,1263 @@
+{
+ "checked": "2026-12-13",
+ "generated_for": "Mahiti (Kannada voice assistant) - how-to-apply guide",
+ "rules": "confidence=verified: key facts (portal, fee/days, documents) read on an official page (today, or 11 Dec where noted). secondary: news/explainers. unverified: not checked. Speak secondary/unverified facts with 'please confirm'. 'sakala_days' holds the delivery time Seva Sindhu publishes (not cross-checked on sakala.kar.nic.in). Kannada names are Mahiti's own wording. null = not found; never guess.",
+ "operator_centres": {
+  "list": [
+   "Grama One (gramaone.karnataka.gov.in) - rural",
+   "Karnataka One / Bangalore One (karnatakaone.gov.in) - urban",
+   "Bapuji Seva Kendra - Gram Panchayat",
+   "Nadakacheri / Atalji Janasnehi Kendra (AJSK) - hobli revenue certificates",
+   "CSC centres",
+   "Centre locator: https://sevasindhu.karnataka.gov.in/Sevasindhu/Servicecenters"
+  ],
+  "sources": [
+   {
+    "url": "https://sevasindhu.karnataka.gov.in/Sevasindhu/English",
+    "kind": "official",
+    "checked": "2026-12-13"
+   },
+   {
+    "url": "https://sevasindhugs.karnataka.gov.in/",
+    "kind": "official",
+    "checked": "2026-12-13"
+   }
+  ]
+ },
+ "helplines": {
+  "guarantee_schemes": "1902",
+  "seva_sindhu": "8088304855 / 6361799796 / 9380204364 / 9380206704",
+  "food_ration": "1967",
+  "rti_portal": "080-22585858"
+ },
+ "count": 26,
+ "services": [
+  {
+   "id": "ekhata_bengaluru",
+   "name_en": "e-Khata (Bengaluru, GBA/ex-BBMP area): new online e-Khata",
+   "name_kn": "ಇ-ಖಾತಾ (ಬೆಂಗಳೂರು)",
+   "department": "Greater Bengaluru Authority (formerly BBMP) - Revenue",
+   "who_can_apply_online": "both",
+   "who_note": "Owner can apply/download online on the e-Aasthi portal; Bangalore One centres and ward offices also help (secondary).",
+   "official_url": "https://bbmpeaasthi.karnataka.gov.in/",
+   "apply_url": "https://bbmpeaasthi.karnataka.gov.in/",
+   "documents": [
+    "Aadhaar of owner (eKYC)",
+    "Sale/registered deed number",
+    "Encumbrance Certificate (reported: from registration date to 31 Oct 2024)",
+    "Property photo",
+    "BESCOM electricity meter (RR) number",
+    "Property tax receipt / SAS application ID"
+   ],
+   "fee": null,
+   "sakala_days": null,
+   "steps": [
+    "Open bbmpeaasthi.karnataka.gov.in and log in with mobile OTP",
+    "Search your ward and property to see the draft e-Khata",
+    "Do owner Aadhaar eKYC and add deed, EC, photo, BESCOM number",
+    "Submit; ward revenue staff verify",
+    "Download the final e-Khata once approved"
+   ],
+   "eligibility": "Property owners within Bengaluru (GBA, ex-BBMP) limits",
+   "common_problems": [
+    "Owner Aadhaar eKYC fails or name mismatch with deed",
+    "EC period not covering required dates",
+    "Property not found in draft list; needs ward office",
+    "Fee and helpline differ across sources: confirm on portal"
+   ],
+   "helpline": "Reported 9480683695 (secondary, unconfirmed); zone-wise helplines exist",
+   "notes": "bbmp.gov.in now titled 'GBA - Greater Bengaluru Authority'. Portal renders via JS so its content could not be read. For BDA-layout properties not handed to BBMP, a separate BDA service applies (Seva Sindhu id 81: fee Rs 0 + Rs 40 service charge, 15 days, official).",
+   "sources": [
+    {
+     "url": "https://bbmp.gov.in/",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://bbmpeaasthi.karnataka.gov.in/",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/81",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://www.businesstoday.in/personal-finance/real-estate/story/own-property-in-bengaluru-heres-how-to-get-your-final-e-khata-online-in-48-hours-478511-2025-05-31",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://www.nobroker.in/blog/e-khata-bangalore",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "secondary"
+  },
+  {
+   "id": "eswathu_form9_11",
+   "name_en": "e-Swathu (rural property Form 9 / Form 11A/11B)",
+   "name_kn": "ಇ-ಸ್ವತ್ತು (ನಮೂನೆ 9 / 11)",
+   "department": "Rural Development and Panchayat Raj Department",
+   "who_can_apply_online": "both",
+   "who_note": "Online on eswathu eCitizen login; Gram Panchayat, Bapuji Seva Kendra and Grama One also take applications (secondary).",
+   "official_url": "https://eswathu.karnataka.gov.in/",
+   "apply_url": "https://eswathu.karnataka.gov.in/eCitizen/Login.aspx",
+   "documents": [
+    "Annexure-1 or Annexure-2 documents depending on property classification (Seva Sindhu)",
+    "Typically: title deed, EC, tax paid receipt, ID proof, property photo (secondary)"
+   ],
+   "fee": "Application fee Rs 45; property tax dues + Rs 50 printing charges (Seva Sindhu listing)",
+   "sakala_days": "15 days (Seva Sindhu delivery time)",
+   "steps": [
+    "Log in on the e-Swathu eCitizen portal (mobile OTP)",
+    "Choose Form 11A/11B and the property classification",
+    "Upload documents and pay Rs 45",
+    "Panchayat scrutinises and verifies",
+    "Download the approved form from e-Swathu"
+   ],
+   "eligibility": "Property in rural (Gram Panchayat) limits; not for BBMP/urban areas",
+   "common_problems": [
+    "Property tax dues must be cleared first",
+    "Agricultural land not converted (Form 9/11 needs non-agricultural status, secondary)",
+    "Owner eKYC mismatch"
+   ],
+   "helpline": null,
+   "sources": [
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/3629",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://housing.com/news/e-swathu-karnataka/",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://www.bankbazaar.com/home-loan/e-swathu-karnataka.html",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": null
+  },
+  {
+   "id": "gruha_lakshmi",
+   "name_en": "Gruha Lakshmi (Rs 2,000/month to woman head of family)",
+   "name_kn": "ಗೃಹಲಕ್ಷ್ಮಿ",
+   "department": "Women and Child Development",
+   "who_can_apply_online": "both",
+   "who_note": "Seva Sindhu online or free at Grama One / Karnataka One / Bangalore One / Bapuji Seva Kendra.",
+   "official_url": "https://sevasindhugs.karnataka.gov.in/",
+   "apply_url": "https://sevasindhu.karnataka.gov.in/Sevasindhu/DepartmentServices",
+   "documents": [
+    "Ration card (AAY/BPL/APL) naming her as head of family",
+    "Aadhaar of applicant (and husband, per some sources)",
+    "Aadhaar-linked bank account details",
+    "Aadhaar-linked mobile number"
+   ],
+   "fee": "Free at centres (secondary)",
+   "sakala_days": null,
+   "steps": [
+    "Check the ration card shows the woman as head of family",
+    "Apply on Seva Sindhu or at a Grama One / Karnataka One centre",
+    "Do Aadhaar eKYC (Seva Sindhu has a separate Gruhalakshmi eKYC service)",
+    "Track on Seva Sindhu (Track Gruhalakshmi Application Status)"
+   ],
+   "eligibility": "Woman head of family on a Karnataka ration card; one per family; income-tax/GST payer households excluded (secondary)",
+   "common_problems": [
+    "Aadhaar not seeded to bank / NPCI so DBT fails",
+    "Head of family on ration card is a man",
+    "eKYC pending",
+    "Fresh registration window may be closed: confirm"
+   ],
+   "helpline": "1902; SMS ration card number to 8147500500 / 8277000555 for schedule (from 2023-era sevasindhugs page)",
+   "notes": "Seva Sindhu lists Gruha Lakshmi, Gruhalakshmi EKYC service, sanction order, Yojana Pre Approved and Track Application Status (ids 2761-2770). Whether fresh applications are open in Dec 2026 is not confirmed.",
+   "sources": [
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/2761",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/Sevasindhu/English",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://sevasindhugs.karnataka.gov.in/",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://cleartax.in/s/gruha-lakshmi-scheme-karnataka",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "secondary"
+  },
+  {
+   "id": "gruha_jyothi",
+   "name_en": "Gruha Jyothi (up to 200 units free electricity)",
+   "name_kn": "ಗೃಹಜ್ಯೋತಿ",
+   "department": "Energy Department / ESCOMs (BESCOM etc.)",
+   "who_can_apply_online": "both",
+   "who_note": "Seva Sindhu online or Grama One / Karnataka One / Bangalore One.",
+   "official_url": "https://sevasindhugs.karnataka.gov.in/",
+   "apply_url": "https://sevasindhugs1.karnataka.gov.in/gruhajyothi/directApply.do?serviceId=1989",
+   "documents": [
+    "Electricity bill account ID / RR number",
+    "Aadhaar",
+    "Rental agreement or address proof if tenant (secondary)"
+   ],
+   "fee": "Free (secondary)",
+   "sakala_days": null,
+   "steps": [
+    "Keep your electricity account ID (from the bill) and Aadhaar ready",
+    "Apply on the Seva Sindhu Gruha Jyothi service or at a centre",
+    "Aadhaar gets linked to the electricity account",
+    "Zero bill if usage is within the eligible units",
+    "If you move house, de-link Aadhaar on the Gruha Jyothi de-link page"
+   ],
+   "eligibility": "Domestic consumers; free units = past-year average + about 10%, max 200 units/month (secondary)",
+   "common_problems": [
+    "Aadhaar already linked to another account: use de-link",
+    "Usage above 200 units gives a full bill",
+    "Tenant moved house"
+   ],
+   "helpline": "1902 (guarantee call centre); ESCOM helpline 1912 (unverified)",
+   "sources": [
+    {
+     "url": "https://sevasindhugs.karnataka.gov.in/",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/GruhaJyothi_Delink/GetAadhaarData.aspx",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/Sevasindhu/English",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://cleartax.in/s/gruha-jyoti-scheme-karnataka",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "secondary",
+   "notes": null
+  },
+  {
+   "id": "yuva_nidhi",
+   "name_en": "Yuva Nidhi (unemployment allowance)",
+   "name_kn": "ಯುವನಿಧಿ",
+   "department": "Skill Development, Entrepreneurship and Livelihood Department",
+   "who_can_apply_online": "both",
+   "who_note": "Seva Sindhu online; also Grama One / Karnataka One / Bangalore One / Bapuji Seva Kendra.",
+   "official_url": "https://sevasindhugs.karnataka.gov.in/",
+   "apply_url": "https://sevasindhuservices.karnataka.gov.in/directApply.do?serviceId=2079",
+   "documents": [
+    "Aadhaar",
+    "Degree / diploma certificate (NAD/DigiLocker or upload)",
+    "Domicile proof: studied in Karnataka 6 years or residence certificate (secondary)",
+    "Aadhaar-seeded bank account"
+   ],
+   "fee": "Free (secondary)",
+   "sakala_days": null,
+   "steps": [
+    "Open the Yuva Nidhi apply link on Seva Sindhu",
+    "Log in with Aadhaar/mobile OTP and enter qualification details",
+    "Submit; department verifies education and domicile",
+    "Give the periodic self-declaration that you are still unemployed (secondary)",
+    "Track on 'Yuvanidhi Application Status Check'"
+   ],
+   "eligibility": "Unemployed graduates (Rs 3,000/month) and diploma holders (Rs 1,500/month), Karnataka domicile, up to 2 years; not in higher studies or self-employed",
+   "common_problems": [
+    "Self-declaration missed so payment stops",
+    "Bank not Aadhaar-seeded",
+    "Marks card not found in NAD"
+   ],
+   "helpline": "1902 (guarantee call centre)",
+   "sources": [
+    {
+     "url": "https://sevasindhugs.karnataka.gov.in/",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/2848",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/Sevasindhu/English",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://en.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-karnataka/yuva-nidhi-scheme-karnataka?lgn=en",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "secondary",
+   "notes": null
+  },
+  {
+   "id": "ration_card_new_annabhagya",
+   "name_en": "Anna Bhagya / new ration card",
+   "name_kn": "ಅನ್ನಭಾಗ್ಯ / ಹೊಸ ಪಡಿತರ ಚೀಟಿ",
+   "department": "Food, Civil Supplies and Consumer Affairs",
+   "who_can_apply_online": "both",
+   "who_note": "APL: Seva Sindhu online. BPL/PHH: new applications not taken (only pre-March-2023 pending ones processed).",
+   "official_url": "https://ahara.karnataka.gov.in/",
+   "apply_url": "https://sevasindhuservices.karnataka.gov.in/directApply.do?serviceId=1097 (APL); https://ahara.karnataka.gov.in/nrc/ (BPL, pending only)",
+   "documents": [
+    "Aadhaar of every member",
+    "Aadhaar-linked mobile (OTP)",
+    "Photo",
+    "Address proof / rent agreement",
+    "Income proof"
+   ],
+   "fee": null,
+   "sakala_days": null,
+   "steps": [
+    "Decide APL or BPL (new BPL applications closed)",
+    "APL: apply on Seva Sindhu with Aadhaar OTP for each member",
+    "Food Inspector verifies",
+    "Card issued; draw ration at any fair price shop with Aadhaar OTP/fingerprint"
+   ],
+   "eligibility": "Karnataka households; BPL/PHH by income criteria. Anna Bhagya benefits go to BPL/AAY card members",
+   "common_problems": [
+    "New BPL applications closed; 'new cards' news called fake by ahara",
+    "Member eKYC pending at ration shop",
+    "Aadhaar-bank seeding for any Anna Bhagya cash DBT"
+   ],
+   "helpline": "1967 (toll free)",
+   "sources": [
+    {
+     "url": "https://ahara.karnataka.gov.in/",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/3009",
+     "kind": "official",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": null
+  },
+  {
+   "id": "ration_card_correction",
+   "name_en": "Ration card correction / modification (add or remove member, change head)",
+   "name_kn": "ಪಡಿತರ ಚೀಟಿ ತಿದ್ದುಪಡಿ",
+   "department": "Food, Civil Supplies and Consumer Affairs",
+   "who_can_apply_online": "both",
+   "who_note": "Region-wise amendment portal online; Grama One / Karnataka One / taluk food office also do it. Windows open intermittently (secondary).",
+   "official_url": "https://ahara.karnataka.gov.in/",
+   "apply_url": "Bengaluru region https://ahara.karnataka.gov.in/rcamend_bserver/ ; Mysuru https://ahara.karnataka.gov.in/rcamend_mserver/ ; Kalaburagi https://ahara.karnataka.gov.in/rcamend_kserver/",
+   "documents": [
+    "Ration card number",
+    "Aadhaar of the member being added/changed",
+    "Birth certificate (child) or marriage proof (spouse) (secondary)"
+   ],
+   "fee": null,
+   "sakala_days": null,
+   "steps": [
+    "Pick your region's amendment link on ahara",
+    "Enter ration card number and OTP",
+    "Choose the change: add/delete member, head of family, address",
+    "Upload proof and submit; track on the status page"
+   ],
+   "eligibility": "Existing Karnataka ration card holders",
+   "common_problems": [
+    "Correction window closed on the day you try",
+    "Aadhaar OTP goes to an old mobile",
+    "Head-of-family change needed for Gruha Lakshmi"
+   ],
+   "helpline": "1967",
+   "sources": [
+    {
+     "url": "https://ahara.karnataka.gov.in/",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/3008",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/3007",
+     "kind": "official",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": null
+  },
+  {
+   "id": "bpl_card",
+   "name_en": "BPL card",
+   "name_kn": "ಬಿಪಿಎಲ್ ಕಾರ್ಡ್",
+   "department": "Food, Civil Supplies and Consumer Affairs",
+   "who_can_apply_online": "operator_only",
+   "who_note": "New BPL applications not accepted now; only pre-March-2023 applications processed. Category correction (APL/BPL/AAY) is a separate Seva Sindhu service done via taluk food office / centres.",
+   "official_url": "https://ahara.karnataka.gov.in/",
+   "apply_url": "https://ahara.karnataka.gov.in/nrc/",
+   "documents": [
+    "Aadhaar of all members",
+    "Income certificate",
+    "Address proof"
+   ],
+   "fee": null,
+   "sakala_days": null,
+   "steps": [
+    "Check the status of an old application on ahara (region status link)",
+    "If the category is wrong, ask for 'Correction of incorrect card category' (Seva Sindhu / taluk food office)",
+    "Otherwise wait for the department to reopen BPL applications"
+   ],
+   "eligibility": "Low-income households meeting state BPL/PHH criteria",
+   "common_problems": [
+    "Fake news about new BPL cards",
+    "Cards cancelled for income-tax payer / govt employee households (secondary)"
+   ],
+   "helpline": "1967",
+   "sources": [
+    {
+     "url": "https://ahara.karnataka.gov.in/",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/3005",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/3007",
+     "kind": "official",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": null
+  },
+  {
+   "id": "income_certificate",
+   "name_en": "Income certificate",
+   "name_kn": "ಆದಾಯ ಪ್ರಮಾಣ ಪತ್ರ",
+   "department": "Revenue Department",
+   "who_can_apply_online": "both",
+   "who_note": "Self on Seva Sindhu (service charge free online) or Nadakacheri / AJSK where the operator fills the form from what you say.",
+   "official_url": "https://nadakacheri.karnataka.gov.in/",
+   "apply_url": "https://sevaone.karnataka.gov.in/services/directApply.do?serviceId=2174",
+   "documents": [
+    "Address proof",
+    "Bank statement for last one year (urban)",
+    "EPIC (voter ID)",
+    "ID proof",
+    "Ration card",
+    "Salary certificate / self declaration"
+   ],
+   "fee": "Seva Sindhu lists application fee Rs 40 + service charge Rs 35 at a centre (free online). Nadakacheri procedure page says Rs 25 per certificate (checked 11 Dec). Confirm",
+   "sakala_days": "21 days (Seva Sindhu delivery time)",
+   "steps": [
+    "Open Seva Sindhu (or visit Nadakacheri / Atalji Janasnehi Kendra, Grama One, Bangalore One)",
+    "Log in with mobile OTP and pick the certificate under Revenue Department",
+    "Fill name, father/husband name, address down to village, upload documents, pay",
+    "Village accountant and revenue inspector verify; Tahsildar digitally signs",
+    "Download the certificate from Seva Sindhu / Nadakacheri status page"
+   ],
+   "eligibility": "Any citizen needing the certificate",
+   "common_problems": [
+    "Declared income doesn't match bank statement",
+    "Wrong hobli/village chosen",
+    "Name spelling differs from Aadhaar"
+   ],
+   "helpline": "Seva Sindhu helpdesk 8088304855 / 6361799796 / 9380204364 / 9380206704 (9am-6pm working days)",
+   "sources": [
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/17",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://nadakacheri.karnataka.gov.in/AJSK/Home/Procedure",
+     "kind": "official",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": null
+  },
+  {
+   "id": "caste_certificate",
+   "name_en": "Caste certificate",
+   "name_kn": "ಜಾತಿ ಪ್ರಮಾಣ ಪತ್ರ",
+   "department": "Revenue Department",
+   "who_can_apply_online": "both",
+   "who_note": "Seva Sindhu or Nadakacheri / AJSK / Grama One / Bangalore One.",
+   "official_url": "https://nadakacheri.karnataka.gov.in/",
+   "apply_url": "https://sevaone.karnataka.gov.in/services/directApply.do?serviceId=2174",
+   "documents": [
+    "Address proof",
+    "EPIC",
+    "ID proof",
+    "Old caste certificate",
+    "Ration card",
+    "Relatives' certificates & genealogical tree if nothing else",
+    "School certificate (if studied)",
+    "Self declaration before RI (urban)"
+   ],
+   "fee": "Seva Sindhu lists application fee Rs 40 + service charge Rs 35 at a centre (free online); Nadakacheri page says Rs 25. Confirm",
+   "sakala_days": "21 days",
+   "steps": [
+    "Open Seva Sindhu (or visit Nadakacheri / Atalji Janasnehi Kendra, Grama One, Bangalore One)",
+    "Log in with mobile OTP and pick the certificate under Revenue Department",
+    "Fill name, father/husband name, address down to village, upload documents, pay",
+    "Village accountant and revenue inspector verify; Tahsildar digitally signs",
+    "Download the certificate from Seva Sindhu / Nadakacheri status page"
+   ],
+   "eligibility": "Citizens of the caste/category claimed",
+   "common_problems": [
+    "Caste not written in school records",
+    "Father's caste certificate missing",
+    "Sub-caste spelling mismatch"
+   ],
+   "helpline": "Seva Sindhu helpdesk 8088304855 / 6361799796 / 9380204364 / 9380206704 (9am-6pm working days)",
+   "sources": [
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/12",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://nadakacheri.karnataka.gov.in/AJSK/Home/Procedure",
+     "kind": "official",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": null
+  },
+  {
+   "id": "residence_certificate",
+   "name_en": "Residence certificate",
+   "name_kn": "ವಾಸಸ್ಥಳ ಪ್ರಮಾಣ ಪತ್ರ",
+   "department": "Revenue Department",
+   "who_can_apply_online": "both",
+   "who_note": "Seva Sindhu or Nadakacheri / AJSK.",
+   "official_url": "https://nadakacheri.karnataka.gov.in/",
+   "apply_url": "https://sevaone.karnataka.gov.in/services/directApply.do?serviceId=2174",
+   "documents": [
+    "Address proof",
+    "EPIC",
+    "ID proof",
+    "Passport (urban)",
+    "Ration card",
+    "Rental agreement (urban)"
+   ],
+   "fee": "Seva Sindhu lists application fee Rs 40 + service charge Rs 40 at a centre (free online)",
+   "sakala_days": "14 days",
+   "steps": [
+    "Open Seva Sindhu (or visit Nadakacheri / Atalji Janasnehi Kendra, Grama One, Bangalore One)",
+    "Log in with mobile OTP and pick the certificate under Revenue Department",
+    "Fill name, father/husband name, address down to village, upload documents, pay",
+    "Village accountant and revenue inspector verify; Tahsildar digitally signs",
+    "Download the certificate from Seva Sindhu / Nadakacheri status page"
+   ],
+   "eligibility": "Residents of the place",
+   "common_problems": [
+    "Tenant without a registered rent agreement",
+    "Recently moved; address proofs old"
+   ],
+   "helpline": "Seva Sindhu helpdesk 8088304855 / 6361799796 / 9380204364 / 9380206704 (9am-6pm working days)",
+   "sources": [
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/29",
+     "kind": "official",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": null
+  },
+  {
+   "id": "old_age_pension",
+   "name_en": "Old-age pension (IGNOAP 60+ / Sandhya Suraksha 65+)",
+   "name_kn": "ವೃದ್ಧಾಪ್ಯ ವೇತನ / ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ",
+   "department": "Directorate of Social Security and Pensions (Revenue)",
+   "who_can_apply_online": "both",
+   "who_note": "Seva Sindhu self-login, or a CSC / Nadakacheri operator submits for you.",
+   "official_url": "https://sevasindhu.karnataka.gov.in/Sevasindhu/DepartmentServices",
+   "apply_url": "https://sevaone.karnataka.gov.in/services/directApply.do?serviceId=2174",
+   "documents": [
+    "Applicant photo",
+    "Ration card",
+    "EPIC",
+    "ID proof",
+    "Residence certificate",
+    "Age certificate",
+    "Income certificate",
+    "Address proof",
+    "Bank passbook first page"
+   ],
+   "fee": "Application fee NA; service charge Rs 25 (IGNOAP) / Rs 30 (Sandhya Suraksha) at a centre",
+   "sakala_days": "45 days",
+   "steps": [
+    "Log in to Seva Sindhu (mobile OTP) or go to a Nadakacheri / Grama One / CSC operator",
+    "Choose the pension service under Directorate of Social Security and Pensions",
+    "Fill details, upload documents, pay the service charge if at a centre",
+    "Village accountant / revenue officials verify; Tahsildar approves or rejects",
+    "Download the digitally signed sanction order or the rejection endorsement"
+   ],
+   "eligibility": "IGNOAP: BPL, age 60+. Sandhya Suraksha: age 65+, BPL/low income (Seva Sindhu text says income below Rs 20,000/yr; Aug 2026 news says limit raised to Rs 1.2 lakh). Monthly amount not found",
+   "common_problems": [
+    "Bank account not Aadhaar-seeded / NPCI-mapped, so DBT fails",
+    "Age proof mismatch between Aadhaar and other records",
+    "Income above the limit or not BPL; income/residence certificate needed first"
+   ],
+   "helpline": "Seva Sindhu helpdesk 8088304855 / 6361799796 / 9380204364 / 9380206704 (9am-6pm working days)",
+   "sources": [
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/819",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/817",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://newsable.asianetnews.com/india/karnataka-hikes-social-security-pension-income-limit-to-rs-1-20-lakh-articleshow-0pg2ol6",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": null
+  },
+  {
+   "id": "widow_pension",
+   "name_en": "Widow pension (Destitute Widow Pension)",
+   "name_kn": "ವಿಧವಾ ವೇತನ",
+   "department": "Directorate of Social Security and Pensions (Revenue)",
+   "who_can_apply_online": "both",
+   "who_note": "Seva Sindhu or a CSC / Nadakacheri operator.",
+   "official_url": "https://sevasindhu.karnataka.gov.in/Sevasindhu/DepartmentServices",
+   "apply_url": "https://sevaone.karnataka.gov.in/services/directApply.do?serviceId=2174",
+   "documents": [
+    "Applicant photo",
+    "Ration card",
+    "EPIC",
+    "ID proof",
+    "Residence certificate",
+    "Age certificate",
+    "Income certificate",
+    "Husband's death certificate",
+    "Address proof",
+    "Bank passbook first page"
+   ],
+   "fee": "Application fee NA; service charge Rs 35 at a centre",
+   "sakala_days": "45 days",
+   "steps": [
+    "Log in to Seva Sindhu (mobile OTP) or go to a Nadakacheri / Grama One / CSC operator",
+    "Choose the pension service under Directorate of Social Security and Pensions",
+    "Fill details, upload documents, pay the service charge if at a centre",
+    "Village accountant / revenue officials verify; Tahsildar approves or rejects",
+    "Download the digitally signed sanction order or the rejection endorsement"
+   ],
+   "eligibility": "Widows within the income limit (Aug 2026 news: Rs 1.2 lakh/yr). Monthly amount not found. A separate Farmer Widow Pension service exists (Seva Sindhu id 813)",
+   "common_problems": [
+    "Bank account not Aadhaar-seeded / NPCI-mapped, so DBT fails",
+    "Age proof mismatch between Aadhaar and other records",
+    "Income above the limit or not BPL; income/residence certificate needed first",
+    "Husband's death not registered"
+   ],
+   "helpline": "Seva Sindhu helpdesk 8088304855 / 6361799796 / 9380204364 / 9380206704 (9am-6pm working days)",
+   "sources": [
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/816",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://newsable.asianetnews.com/india/karnataka-hikes-social-security-pension-income-limit-to-rs-1-20-lakh-articleshow-0pg2ol6",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": null
+  },
+  {
+   "id": "disability_pension",
+   "name_en": "Disability pension (Physically Handicapped Pension)",
+   "name_kn": "ಅಂಗವಿಕಲರ ವೇತನ",
+   "department": "Directorate of Social Security and Pensions (Revenue)",
+   "who_can_apply_online": "both",
+   "who_note": "Seva Sindhu or a CSC / Nadakacheri operator.",
+   "official_url": "https://sevasindhu.karnataka.gov.in/Sevasindhu/DepartmentServices",
+   "apply_url": "https://sevaone.karnataka.gov.in/services/directApply.do?serviceId=2174",
+   "documents": [
+    "Applicant photo",
+    "Ration card",
+    "EPIC",
+    "ID proof",
+    "Residence certificate",
+    "Age certificate",
+    "Address proof",
+    "Bank passbook first page",
+    "Disability certificate / UDID (40%+) (implied by eligibility)"
+   ],
+   "fee": "Application fee NA; service charge Rs 35 at a centre",
+   "sakala_days": "45 days",
+   "steps": [
+    "Log in to Seva Sindhu (mobile OTP) or go to a Nadakacheri / Grama One / CSC operator",
+    "Choose the pension service under Directorate of Social Security and Pensions",
+    "Fill details, upload documents, pay the service charge if at a centre",
+    "Village accountant / revenue officials verify; Tahsildar approves or rejects",
+    "Download the digitally signed sanction order or the rejection endorsement"
+   ],
+   "eligibility": "BPL, disability 40% or more (Seva Sindhu). Monthly amount not found",
+   "common_problems": [
+    "Bank account not Aadhaar-seeded / NPCI-mapped, so DBT fails",
+    "Age proof mismatch between Aadhaar and other records",
+    "Income above the limit or not BPL; income/residence certificate needed first",
+    "No disability certificate/UDID yet: get it first (Seva Sindhu ids 2781 / 3036)"
+   ],
+   "helpline": "Seva Sindhu helpdesk 8088304855 / 6361799796 / 9380204364 / 9380206704 (9am-6pm working days)",
+   "sources": [
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/815",
+     "kind": "official",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": null
+  },
+  {
+   "id": "birth_death_certificate",
+   "name_en": "Birth / death certificate",
+   "name_kn": "ಜನನ / ಮರಣ ಪ್ರಮಾಣ ಪತ್ರ",
+   "department": "e-Janma (Economics & Statistics) with local bodies (DMA, GBA, Gram Panchayat)",
+   "who_can_apply_online": "both",
+   "who_note": "Copies via Seva Sindhu (e-Janma data); registration itself is done by hospital / local registrar. Bengaluru: GBA (ex-BBMP) registrar.",
+   "official_url": "https://ejanma.karnataka.gov.in/",
+   "apply_url": "https://sevasindhu.karnataka.gov.in/Sevasindhu/DepartmentServices",
+   "documents": [
+    "Registration number, or name, date and place of birth/death",
+    "Applicant ID",
+    "Late registration: affidavit / magistrate order (secondary)"
+   ],
+   "fee": "Reported Rs 5 per copy, Rs 20 service charge in person (secondary)",
+   "sakala_days": null,
+   "steps": [
+    "Get the registration details (hospital gives them)",
+    "On Seva Sindhu search 'Issue of Birth, Death and Still Birth Certificates'",
+    "Enter details, verify OTP, pay",
+    "Download the digitally signed copy"
+   ],
+   "eligibility": "Births/deaths registered in Karnataka",
+   "common_problems": [
+    "Child's name not entered at registration: add within the time limit",
+    "Late registration after 1 year needs magistrate order"
+   ],
+   "helpline": "Seva Sindhu helpdesk 8088304855 / 6361799796 / 9380204364 / 9380206704 (9am-6pm working days)",
+   "sources": [
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/2703",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/3050",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://informatics.nic.in/files/websites/january-2025/karnatakas-eJanma-revolutionizes-issuance-of-digitally-signed-birth-and-death-certificates.php",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://citizenmatters.in/how-to-get-birth-death-certificate-in-bengaluru/",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "secondary",
+   "notes": null
+  },
+  {
+   "id": "rtc_pahani",
+   "name_en": "RTC / Pahani (land record, Bhoomi)",
+   "name_kn": "ಪಹಣಿ / ಆರ್‌ಟಿಸಿ",
+   "department": "Revenue Department - Bhoomi / Survey Settlement and Land Records",
+   "who_can_apply_online": "self",
+   "who_note": "View online; digitally signed RTC online too. Nadakacheri / Grama One also print it.",
+   "official_url": "https://landrecords.karnataka.gov.in/service2/",
+   "apply_url": "https://rtc.karnataka.gov.in/service78/ (digitally signed RTC)",
+   "documents": [
+    "District, taluk, hobli, village, survey number, surnoc, hissa number"
+   ],
+   "fee": null,
+   "sakala_days": null,
+   "steps": [
+    "Open landrecords.karnataka.gov.in/service2",
+    "Choose district, taluk, hobli, village",
+    "Enter survey number, surnoc, hissa; pick period/year",
+    "View the RTC; for a certified copy use the digitally signed RTC service"
+   ],
+   "eligibility": "Anyone can view",
+   "common_problems": [
+    "Hissa number unknown",
+    "RTC not updated while mutation is pending"
+   ],
+   "helpline": null,
+   "sources": [
+    {
+     "url": "https://landrecords.karnataka.gov.in/service2/",
+     "kind": "official",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": null
+  },
+  {
+   "id": "mutation",
+   "name_en": "Mutation (land ownership change, MR)",
+   "name_kn": "ಖಾತೆ ಬದಲಾವಣೆ (ಮ್ಯುಟೇಶನ್)",
+   "department": "Revenue Department - Bhoomi",
+   "who_can_apply_online": "operator_only",
+   "who_note": "Requested at Nadakacheri / taluk Bhoomi centre; sale-deed mutations start from the sub-registrar (secondary). Status can be checked online.",
+   "official_url": "https://landrecords.karnataka.gov.in/service2/",
+   "apply_url": "https://landrecords.karnataka.gov.in/service2/MRStatusRedirect.aspx (status only)",
+   "documents": [
+    "Registered deed / succession documents / court order",
+    "Latest RTC",
+    "Death certificate and family tree (inheritance)"
+   ],
+   "fee": null,
+   "sakala_days": null,
+   "steps": [
+    "After registration a mutation is generated; for inheritance apply at Nadakacheri",
+    "Notice goes to interested parties (objection period)",
+    "Revenue Inspector / Tahsildar approves",
+    "Check MR status online; RTC then shows the new owner"
+   ],
+   "eligibility": "New owners of agricultural land",
+   "common_problems": [
+    "Objection filed: becomes a disputed case",
+    "Family tree (vamshavruksha) needed for inheritance"
+   ],
+   "helpline": null,
+   "sources": [
+    {
+     "url": "https://landrecords.karnataka.gov.in/service2/",
+     "kind": "official",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "unverified",
+   "notes": "Only the status link was confirmed on the official page; process is from general knowledge, not a source."
+  },
+  {
+   "id": "aadhaar_update",
+   "name_en": "Aadhaar update",
+   "name_kn": "ಆಧಾರ್ ತಿದ್ದುಪಡಿ",
+   "department": "UIDAI (central)",
+   "who_can_apply_online": "both",
+   "who_note": "Online on myAadhaar only for document/address update with linked mobile; mobile number, biometrics at an Aadhaar centre (bank, post office, Bangalore One / Karnataka One).",
+   "official_url": "https://myaadhaar.uidai.gov.in",
+   "apply_url": "https://myaadhaar.uidai.gov.in/du",
+   "documents": [
+    "Proof of address in own name",
+    "Proof of identity (document update)"
+   ],
+   "fee": "Document update free online till 14 Jun 2027 (Rs 75 at a centre); demographic update Rs 75; biometric update Rs 125 (free at ages 5-7 and 15-17)",
+   "sakala_days": null,
+   "steps": [
+    "Log in on myAadhaar with Aadhaar + OTP",
+    "Choose document / address update",
+    "Upload proof and submit",
+    "Track with the URN"
+   ],
+   "eligibility": "Aadhaar holders",
+   "common_problems": [
+    "Mobile not linked: visit a centre",
+    "Limits on name/DOB changes"
+   ],
+   "helpline": null,
+   "sources": [
+    {
+     "url": "https://www.uidai.gov.in/images/Aadhaar_Enrolment__and__Update__-__English.pdf",
+     "kind": "official",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": "Facts carried over from Mahiti's services-karnataka.json (verified 11 Dec on UIDAI PDF); not re-fetched today."
+  },
+  {
+   "id": "pan",
+   "name_en": "PAN card",
+   "name_kn": "ಪ್ಯಾನ್ ಕಾರ್ಡ್",
+   "department": "Income Tax Department (central)",
+   "who_can_apply_online": "both",
+   "who_note": "Instant e-PAN on the Income Tax e-filing portal with Aadhaar OTP; physical PAN via Protean (NSDL) / UTIITSL; CSCs help.",
+   "official_url": "https://www.incometax.gov.in/",
+   "apply_url": "https://www.incometax.gov.in/ (Instant e-PAN)",
+   "documents": [
+    "Aadhaar with linked mobile (instant e-PAN)"
+   ],
+   "fee": null,
+   "sakala_days": null,
+   "steps": [
+    "Open Instant e-PAN on the Income Tax portal",
+    "Enter Aadhaar and OTP",
+    "Confirm details",
+    "Download the e-PAN PDF"
+   ],
+   "eligibility": "Residents with Aadhaar and no existing PAN",
+   "common_problems": [
+    "Aadhaar mobile not linked",
+    "Already holds a PAN (duplicate not allowed)"
+   ],
+   "helpline": null,
+   "sources": [
+    {
+     "url": "https://www.incometax.gov.in/",
+     "kind": "official",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "unverified",
+   "notes": "Not fetched in this pass; fee left null."
+  },
+  {
+   "id": "voter_id",
+   "name_en": "Voter ID (EPIC): new / correction / shift",
+   "name_kn": "ಮತದಾರರ ಗುರುತಿನ ಚೀಟಿ",
+   "department": "Election Commission of India / CEO Karnataka",
+   "who_can_apply_online": "both",
+   "who_note": "Online on voters.eci.gov.in or Voter Helpline app; BLO / taluk office offline.",
+   "official_url": "https://voters.eci.gov.in/",
+   "apply_url": "https://voters.eci.gov.in/ (Form 6 new, Form 8 correction/shift)",
+   "documents": [
+    "Photo",
+    "Age proof",
+    "Address proof"
+   ],
+   "fee": null,
+   "sakala_days": null,
+   "steps": [
+    "Log in on voters.eci.gov.in with mobile OTP",
+    "Fill Form 6 (new) or Form 8 (correction/shift)",
+    "Upload photo and proofs",
+    "BLO verifies; track with the reference number"
+   ],
+   "eligibility": "Indian citizens 18+ on the qualifying date",
+   "common_problems": [
+    "Address proof in someone else's name",
+    "Old entry in another constituency"
+   ],
+   "helpline": "1950 (unverified)",
+   "sources": [
+    {
+     "url": "https://voters.eci.gov.in/",
+     "kind": "official",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "unverified",
+   "notes": "Not fetched in this pass."
+  },
+  {
+   "id": "passport",
+   "name_en": "Passport (Karnataka PSKs / POPSKs)",
+   "name_kn": "ಪಾಸ್‌ಪೋರ್ಟ್",
+   "department": "Ministry of External Affairs - RPO Bengaluru",
+   "who_can_apply_online": "both",
+   "who_note": "Apply online and book a slot; the PSK visit is mandatory. PSKs: Bengaluru, Mangaluru, Hubballi, Kalaburagi + post office PSKs (unverified list).",
+   "official_url": "https://www.passportindia.gov.in",
+   "apply_url": "https://www.passportindia.gov.in",
+   "documents": [
+    "Proof of present address",
+    "Proof of date of birth",
+    "Tatkal: extra identity documents"
+   ],
+   "fee": "From 1 Jul 2026: adult 36 pages Rs 2,500 normal / Rs 5,000 Tatkal; 60 pages Rs 3,500 / Rs 6,000; minor 36 pages Rs 1,750 / Rs 4,250",
+   "sakala_days": null,
+   "steps": [
+    "Register on Passport Seva / mPassport app",
+    "Fill the fresh passport form, pay, book a PSK slot",
+    "Visit the PSK with originals",
+    "Police verification",
+    "Passport arrives by speed post"
+   ],
+   "eligibility": "Indian citizens",
+   "common_problems": [
+    "Name/DOB mismatch across documents",
+    "Police verification delays"
+   ],
+   "helpline": null,
+   "sources": [
+    {
+     "url": "https://www.mea.gov.in/doc/f5b819f6-c745-4942-b9ea-dcd74a1f8e50",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://passportindia.gov.in/AppOnlineProject/pdf/PSK.pdf",
+     "kind": "official",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": "Fee verified 11 Dec on MEA document (carried over, not re-fetched)."
+  },
+  {
+   "id": "ssp_scholarship",
+   "name_en": "Scholarship (SSP Karnataka, pre-/post-matric)",
+   "name_kn": "ವಿದ್ಯಾರ್ಥಿ ವೇತನ (ಎಸ್‌ಎಸ್‌ಪಿ)",
+   "department": "Centre for e-Governance + welfare departments (SW, BCW, Minorities, ST)",
+   "who_can_apply_online": "self",
+   "who_note": "Student applies on SSP; college verifies. Cyber centres / CSC can help.",
+   "official_url": "https://ssp.postmatric.karnataka.gov.in/",
+   "apply_url": "https://ssp.postmatric.karnataka.gov.in/ (post-matric); https://ssp.karnataka.gov.in/ (pre-matric)",
+   "documents": [
+    "Student Aadhaar",
+    "Caste and income certificate numbers",
+    "UDID (if disabled)",
+    "University registration / counselling number",
+    "Aadhaar-seeded bank account",
+    "Documents e-attested on the portal"
+   ],
+   "fee": "Free (Seva Sindhu lists fee NA)",
+   "sakala_days": null,
+   "steps": [
+    "Create an SSP account with Aadhaar",
+    "Enter caste/income certificate numbers and course details",
+    "Submit; the college verifies",
+    "Department sanctions; DBT to the Aadhaar-seeded account"
+   ],
+   "eligibility": "Karnataka students meeting each scheme's category and income limits",
+   "common_problems": [
+    "Bank account not Aadhaar-seeded so DBT fails (IPPB accounts reportedly not accepted)",
+    "Caste/income certificate number mismatched",
+    "College hasn't verified"
+   ],
+   "helpline": null,
+   "sources": [
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/2503",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://www.thehansindia.com/news/cities/bengaluru/bengaluru-more-than-1lakh-city-college-students-await-scholarships-647270",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": "One news report says some scholarships moved from SSP to SIMS; confirm which portal is live for the cycle."
+  },
+  {
+   "id": "shakti",
+   "name_en": "Shakti (free bus travel for women)",
+   "name_kn": "ಶಕ್ತಿ ಯೋಜನೆ",
+   "department": "Transport Department (KSRTC, BMTC, KKRTC, NWKRTC)",
+   "who_can_apply_online": "both",
+   "who_note": "No application needed: show Aadhaar or another government ID and take the zero ticket. A smart card via Seva Sindhu is reported but not mandatory (secondary).",
+   "official_url": "https://sevasindhugs.karnataka.gov.in/",
+   "apply_url": null,
+   "documents": [
+    "Aadhaar or any government photo ID with a Karnataka address"
+   ],
+   "fee": "Free",
+   "sakala_days": null,
+   "steps": [
+    "Board a non-premium state bus",
+    "Show Aadhaar / government ID",
+    "Take the zero-value ticket and keep it till you get off"
+   ],
+   "eligibility": "Women and transgender persons domiciled in Karnataka; non-premium services within the state",
+   "common_problems": [
+    "Premium/AC buses not covered",
+    "ID without a Karnataka address"
+   ],
+   "helpline": "1902 (guarantee call centre)",
+   "sources": [
+    {
+     "url": "https://sevasindhugs.karnataka.gov.in/",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://www.onmanorama.com/news/india/2023/06/12/karnataka-free-bus-travel-women-apply-shakti-smart-card-id-card.html",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "secondary",
+   "notes": null
+  },
+  {
+   "id": "labour_card_construction",
+   "name_en": "Labour card (construction workers welfare board registration)",
+   "name_kn": "ಕಟ್ಟಡ ಕಾರ್ಮಿಕರ ಕಾರ್ಡ್",
+   "department": "Karnataka Building and Other Construction Workers Welfare Board (Labour Department)",
+   "who_can_apply_online": "both",
+   "who_note": "Seva Sindhu ('Application for the Registration as a beneficiary of the board') or via a CSC / labour inspector.",
+   "official_url": "https://sevasindhu.karnataka.gov.in/Sevasindhu/DepartmentServices",
+   "apply_url": "https://sevaone.karnataka.gov.in/services/",
+   "documents": [
+    "Employment certificate (Form A/B/C/D)",
+    "Aadhaar (self-attested)",
+    "Voter card",
+    "Fee challan",
+    "Ration card",
+    "Age proof (school TC/marks card, DL, voter ID, LIC policy or doctor certificate)"
+   ],
+   "fee": null,
+   "sakala_days": null,
+   "steps": [
+    "Get the employment certificate (Form A-D) signed",
+    "Apply on Seva Sindhu or through a CSC",
+    "Pay the challan",
+    "Senior / Labour Inspector reviews and approves",
+    "Download the card; renew on time"
+   ],
+   "eligibility": "Construction workers; 18-60 years and 90 days of work in the last 12 months (secondary)",
+   "common_problems": [
+    "Fake employment certificates cause cancellations",
+    "Renewal lapsed",
+    "Bank not Aadhaar-seeded for benefits"
+   ],
+   "helpline": null,
+   "sources": [
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/74",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://cleartax.in/s/karnataka-labour-card",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": null
+  },
+  {
+   "id": "arogya_karnataka_card",
+   "name_en": "Ayushman Bharat - Arogya Karnataka card (AB-ArK)",
+   "name_kn": "ಆಯುಷ್ಮಾನ್ ಭಾರತ್ ಆರೋಗ್ಯ ಕರ್ನಾಟಕ ಕಾರ್ಡ್",
+   "department": "Health and Family Welfare - Suvarna Arogya Suraksha Trust (SAST)",
+   "who_can_apply_online": "operator_only",
+   "who_note": "Card made at govt hospitals / Grama One / Karnataka One / CSC after Aadhaar authentication (secondary); Seva Sindhu lists 'Issue of AB-ArK Health Card' and 'Payment towards AB-ArK ID cards'.",
+   "official_url": "https://sast.karnataka.gov.in/",
+   "apply_url": "https://sevasindhu.karnataka.gov.in/Sevasindhu/DepartmentServices",
+   "documents": [
+    "Aadhaar (biometric/OTP)",
+    "Ration card (BPL/AAY for free cover)"
+   ],
+   "fee": "Reported Rs 10 for the printed card (secondary)",
+   "sakala_days": null,
+   "steps": [
+    "Go to a govt hospital / Grama One / Karnataka One with Aadhaar and ration card",
+    "Aadhaar authentication",
+    "Card generated per family member",
+    "Use at empanelled hospitals"
+   ],
+   "eligibility": "BPL/NFSA households: cashless cover up to Rs 5 lakh per family per year; APL: co-payment (secondary)",
+   "common_problems": [
+    "Aadhaar fingerprint fails for elderly",
+    "Ration card not linked",
+    "Hospital not empanelled for the procedure"
+   ],
+   "helpline": null,
+   "sources": [
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/3053",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://sevasindhu.karnataka.gov.in/api/Service/3047",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://www.policyx.com/health-insurance/articles/arogya-karnataka-scheme/",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "secondary",
+   "notes": null
+  },
+  {
+   "id": "rti_online",
+   "name_en": "RTI online (Karnataka)",
+   "name_kn": "ಮಾಹಿತಿ ಹಕ್ಕು ಅರ್ಜಿ (ಆನ್‌ಲೈನ್)",
+   "department": "DPAR / e-Governance - Karnataka RTI Online",
+   "who_can_apply_online": "both",
+   "who_note": "Online on rtionline.karnataka.gov.in; also Bangalore One / Karnataka One / Grama One / CSC (service charges apply).",
+   "official_url": "https://rtionline.karnataka.gov.in/",
+   "apply_url": "https://rtionline.karnataka.gov.in/",
+   "documents": [
+    "Question text",
+    "BPL card copy if claiming fee exemption (secondary)",
+    "Do NOT upload Aadhaar, PAN, passport or other personal proofs (portal instruction)"
+   ],
+   "fee": "Rs 10 + Rs 3 processing online reported (secondary); BPL exempt under RTI rules (secondary); service charges at centres (official)",
+   "sakala_days": null,
+   "steps": [
+    "Open rtionline.karnataka.gov.in and choose 'Submit request'",
+    "Pick the Karnataka public authority",
+    "Type the information sought",
+    "Pay by net banking",
+    "Track status; file first appeal on the same portal"
+   ],
+   "eligibility": "Indian citizens; only Karnataka state public authorities (central/other-state requests returned without refund)",
+   "common_problems": [
+    "Sent to a central authority: fee not refunded",
+    "BPL exemption proof"
+   ],
+   "helpline": "080-22585858 (10:00-17:30), rtionline@karnataka.gov.in",
+   "sources": [
+    {
+     "url": "https://rtionline.karnataka.gov.in/",
+     "kind": "official",
+     "checked": "2026-12-13"
+    },
+    {
+     "url": "https://swarajyamag.com/amp/story/news-brief%2Frti-goes-digital-any-information-pertaining-to-karnataka-is-now-just-rs-13-and-one-click-away",
+     "kind": "secondary",
+     "checked": "2026-12-13"
+    }
+   ],
+   "confidence": "verified",
+   "notes": null
+  }
+ ]
+}

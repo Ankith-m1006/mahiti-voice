@@ -1,0 +1,413 @@
+{
+  "meta": {
+    "built": "2026-12-13",
+    "purpose": "Mahiti 'the cyber centre told me X - is it true?' myth checker + common citizen FAQ",
+    "confidence_scale": {
+      "high": "stated by an official govt source or the Act/rules text",
+      "medium": "consistent across multiple news/secondary sources; not re-checked on the official page today",
+      "low": "single secondary source or known to be changing; say 'please confirm at the helpline'"
+    },
+    "speak_rule": "Always end low/medium answers with: confirm with the official helpline or portal. Never ask the user for OTP, Aadhaar number aloud, or bank PIN.",
+    "helplines": {
+      "guarantee_schemes_and_govt_info": "1902",
+      "mahiti_kanaja": "080-22258338",
+      "cyber_fraud_national": "1930"
+    }
+  },
+  "items": [
+    {
+      "id": "otp-01",
+      "q_en": "The cyber centre asked me for the OTP that came to my phone. Should I tell them?",
+      "a_en": "Never read out or share an OTP. If you are standing at the counter and the OTP is for your own application, type it into the screen yourself and watch what it is used for. Govt departments, banks and UIDAI never call or message asking for your OTP.",
+      "q_kn": "ಸೈಬರ್ ಸೆಂಟರ್‌ನವರು ನನ್ನ ಫೋನ್‌ಗೆ ಬಂದ OTP ಕೇಳುತ್ತಿದ್ದಾರೆ. ಹೇಳಬೇಕಾ?",
+      "a_kn": "OTP ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. ನಿಮ್ಮದೇ ಅರ್ಜಿಗಾಗಿ ಕೌಂಟರ್ ಮುಂದೆ ನಿಂತಿದ್ದರೆ, ನೀವೇ ಪರದೆಯ ಮೇಲೆ ಟೈಪ್ ಮಾಡಿ, ಅದು ಯಾವುದಕ್ಕೆ ಬಳಕೆಯಾಗುತ್ತಿದೆ ಎಂದು ನೋಡಿ. ಸರ್ಕಾರ, ಬ್ಯಾಂಕ್ ಅಥವಾ UIDAI ಎಂದಿಗೂ ಫೋನ್ ಮಾಡಿ OTP ಕೇಳುವುದಿಲ್ಲ.",
+      "source_url": "https://uidai.gov.in/",
+      "confidence": "high"
+    },
+    {
+      "id": "otp-02",
+      "q_en": "Someone called saying my Gruha Lakshmi money is stuck and I must share an OTP to release it. Is that true?",
+      "a_en": "No. This is a common fraud. Govt never asks for an OTP on a phone call to release scheme money. Hang up, and report it on 1930 or cybercrime.gov.in.",
+      "q_kn": "ಗೃಹಲಕ್ಷ್ಮಿ ಹಣ ನಿಂತಿದೆ, OTP ಹೇಳಿದರೆ ಬಿಡುಗಡೆ ಮಾಡುತ್ತೇವೆ ಎಂದು ಕರೆ ಬಂತು. ನಿಜವಾ?",
+      "a_kn": "ಇಲ್ಲ, ಇದು ಮೋಸ. ಸರ್ಕಾರ ಫೋನ್‌ನಲ್ಲಿ OTP ಕೇಳುವುದಿಲ್ಲ. ಕರೆ ಕಟ್ ಮಾಡಿ, 1930 ಗೆ ಅಥವಾ cybercrime.gov.in ನಲ್ಲಿ ದೂರು ನೀಡಿ.",
+      "source_url": "https://cybercrime.gov.in/",
+      "confidence": "high"
+    },
+    {
+      "id": "gl-01",
+      "q_en": "Do I need to pay to register for Gruha Lakshmi?",
+      "a_en": "No. Gruha Lakshmi registration is free. The govt warned that people collecting money for registration would face criminal cases.",
+      "q_kn": "ಗೃಹಲಕ್ಷ್ಮಿ ನೋಂದಣಿಗೆ ಹಣ ಕೊಡಬೇಕಾ?",
+      "a_kn": "ಇಲ್ಲ, ಗೃಹಲಕ್ಷ್ಮಿ ನೋಂದಣಿ ಉಚಿತ. ನೋಂದಣಿಗೆ ಹಣ ವಸೂಲಿ ಮಾಡುವವರ ಮೇಲೆ ಕ್ರಿಮಿನಲ್ ಕೇಸ್ ಹಾಕುವುದಾಗಿ ಸರ್ಕಾರ ಎಚ್ಚರಿಸಿದೆ.",
+      "source_url": "https://www.inkl.com/news/those-seeking-money-for-registration-under-gruha-lakshmi-to-be-booked-under-criminal-laws",
+      "confidence": "high"
+    },
+    {
+      "id": "gl-02",
+      "q_en": "How much is Gruha Lakshmi and who gets it?",
+      "a_en": "Rs 2,000 a month, paid by DBT to the woman head of the family named on the ration card (BPL, AAY or APL).",
+      "q_kn": "ಗೃಹಲಕ್ಷ್ಮಿ ಎಷ್ಟು ಹಣ, ಯಾರಿಗೆ ಸಿಗುತ್ತದೆ?",
+      "a_kn": "ತಿಂಗಳಿಗೆ ₹2,000. ರೇಷನ್ ಕಾರ್ಡ್‌ನಲ್ಲಿ ಕುಟುಂಬದ ಯಜಮಾನಿ ಎಂದು ಹೆಸರಿರುವ ಮಹಿಳೆಯ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ನೇರವಾಗಿ ಜಮೆಯಾಗುತ್ತದೆ.",
+      "source_url": "https://en.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-karnataka/gruha-lakshmi-scheme-karnataka?lgn=en",
+      "confidence": "high"
+    },
+    {
+      "id": "gl-03",
+      "q_en": "Can a woman get Gruha Lakshmi if she or her husband pays income tax or files GST returns?",
+      "a_en": "No. Per the scheme guidelines, the household is excluded if the woman or her husband is an income-tax payer or files GST returns. Please confirm on helpline 1902 if your case is unclear.",
+      "q_kn": "ಆದಾಯ ತೆರಿಗೆ ಅಥವಾ GST ಕಟ್ಟುವವರಿಗೆ ಗೃಹಲಕ್ಷ್ಮಿ ಸಿಗುತ್ತಾ?",
+      "a_kn": "ಇಲ್ಲ. ಮಹಿಳೆ ಅಥವಾ ಪತಿ ಆದಾಯ ತೆರಿಗೆ ಪಾವತಿದಾರರು ಅಥವಾ GST ರಿಟರ್ನ್ ಸಲ್ಲಿಸುವವರಾದರೆ ಅರ್ಹರಲ್ಲ. ಸಂದೇಹವಿದ್ದರೆ 1902 ಗೆ ಕರೆ ಮಾಡಿ.",
+      "source_url": "https://sevasindhugs.karnataka.gov.in/",
+      "confidence": "medium"
+    },
+    {
+      "id": "gl-04",
+      "q_en": "Where can I check my Gruha Lakshmi status?",
+      "a_en": "Use the Gruha Lakshmi status page on Mahiti Kanaja (mahitikanaja.karnataka.gov.in) or the DBT Karnataka app. In the app, you enter your own Aadhaar and OTP yourself.",
+      "q_kn": "ಗೃಹಲಕ್ಷ್ಮಿ ಸ್ಥಿತಿ ಎಲ್ಲಿ ನೋಡಬಹುದು?",
+      "a_kn": "ಮಾಹಿತಿ ಕಣಜ ಪೋರ್ಟಲ್‌ನ ಗೃಹಲಕ್ಷ್ಮಿ ಸ್ಥಿತಿ ಪುಟದಲ್ಲಿ ಅಥವಾ DBT ಕರ್ನಾಟಕ ಆ್ಯಪ್‌ನಲ್ಲಿ ನೋಡಬಹುದು. ಆ್ಯಪ್‌ನಲ್ಲಿ ಆಧಾರ್ ಮತ್ತು OTP ನೀವೇ ಹಾಕಿ.",
+      "source_url": "https://mahitikanaja.karnataka.gov.in/Gruhalakshmi/GuhalakshmiStatus?ServiceId=5630&Type=SP&DepartmentId=3136",
+      "confidence": "high"
+    },
+    {
+      "id": "gl-05",
+      "q_en": "My Gruha Lakshmi money stopped. The centre says I must apply again and pay. Is that right?",
+      "a_en": "Usually not. The common causes are an Aadhaar not seeded to your bank, an NPCI/DBT mapping problem, or an eKYC that is pending. Check the DBT Karnataka app first, then fix it at your bank or a CDPO office. A fresh paid application is not the normal fix.",
+      "source_url": "https://mahitikanaja.karnataka.gov.in/",
+      "confidence": "medium"
+    },
+    {
+      "id": "gl-06",
+      "q_en": "I heard there is now a Rs 5 fee for Gruha Lakshmi biometric verification. True?",
+      "a_en": "There are reports of an Aadhaar biometric re-verification of beneficiaries from July 2026 with a small fee. This comes from one secondary source only, so confirm on 1902 before paying anything.",
+      "source_url": "https://www.govtschemes.in/comment/62081",
+      "confidence": "low"
+    },
+    {
+      "id": "gj-01",
+      "q_en": "Do I have to pay to register for Gruha Jyothi free electricity?",
+      "a_en": "No. Gruha Jyothi registration is free on the Seva Sindhu guarantee portal, at Grama One / Karnataka One / Bangalore One, or at the electricity office. In 2023 some cyber centres charged applicants, and officials asked the public to complain.",
+      "q_kn": "ಗೃಹಜ್ಯೋತಿ ನೋಂದಣಿಗೆ ಹಣ ಕೊಡಬೇಕಾ?",
+      "a_kn": "ಇಲ್ಲ, ನೋಂದಣಿ ಉಚಿತ. ಹೆಚ್ಚು ಹಣ ಕೇಳಿದರೆ ಜಿಲ್ಲಾಧಿಕಾರಿ ಕಚೇರಿಗೆ ದೂರು ನೀಡಿ.",
+      "source_url": "https://starofmysore.com/public-asked-to-complain-on-collection-of-excess-fee-for-gruha-jyothi-registration/amp",
+      "confidence": "high"
+    },
+    {
+      "id": "gj-02",
+      "q_en": "Will I get 200 units free every month no matter how much I use?",
+      "a_en": "No. You get free units up to your average monthly use in FY 2022-23 plus 10 percent, capped under 200 units. If you use more than that limit, you pay for the extra units. If you use more than 200 units, you pay the full bill.",
+      "q_kn": "ಎಷ್ಟು ಬಳಸಿದರೂ 200 ಯೂನಿಟ್ ಉಚಿತವಾ?",
+      "a_kn": "ಇಲ್ಲ. 2022-23 ರ ಸರಾಸರಿ ಬಳಕೆ + 10% ವರೆಗೆ ಉಚಿತ (200 ಯೂನಿಟ್ ಒಳಗೆ). ಅದಕ್ಕಿಂತ ಹೆಚ್ಚಾದ ಯೂನಿಟ್‌ಗಳಿಗೆ ಹಣ ಕಟ್ಟಬೇಕು; 200 ದಾಟಿದರೆ ಪೂರ್ಣ ಬಿಲ್.",
+      "source_url": "https://en.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-karnataka/gruha-jyothi-scheme-karnataka?lgn=en",
+      "confidence": "medium"
+    },
+    {
+      "id": "gj-03",
+      "q_en": "I am a tenant. Can I get Gruha Jyothi?",
+      "a_en": "Yes. Tenants can register using their own Aadhaar and the meter's account ID, once per meter, for a residential connection.",
+      "source_url": "https://www.deccanchronicle.com/nation/current-affairs/200-units-of-free-power-gruha-jyoti-for-tenants-too-881341",
+      "confidence": "medium"
+    },
+    {
+      "id": "gj-04",
+      "q_en": "I moved house. How do I move my Gruha Jyothi to the new meter?",
+      "a_en": "Use the Gruha Jyothi Aadhaar de-link option on Seva Sindhu to remove the old connection, then register the new account ID.",
+      "source_url": "https://sevasindhu.karnataka.gov.in/GruhaJyothi_Delink/GetAadhaarData.aspx",
+      "confidence": "medium"
+    },
+    {
+      "id": "shakti-01",
+      "q_en": "Do women need to pay for a Shakti smart card to travel free?",
+      "a_en": "Free travel works now with any valid govt ID that shows Karnataka residence, for example Aadhaar. A smart card fee was proposed, but the minister wanted to waive it. Don't pay an agent for a 'Shakti card'.",
+      "q_kn": "ಉಚಿತ ಬಸ್ ಪ್ರಯಾಣಕ್ಕೆ ಶಕ್ತಿ ಸ್ಮಾರ್ಟ್ ಕಾರ್ಡ್‌ಗೆ ಹಣ ಕೊಡಬೇಕಾ?",
+      "a_kn": "ಕರ್ನಾಟಕ ವಿಳಾಸವಿರುವ ಆಧಾರ್‌ನಂತಹ ಗುರುತಿನ ಚೀಟಿ ತೋರಿಸಿದರೆ ಸಾಕು. ‘ಶಕ್ತಿ ಕಾರ್ಡ್’ಗಾಗಿ ಏಜೆಂಟ್‌ಗೆ ಹಣ ಕೊಡಬೇಡಿ.",
+      "source_url": "https://inkl.com/news/shakti-smart-card-karnataka-government-proposes-fee-of-14-16-but-transport-minister-wants-to-waive-the-charge",
+      "confidence": "medium"
+    },
+    {
+      "id": "shakti-02",
+      "q_en": "Is Shakti free travel valid on all buses?",
+      "a_en": "No. It covers women resident in Karnataka on non-luxury state transport buses (KSRTC, BMTC, NWKRTC, KKRTC ordinary/express) within Karnataka. Luxury and AC buses such as Airavat and Vayu Vajra are excluded.",
+      "source_url": "https://inkl.com/news/shakti-smart-card-karnataka-government-proposes-fee-of-14-16-but-transport-minister-wants-to-waive-the-charge",
+      "confidence": "medium"
+    },
+    {
+      "id": "yn-01",
+      "q_en": "How much is Yuva Nidhi and who can apply?",
+      "a_en": "Rs 3,000 a month for unemployed graduates and Rs 1,500 for unemployed diploma holders, who are Karnataka domiciles and not in higher studies or a job. Apply on Seva Sindhu or at Karnataka One / Bapuji Seva Kendra. Registration is free.",
+      "q_kn": "ಯುವನಿಧಿ ಎಷ್ಟು, ಯಾರು ಅರ್ಜಿ ಹಾಕಬಹುದು?",
+      "a_kn": "ನಿರುದ್ಯೋಗಿ ಪದವೀಧರರಿಗೆ ತಿಂಗಳಿಗೆ ₹3,000, ಡಿಪ್ಲೊಮಾ ಹೊಂದಿರುವವರಿಗೆ ₹1,500. ಕರ್ನಾಟಕ ನಿವಾಸಿಗಳಾಗಿರಬೇಕು. ಸೇವಾ ಸಿಂಧುವಿನಲ್ಲಿ ಉಚಿತವಾಗಿ ಅರ್ಜಿ ಹಾಕಿ.",
+      "source_url": "https://bcu.ac.in/documents/Yuvanidhi/Guidelines%20for%20YUVANIDHI%20English.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "yn-02",
+      "q_en": "Do I have to declare every month that I am still unemployed for Yuva Nidhi?",
+      "a_en": "Yes. Beneficiaries must submit a monthly self-declaration of unemployment on Seva Sindhu. If you skip it, the payment can stop.",
+      "source_url": "https://bcu.ac.in/documents/Yuvanidhi/Guidelines%20for%20YUVANIDHI%20English.pdf",
+      "confidence": "medium"
+    },
+    {
+      "id": "csc-01",
+      "q_en": "The Grama One centre charged me Rs 100 to upload a form. What is the official fee?",
+      "a_en": "The govt has said the service charge for uploading an application at Grama One and similar centres is about Rs 20-25 per application, plus any fee the department itself has notified. Always ask for a printed receipt. Overcharging can be reported to the Deputy Commissioner's office.",
+      "q_kn": "ಗ್ರಾಮ ಒನ್‌ನಲ್ಲಿ ಅರ್ಜಿ ಅಪ್‌ಲೋಡ್‌ಗೆ ₹100 ಕೇಳಿದರು. ಅಧಿಕೃತ ಶುಲ್ಕ ಎಷ್ಟು?",
+      "a_kn": "ಅರ್ಜಿ ಅಪ್‌ಲೋಡ್‌ಗೆ ಸುಮಾರು ₹20–25 ಸೇವಾ ಶುಲ್ಕ, ಜೊತೆಗೆ ಇಲಾಖೆ ನಿಗದಿಪಡಿಸಿದ ಶುಲ್ಕ ಮಾತ್ರ. ರಸೀದಿ ಕೇಳಿ. ಹೆಚ್ಚು ವಸೂಲಿ ಮಾಡಿದರೆ ಜಿಲ್ಲಾಧಿಕಾರಿ ಕಚೇರಿಗೆ ದೂರು ನೀಡಿ.",
+      "source_url": "https://www.inkl.com/news/stringent-action-taken-on-demand-for-commission-to-upload-applications-govt",
+      "confidence": "medium"
+    },
+    {
+      "id": "csc-02",
+      "q_en": "Is a private cyber cafe the same as Grama One or Karnataka One?",
+      "a_en": "No. Grama One, Karnataka One, Bangalore One and Bapuji Seva Kendras are govt-authorised centres with fixed charges. A private cyber cafe can charge anything and is not a govt office. You can also apply yourself on Seva Sindhu for free.",
+      "source_url": "https://starofmysore.com/cyber-centres-swindle-gruha-jyothi-applicants/amp",
+      "confidence": "high"
+    },
+    {
+      "id": "csc-03",
+      "q_en": "The centre says they will keep my Aadhaar card and bank passbook and return them later. OK?",
+      "a_en": "No. Show the originals for checking and take them back immediately. Give only photocopies when they are needed. Write 'for <purpose> only' and the date on each copy.",
+      "source_url": "https://uidai.gov.in/",
+      "confidence": "medium"
+    },
+    {
+      "id": "csc-04",
+      "q_en": "Can I apply for Seva Sindhu services on my own phone?",
+      "a_en": "Yes. Seva Sindhu (sevasindhu.karnataka.gov.in) lets citizens apply online themselves, and the guarantee schemes are on sevasindhugs.karnataka.gov.in. You pay only the department fee, if there is one.",
+      "source_url": "https://sevasindhu.karnataka.gov.in/",
+      "confidence": "high"
+    },
+    {
+      "id": "rti-01",
+      "q_en": "How much does an RTI application cost in Karnataka?",
+      "a_en": "Rs 10 per application, paid by IPO, DD, cash at the office, or online on rtionline.karnataka.gov.in. BPL card holders pay no fee; attach a copy of the BPL card.",
+      "q_kn": "ಕರ್ನಾಟಕದಲ್ಲಿ RTI ಅರ್ಜಿ ಶುಲ್ಕ ಎಷ್ಟು?",
+      "a_kn": "ಪ್ರತಿ ಅರ್ಜಿಗೆ ₹10. BPL ಕಾರ್ಡ್ ಹೊಂದಿರುವವರಿಗೆ ಶುಲ್ಕವಿಲ್ಲ, BPL ಕಾರ್ಡ್ ಪ್ರತಿ ಲಗತ್ತಿಸಿ.",
+      "source_url": "https://righttoinformation.wiki/fees/karnataka",
+      "confidence": "medium"
+    },
+    {
+      "id": "rti-02",
+      "q_en": "How long does the officer have to answer my RTI?",
+      "a_en": "30 days from receipt. It is 48 hours if the matter concerns someone's life or liberty. If there is no reply or the reply is wrong, file a first appeal within 30 days with the first appellate authority, then go to the Karnataka Information Commission.",
+      "source_url": "https://rti.gov.in/",
+      "confidence": "high"
+    },
+    {
+      "id": "rti-03",
+      "q_en": "Do I have to give a reason for asking information under RTI?",
+      "a_en": "No. Section 6(2) of the RTI Act says you do not have to give any reason, only contact details.",
+      "source_url": "https://rti.gov.in/",
+      "confidence": "high"
+    },
+    {
+      "id": "rti-04",
+      "q_en": "What is the charge per page for RTI copies in Karnataka?",
+      "a_en": "Usually Rs 2 per A4 page. Karnataka's rules also list Rs 1 per page for proactively disclosed material. BPL applicants pay nothing. Check the PIO's fee letter.",
+      "source_url": "https://site.bbmp.gov.in/PDF/RTIRules,2005.pdf",
+      "confidence": "low"
+    },
+    {
+      "id": "rti-05",
+      "q_en": "Can I file an RTI online for Karnataka departments?",
+      "a_en": "Yes. Use rtionline.karnataka.gov.in for state departments. For central govt offices use rtionline.gov.in.",
+      "source_url": "https://righttoinformation.wiki/file-rti-karnataka",
+      "confidence": "medium"
+    },
+    {
+      "id": "sakala-01",
+      "q_en": "What is a GSC number?",
+      "a_en": "When you apply for a Sakala-notified service, the acknowledgement carries a GSC (Guaranteed Services to Citizens) number. Use it to track your application and to claim compensation if the service is delayed.",
+      "q_kn": "GSC ಸಂಖ್ಯೆ ಎಂದರೇನು?",
+      "a_kn": "ಸಕಾಲ ಸೇವೆಗೆ ಅರ್ಜಿ ಹಾಕಿದಾಗ ಸ್ವೀಕೃತಿಯಲ್ಲಿ ಬರುವ ಸಂಖ್ಯೆ. ಅದರಿಂದ ಅರ್ಜಿ ಸ್ಥಿತಿ ನೋಡಬಹುದು, ತಡವಾದರೆ ಪರಿಹಾರ ಕೇಳಬಹುದು.",
+      "source_url": "https://sakala.kar.nic.in/",
+      "confidence": "medium"
+    },
+    {
+      "id": "sakala-02",
+      "q_en": "If a Sakala service is delayed, do I get compensation?",
+      "a_en": "Yes. The Sakala Act gives Rs 20 per day of delay, recovered from the responsible officer. The original cap was Rs 500 per application. An amendment passed in Aug 2026 reportedly changes the caps, with reports of up to Rs 1,500. Confirm the current amount.",
+      "q_kn": "ಸಕಾಲ ಸೇವೆ ತಡವಾದರೆ ಪರಿಹಾರ ಸಿಗುತ್ತಾ?",
+      "a_kn": "ಹೌದು. ತಡವಾದ ಪ್ರತಿ ದಿನಕ್ಕೆ ₹20, ಮೂಲ ಮಿತಿ ₹500. 2026 ಆಗಸ್ಟ್ ತಿದ್ದುಪಡಿಯಿಂದ ಮಿತಿ ಬದಲಾಗಿರಬಹುದು; ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+      "source_url": "https://prsindia.org/files/bills_acts/acts_states/karnataka/2012/2012KA1.pdf",
+      "confidence": "medium"
+    },
+    {
+      "id": "sakala-03",
+      "q_en": "The office says my Sakala application will take 'as long as it takes'. Is there a time limit?",
+      "a_en": "Yes. Every Sakala-notified service has a fixed number of days, which is printed on the acknowledgement and listed on the Sakala site. After that limit, you can appeal and claim compensation.",
+      "source_url": "https://sakala.kar.nic.in/",
+      "confidence": "high"
+    },
+    {
+      "id": "ration-01",
+      "q_en": "Where do I check my new ration card application status?",
+      "a_en": "On ahara.karnataka.gov.in, go to e-Services → e-Status → New RC request status, and enter your acknowledgement number. Some checks send an OTP to your registered phone; type it yourself.",
+      "q_kn": "ಹೊಸ ರೇಷನ್ ಕಾರ್ಡ್ ಅರ್ಜಿ ಸ್ಥಿತಿ ಎಲ್ಲಿ ನೋಡಬೇಕು?",
+      "a_kn": "ahara.karnataka.gov.in → ಇ-ಸೇವೆಗಳು → ಇ-ಸ್ಥಿತಿ → ಹೊಸ ಪಡಿತರ ಚೀಟಿ ವಿನಂತಿ ಸ್ಥಿತಿ. ಸ್ವೀಕೃತಿ ಸಂಖ್ಯೆ ಹಾಕಿ. OTP ಬಂದರೆ ನೀವೇ ಹಾಕಿ.",
+      "source_url": "https://ahara.karnataka.gov.in/Home/EServices",
+      "confidence": "high"
+    },
+    {
+      "id": "ration-02",
+      "q_en": "An agent says he can get me a new BPL card right now for Rs 2,000. Is that real?",
+      "a_en": "No. Ration cards are not sold. New BPL applications open only when the Food department opens them, and eligibility is checked against the BPL criteria. Ask at the taluk food office or check ahara.karnataka.gov.in. Report agents to the Food department helpline.",
+      "q_kn": "ಏಜೆಂಟ್ ₹2,000 ಕೊಟ್ಟರೆ ಈಗಲೇ BPL ಕಾರ್ಡ್ ಮಾಡಿಸುತ್ತೇನೆ ಎನ್ನುತ್ತಾನೆ. ನಿಜವಾ?",
+      "a_kn": "ಇಲ್ಲ. ರೇಷನ್ ಕಾರ್ಡ್ ಮಾರಾಟಕ್ಕಿಲ್ಲ. ಇಲಾಖೆ ಅರ್ಜಿ ತೆರೆದಾಗ ಮಾತ್ರ, ಅರ್ಹತೆ ಪರಿಶೀಲನೆಯ ನಂತರ ಸಿಗುತ್ತದೆ. ತಾಲೂಕು ಆಹಾರ ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ.",
+      "source_url": "https://ahara.karnataka.gov.in/Aharadept/Doc/BPL_Criteria.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "ration-03",
+      "q_en": "Are new BPL ration card applications open now (Dec 2026)?",
+      "a_en": "Not confirmed. The new-card e-service opens and closes in windows. Check ahara.karnataka.gov.in e-Services or ask at the taluk food office before paying anyone.",
+      "source_url": "https://ahara.karnataka.gov.in/Home/EServices",
+      "confidence": "low"
+    },
+    {
+      "id": "ration-04",
+      "q_en": "Who is not eligible for a BPL card in Karnataka?",
+      "a_en": "The Food department's BPL criteria exclude, among others, income-tax payers, govt employees, families owning a four-wheeler, and families above the land/income limits. Read the official BPL criteria document for the full list.",
+      "source_url": "https://ahara.karnataka.gov.in/Aharadept/Doc/BPL_Criteria.pdf",
+      "confidence": "medium"
+    },
+    {
+      "id": "ration-05",
+      "q_en": "What does Anna Bhagya give?",
+      "a_en": "BPL/AAY card members get free rice under the NFSA and Anna Bhagya. The 10 kg promise was partly paid as cash (Rs 34/kg for 5 kg) by DBT during rice shortages. Check the current entitlement at the fair price shop or with the ahara DBT status.",
+      "source_url": "https://ahara.karnataka.gov.in/Home/AnnaBhagyaYojana",
+      "confidence": "low"
+    },
+    {
+      "id": "ration-06",
+      "q_en": "The ration shop gave me less rice than my card says. What can I do?",
+      "a_en": "Ask for the printed POS receipt. Every fair price shop must display stock and rates. Complain to the taluk food inspector or through the grievance option on ahara.karnataka.gov.in.",
+      "source_url": "https://ahara.karnataka.gov.in/Aharadept/Doc/citizen_charter_english.pdf",
+      "confidence": "medium"
+    },
+    {
+      "id": "ekhata-01",
+      "q_en": "Is e-Khata mandatory to register a property sale in Bengaluru?",
+      "a_en": "Yes. Since Oct 2024, sub-registrars in BBMP/GBA limits need an e-Khata for property registration. From 2026, e-Khata is handled on the GBA e-Aasthi 2.0 system, which is linked with Kaveri 2.0.",
+      "q_kn": "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಆಸ್ತಿ ನೋಂದಣಿಗೆ ಇ-ಖಾತಾ ಕಡ್ಡಾಯವಾ?",
+      "a_kn": "ಹೌದು. 2024 ಅಕ್ಟೋಬರ್‌ನಿಂದ ಬೆಂಗಳೂರಿನಲ್ಲಿ ಆಸ್ತಿ ನೋಂದಣಿಗೆ ಇ-ಖಾತಾ ಬೇಕು. ಈಗ GBA ಇ-ಆಸ್ತಿ 2.0 ಮೂಲಕ, ಕಾವೇರಿ 2.0 ಗೆ ಜೋಡಿಸಲಾಗಿದೆ.",
+      "source_url": "https://citizenmatters.in/applying-for-e-khata-in-bengaluru-all-you-need-to-know/",
+      "confidence": "medium"
+    },
+    {
+      "id": "ekhata-02",
+      "q_en": "An agent says I must pay him thousands to get my e-Khata. Do I?",
+      "a_en": "No. Property owners can apply for e-Khata online themselves on the GBA/BBMP e-Khata portal, using the property tax receipt, sale deed and Aadhaar eKYC. Agents are not required. Confirm any official fee on the portal before paying.",
+      "source_url": "https://citizenmatters.in/applying-for-e-khata-in-bengaluru-all-you-need-to-know/",
+      "confidence": "medium"
+    },
+    {
+      "id": "ekhata-03",
+      "q_en": "Is e-Khata needed for a building plan approval in Bengaluru?",
+      "a_en": "Yes. Since July 2025, online building plan applications in Bengaluru need an e-Khata.",
+      "source_url": "https://www.thenewsminute.com/karnataka/e-khata-mandatory-for-building-plan-approvals-in-bengaluru-from-july-1",
+      "confidence": "medium"
+    },
+    {
+      "id": "land-01",
+      "q_en": "Can I see my RTC (pahani) without going to the taluk office?",
+      "a_en": "Yes. You can view the RTC free on landrecords.karnataka.gov.in (Bhoomi) by choosing district, taluk, hobli, village and survey number, or use Mahiti Kanaja's RTC info. A signed copy for official use costs a small fee at Nadakacheri, Grama One or online.",
+      "q_kn": "ತಾಲೂಕು ಕಚೇರಿಗೆ ಹೋಗದೆ ಪಹಣಿ ನೋಡಬಹುದಾ?",
+      "a_kn": "ಹೌದು. ಭೂಮಿ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಜಿಲ್ಲೆ, ತಾಲೂಕು, ಹೋಬಳಿ, ಗ್ರಾಮ, ಸರ್ವೇ ನಂಬರ್ ಆಯ್ಕೆ ಮಾಡಿ ಉಚಿತವಾಗಿ ನೋಡಬಹುದು. ಸಹಿ ಇರುವ ಪ್ರತಿ ಬೇಕಾದರೆ ಸಣ್ಣ ಶುಲ್ಕ.",
+      "source_url": "https://landrecords.karnataka.gov.in/service2/",
+      "confidence": "medium"
+    },
+    {
+      "id": "land-02",
+      "q_en": "Someone says my land will be lost if I don't link Aadhaar to the RTC through him for Rs 500. True?",
+      "a_en": "No. Aadhaar seeding of land records is a govt drive done by the revenue department or village accountant, usually free. Paying a middleman does not protect your land. Check with the village accountant or the taluk office.",
+      "source_url": "https://landrecords.karnataka.gov.in/",
+      "confidence": "low"
+    },
+    {
+      "id": "pension-01",
+      "q_en": "How can I check whether my old age or widow pension is credited?",
+      "a_en": "Check the pension data service on Mahiti Kanaja (Social Security & Pensions), or the DBT Karnataka app with your own Aadhaar and OTP.",
+      "source_url": "https://mahitikanaja.karnataka.gov.in/Pension/PensionData?ServiceId=1045&Type=TABLE&DepartmentId=1011&TemplateType=DROPDOWN",
+      "confidence": "high"
+    },
+    {
+      "id": "fir-01",
+      "q_en": "Can I check the status of an FIR without going to the police station?",
+      "a_en": "Yes. Mahiti Kanaja has an FIR status service (Police department). You can also check on the Karnataka State Police citizen portal.",
+      "source_url": "https://mahitikanaja.karnataka.gov.in/Police/FIRStatus?ServiceId=2068&Type=TABLE&DepartmentId=1022&TemplateType=DROPDOWN",
+      "confidence": "high"
+    },
+    {
+      "id": "mk-01",
+      "q_en": "What is Mahiti Kanaja? Is it the same as this Mahiti app?",
+      "a_en": "Mahiti Kanaja is the Government of Karnataka's portal that publishes information proactively under RTI Section 4(2). It is at mahitikanaja.karnataka.gov.in, helpline 080-22258338. This voice assistant is an independent, unofficial helper that points you to official sources like Mahiti Kanaja.",
+      "q_kn": "ಮಾಹಿತಿ ಕಣಜ ಎಂದರೇನು? ಈ ಮಾಹಿತಿ ಆ್ಯಪ್ ಅದೇನಾ?",
+      "a_kn": "ಮಾಹಿತಿ ಕಣಜ ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಅಧಿಕೃತ ಮಾಹಿತಿ ಪೋರ್ಟಲ್. ಈ ಧ್ವನಿ ಸಹಾಯಕ ಸರ್ಕಾರದ ಆ್ಯಪ್ ಅಲ್ಲ; ಅಧಿಕೃತ ಮೂಲಗಳಿಗೆ ದಾರಿ ತೋರಿಸುವ ಸ್ವತಂತ್ರ ಸಹಾಯಕ.",
+      "source_url": "https://mahitikanaja.karnataka.gov.in/StaticPages/faq",
+      "confidence": "high"
+    },
+    {
+      "id": "bank-01",
+      "q_en": "My scheme money is not coming. The centre says my bank account is 'not DBT enabled'. What does that mean?",
+      "a_en": "DBT goes to the bank account your Aadhaar is mapped to with NPCI. Ask your bank to seed Aadhaar and enable DBT (NPCI mapping). This is free at the bank, so don't pay a centre for it.",
+      "q_kn": "ಖಾತೆ DBT ಸಕ್ರಿಯವಾಗಿಲ್ಲ ಎನ್ನುತ್ತಾರೆ. ಏನು ಮಾಡಬೇಕು?",
+      "a_kn": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್‌ಗೆ ಹೋಗಿ ಆಧಾರ್ ಜೋಡಣೆ ಮತ್ತು NPCI ಮ್ಯಾಪಿಂಗ್ ಮಾಡಿಸಿ. ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಉಚಿತ.",
+      "source_url": "https://www.npci.org.in/",
+      "confidence": "medium"
+    },
+    {
+      "id": "bank-02",
+      "q_en": "Is my IFSC code correct?",
+      "a_en": "Say your IFSC and Mahiti will read back the bank, branch and address from the public IFSC directory.",
+      "source_url": "https://ifsc.razorpay.com/",
+      "confidence": "high"
+    },
+    {
+      "id": "aadhaar-01",
+      "q_en": "The centre charged Rs 200 to update my address in Aadhaar. What is the official fee?",
+      "a_en": "UIDAI's fee for a demographic update (such as address) at an enrolment centre is Rs 75 (revised in 2025). Mandatory biometric updates for children are free. Online document update through myAadhaar has been free for a limited period. Check uidai.gov.in for the current fee.",
+      "q_kn": "ಆಧಾರ್ ವಿಳಾಸ ಬದಲಾವಣೆಗೆ ₹200 ಕೇಳಿದರು. ಅಧಿಕೃತ ಶುಲ್ಕ ಎಷ್ಟು?",
+      "a_kn": "ಕೇಂದ್ರದಲ್ಲಿ ವಿಳಾಸ ಬದಲಾವಣೆಗೆ ಸುಮಾರು ₹75 (2025 ಪರಿಷ್ಕರಣೆ). ಮಕ್ಕಳ ಕಡ್ಡಾಯ ಬಯೋಮೆಟ್ರಿಕ್ ಅಪ್‌ಡೇಟ್ ಉಚಿತ. uidai.gov.in ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.",
+      "source_url": "https://uidai.gov.in/",
+      "confidence": "low"
+    },
+    {
+      "id": "aadhaar-02",
+      "q_en": "Is the Aadhaar enrolment for a new card free?",
+      "a_en": "Yes. New Aadhaar enrolment is free under UIDAI rules.",
+      "source_url": "https://uidai.gov.in/",
+      "confidence": "high"
+    },
+    {
+      "id": "cert-01",
+      "q_en": "How do I get a caste or income certificate, and is there a fee?",
+      "a_en": "Apply at Nadakacheri / Atalji Janasnehi Kendra, Grama One, or online on Seva Sindhu. There is only a small notified fee plus the centre's service charge. It is a Sakala service with a fixed time limit, so keep your GSC number.",
+      "source_url": "https://sevasindhu.karnataka.gov.in/",
+      "confidence": "medium"
+    },
+    {
+      "id": "general-01",
+      "q_en": "The centre says the scheme 'deadline is today, pay extra for urgent'. What should I do?",
+      "a_en": "Guarantee schemes like Gruha Lakshmi have had no registration deadline, and there is no 'urgent fee' in any govt service. Check the deadline on the official portal or helpline 1902 before paying.",
+      "q_kn": "‘ಇಂದೇ ಕೊನೆಯ ದಿನ, ತುರ್ತು ಶುಲ್ಕ ಕೊಡಿ’ ಎನ್ನುತ್ತಾರೆ. ಏನು ಮಾಡಲಿ?",
+      "a_kn": "ಸರ್ಕಾರಿ ಸೇವೆಗೆ ‘ತುರ್ತು ಶುಲ್ಕ’ ಇಲ್ಲ. ಹಣ ಕೊಡುವ ಮೊದಲು ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ಅಥವಾ 1902 ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.",
+      "source_url": "https://www.policybazaar.com/investment-plans/government-schemes/gruhalakshmi-scheme/",
+      "confidence": "medium"
+    },
+    {
+      "id": "general-02",
+      "q_en": "Where do I complain if a govt centre or official demands a bribe?",
+      "a_en": "Complain to the Karnataka Lokayukta. For centre overcharging, complain to the Deputy Commissioner's office. For scheme problems, call the guarantee-scheme helpline 1902.",
+      "source_url": "https://lokayukta.karnataka.gov.in/",
+      "confidence": "medium"
+    },
+    {
+      "id": "general-03",
+      "q_en": "Do I need to belong to a particular caste or religion to get the five guarantees?",
+      "a_en": "No. The guarantees (Gruha Lakshmi, Gruha Jyothi, Anna Bhagya, Shakti, Yuva Nidhi) are based on residence, ration card and the scheme rules, not caste or religion.",
+      "source_url": "https://cleartax.in/s/gruha-jyoti-scheme-karnataka",
+      "confidence": "medium"
+    }
+  ]
+}

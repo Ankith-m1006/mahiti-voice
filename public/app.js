@@ -170,9 +170,13 @@ function findServiceLocal(text) {
   return (app.services ?? []).find((s) => (s.keywords ?? []).some((k) => k && String(text).toLowerCase().includes(String(k).toLowerCase())));
 }
 
+function profilePlace() {
+  try { const v = JSON.parse(localStorage.getItem('mahiti.profile.v1') || '{}').values ?? {}; return [v.village, v.taluk && `${v.taluk} taluk`, v.district && `${v.district} district`].filter(Boolean).join(', '); } catch { return ''; }
+}
+
 async function askNeed(text, lang) {
   try {
-    const r = await fetch('/api/need', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang }), signal: AbortSignal.timeout(16000) });
+    const r = await fetch('/api/need', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang, place: profilePlace() }), signal: AbortSignal.timeout(16000) });
     return r.ok ? await r.json() : null;
   } catch { return null; }
 }

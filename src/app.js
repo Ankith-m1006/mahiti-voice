@@ -52,7 +52,7 @@ export function createApp() {
   // official site (knowledge files, then the official page, then the model).
   app.post('/api/need', async (req, res) => {
     const text = String(req.body?.text ?? '').slice(0, 500);
-    const out = await answerNeed(text, { lang: req.body?.lang || langOf(text) });
+    const out = await answerNeed(text, { lang: req.body?.lang || langOf(text), place: String(req.body?.place ?? '').slice(0, 160) });
     if (!out) return res.status(503).json({ error: 'knowledge unavailable' });
     res.json(out);
   });
