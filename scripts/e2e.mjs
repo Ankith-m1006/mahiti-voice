@@ -520,6 +520,97 @@ for (const mode of ['differ', 'agree', 'off']) {
   await p.close();
 }
 
+// P. THE DEMO JOURNEY (income certificate), one go: demo profile -> need by voice -> open demo site ->
+//    extension greets + fills (PIN + ಹೌದು for Aadhaar) -> person submits -> acknowledgement PDF -> PDF Help ->
+//    Recent -> jump ahead -> Watch -> claim drafted; the six ticks fill across tabs.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, acceptDownloads: true });
+  await ctx.addInitScript(FAKE);
+  const errs = [];
+  const watchErr = (p) => { p.on('pageerror', (e) => errs.push(`${p.url().split('?')[0]}: ${e}`)); p.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text())) errs.push(`${p.url().split('?')[0]}: ${m.text()}`); }); return p; };
+  const p = watchErr(await ctx.newPage());
+  const ticks = async (pg) => pg.evaluate(() => JSON.parse(localStorage.getItem('mahiti.demo.ticks.v1') || '{}'));
+  const t0 = Date.now();
+  await p.goto(`${BASE}/?reset=demo&browservoice`);
+  await p.waitForTimeout(400);
+  await p.goto(`${BASE}/profile/?browservoice`);
+  await p.click('#demoFill');
+  await p.waitForURL(/from=profile/, { timeout: 8000 });
+  await p.waitForTimeout(600);
+  ok((await ticks(p)).profile && await p.isVisible('#mticks'), 'P1 demo profile -> home, Profile ticked, tick bar visible');
+  await p.click('#rtiTile');
+  await p.waitForTimeout(600);
+  await say(p, 'ನನಗೆ ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ ಬೇಕು', 200);
+  const firstLine = await p.textContent('#log');
+  await p.waitForFunction(() => document.querySelector('#screen-guide.active #gBody .g-cards'), null, { timeout: 25000 });
+  const body = await p.textContent('#gBody');
+  ok(/ಸ್ವಲ್ಪ ಕಾಯಿರಿ/.test(firstLine) && /ಕಂದಾಯ/.test(body) && /21/.test(body) && /ಹೌದು, ಆನ್‌ಲೈನ್/.test(body) && /ನಾಡಕಚೇರಿ|ಸೇವಾ ಸಿಂಧು/.test(body), 'P2 please wait -> Revenue dept, Nadakacheri/Seva Sindhu, 21 days, can apply online');
+  ok((await ticks(p)).found, 'P2 Found service ticked');
+  await p.screenshot({ path: `${out}/e2e-P1-found.png` });
+  const [form] = await Promise.all([ctx.waitForEvent('page', { timeout: 8000 }), p.click('#gBody button:has-text("ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ")')]);
+  watchErr(form);
+  await form.waitForLoadState();
+  await form.waitForFunction(() => window.mahitiForm?.state?.intent, null, { timeout: 8000 });
+  await form.waitForTimeout(500);
+  const greet = await form.evaluate(() => (window.__spoken || []).join(' ') + [...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot)?.shadowRoot?.textContent);
+  ok(/income-certificate\.html$/.test(form.url().split('?')[0]) && /ಆದಾಯ/.test(greet) && /ಬಂದಿದ್ದೀರಿ/.test(greet), 'P3 demo form opened; Mahiti greets "you came to apply for an income certificate"');
+  await form.evaluate(() => window.mahitiForm.start());
+  await form.waitForTimeout(400);
+  const q = () => form.evaluate(() => [...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot)?.shadowRoot.querySelector('#question')?.textContent ?? '');
+  let sawPin = false; let saw4 = false;
+  for (let i = 0; i < 24; i += 1) {
+    const t = await q();
+    if (/PIN/.test(t)) { sawPin = true; await say(form, '1234', 1500); continue; }
+    if (/7777/.test(t)) saw4 = true;
+    const f = await form.evaluate(() => { const x = document.getElementById('f'); return x.aadhaar.value && x.name.value && x.income.value; });
+    if (f) break;
+    await say(form, 'ಹೌದು', 450);
+  }
+  const v = await form.evaluate(() => { const f = document.getElementById('f'); return { d: f.district.value, t: f.taluk.value, n: f.name.value, g: f.gender.value, a: f.aadhaar.value, i: f.income.value }; });
+  ok(v.d === 'TMK' && v.t === 'Gubbi' && /Siddamma/.test(v.n) && v.g === 'F' && v.i, `P4 filled from the profile (${JSON.stringify(v)})`);
+  ok(sawPin && saw4 && v.a === '999980187777', 'P4 Aadhaar only after PIN + last-4 read back + ಹೌದು');
+  ok(!(await form.isVisible('#ack')), 'P4 Mahiti did not submit');
+  ok((await ticks(form)).filled, 'P4 Filled ticked');
+  await form.screenshot({ path: `${out}/e2e-P2-filled.png` });
+  await form.click('#submitBtn');
+  await form.waitForSelector('#ack:not([hidden])');
+  const gsc = (await form.textContent('#gsc')).replace(/\s/g, '');
+  ok(/^2612\d{11}$/.test(gsc) && (await ticks(form)).submitted, `P5 person pressed Submit: acknowledgement, GSC ${gsc}, Submitted ticked`);
+  const pdfRes = await form.evaluate(async () => { const r = await fetch(document.getElementById('ackPdf').href); return { ok: r.ok, type: r.headers.get('content-type'), n: (await r.arrayBuffer()).byteLength }; });
+  ok(pdfRes.ok && pdfRes.type === 'application/pdf' && pdfRes.n > 10000, `P5 acknowledgement PDF (${pdfRes.n} bytes)`);
+  await form.screenshot({ path: `${out}/e2e-P3-ack.png` });
+  await form.click('#ackHelp');
+  await form.waitForURL(/\/pdf\//);
+  await form.waitForFunction(() => document.querySelectorAll('.spot, [data-spot]').length > 0 || /ಸಹಿ/.test(document.body.textContent), null, { timeout: 20000 });
+  await form.waitForTimeout(800);
+  const spots = await form.evaluate(() => document.body.textContent);
+  ok(/ಸಹಿ/.test(spots) && /ಭಾವಚಿತ್ರ/.test(spots), 'P6 PDF Help opened the acknowledgement: signature and photo spots');
+  const [dl] = await Promise.all([form.waitForEvent('download', { timeout: 10000 }).catch(() => null), form.click('#guideCopy')]);
+  ok(dl && (await ticks(form)).pdf, 'P6 guide copy downloaded, PDF ticked');
+  await form.screenshot({ path: `${out}/e2e-P4-pdf.png` });
+  await p.goto(`${BASE}/?browservoice`);
+  await p.waitForTimeout(500);
+  const rec = await p.textContent('#recent');
+  ok(rec.includes(gsc) && /ಸಲ್ಲಿಸಲಾಗಿದೆ/.test(rec), `P7 Recent: income certificate, submitted, GSC ${gsc}`);
+  const [st] = await Promise.all([ctx.waitForEvent('page', { timeout: 8000 }), p.click('#recent button:has-text("DEMO")')]);
+  watchErr(st);
+  await st.waitForFunction(() => window.mahitiForm?.state?.watch, null, { timeout: 20000 });
+  const w = await st.evaluate(() => window.mahitiForm.state.watch);
+  ok(w.s.gsc === gsc && w.late > 0 && w.owed > 0, `P8 Watch reads this application: ${w.late} working days late, about ₹${w.owed}`);
+  await st.waitForTimeout(300);
+  await say(st, 'ಹೌದು', 800);
+  const letters = await st.evaluate(() => [...[...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot).shadowRoot.querySelectorAll('.letter pre')].map((x) => x.textContent));
+  ok(letters.length >= 1 && letters[0].includes(gsc), 'P8 ಹೌದು -> compensation claim drafted with the GSC');
+  await st.screenshot({ path: `${out}/e2e-P5-watch.png` });
+  await p.waitForTimeout(400);
+  const all = await ticks(p);
+  const onBar = await p.$$eval('#mticks .t.on', (x) => x.length);
+  ok(['profile', 'found', 'filled', 'submitted', 'pdf', 'followup'].every((k) => all[k]) && onBar === 6, `P9 all six ticks on the app's bar (${onBar}/6), run took ${((Date.now() - t0) / 1000).toFixed(0)} s scripted`);
+  await p.screenshot({ path: `${out}/e2e-P6-ticks.png` });
+  ok(errs.length === 0, `P no console errors ${errs.join(' | ')}`);
+  await ctx.close();
+}
+
 await browser.close();
 console.log(fails.length ? `\n${fails.length} FAILED` : '\nALL PASSED');
 process.exit(fails.length ? 1 : 0);

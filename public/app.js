@@ -16,6 +16,11 @@ import { earsOn, startClip, askEars } from './shared/earsclient.js';
 import { pickNumber } from './profile/voicekit.js';
 import { icon } from './shared/icons.js';
 import { needLines, say as needSay, ui as needUi, loadRecent, saveRecent } from './shared/need.js';
+import { mountTicks, tick, demoOn, resetDemo } from './shared/ticks.js';
+
+// Hidden: ?reset=demo clears the demo journey so it can be run again.
+if (new URLSearchParams(location.search).get('reset') === 'demo') { resetDemo(); location.replace('/'); }
+mountTicks();
 
 const $ = (id) => document.getElementById(id);
 const ui = (key, vars) => t(UI, key, app.lang, vars);
@@ -153,9 +158,23 @@ function renderRecent() {
   box.classList.toggle('hidden', !items.length);
   if (!items.length) return;
   box.append(el('span', { class: 'label' }, needUi('recent', app.lang)),
-    ...items.slice(0, 4).map((r) => el('button', { type: 'button', class: 'recent-item', onclick: () => resumeRecent(r) },
-      el('span', {}, r.title, el('small', {}, `${needUi(r.step, r.lang)}${r.missing?.length ? ` · ${r.missing.slice(0, 3).join(', ')}` : ''}`)),
-      icon('mic'))));
+    ...items.slice(0, 4).map((r) => (r.gsc
+      ? el('div', { class: 'recent-item done' },
+        el('span', {}, r.title, el('small', {}, `${needUi('stepSubmitted', r.lang)} · GSC ${r.gsc} · ${r.applied ?? ''}`)),
+        el('button', { type: 'button', class: 'btn primary small', onclick: () => jumpAhead(r) }, needUi('jump', r.lang)))
+      : el('button', { type: 'button', class: 'recent-item', onclick: () => resumeRecent(r) },
+        el('span', {}, r.title, el('small', {}, `${needUi(r.step, r.lang)}${r.missing?.length ? ` · ${r.missing.slice(0, 3).join(', ')}` : ''}`)),
+        icon('mic')))));
+}
+
+// DEMO: jump past the Sakala time limit and let Watch read the application.
+function jumpAhead(r) {
+  const [d, m, y] = String(r.applied ?? '').split('/').map(Number);
+  const base = d ? new Date(Date.UTC(y, m - 1, d)) : new Date();
+  const later = new Date(base.getTime() + 41 * 86400000).toISOString().slice(0, 10);
+  const q = new URLSearchParams({ gsc: r.gsc, name: r.name ?? '', applied: r.applied ?? '', office: r.office ?? '', today: later });
+  if (location.search.includes('browservoice')) q.set('browservoice', '');
+  window.open(`/demo/status-page.html?${q}`, '_blank');
 }
 
 // ---------- needs: any service, by voice --------------------------------
@@ -197,13 +216,17 @@ function openNeed(n, { resume = false } = {}) {
   show('guide');
   renderGuide();
   saveRecent({ id: n.id, title: n.name_text || n.name_en, lang: n.lang, step: 'stepInfo', missing: docs, need: n });
+  if (demoOn()) tick('found');
   if (!resume) reply(needLines(n));
 }
 
 // Open the official site in a new tab, telling the Mahiti extension why:
 // the service, the step, and the non-sensitive profile fields to use.
+// In the demo journey, the service's site is our DEMO form (no live site).
+const DEMO_SITES = { income_certificate: '/demo/income-certificate.html' };
 function openSite(n) {
-  const url = n.portal?.official_url;
+  const demoUrl = demoOn() && DEMO_SITES[n.id] ? `${location.origin}${DEMO_SITES[n.id]}${location.search.includes('browservoice') ? '?browservoice' : ''}` : null;
+  const url = demoUrl ?? n.portal?.official_url;
   if (!url) return;
   let values = {};
   try { values = JSON.parse(localStorage.getItem('mahiti.profile.v1') || '{}').values ?? {}; } catch { /* none */ }
@@ -211,7 +234,9 @@ function openSite(n) {
   try { localStorage.setItem('mahiti.intent.v1', JSON.stringify(intent)); } catch { /* ignore */ }
   window.postMessage({ type: 'mahiti-intent', intent }, location.origin);
   const hash = `mahiti=${btoa(unescape(encodeURIComponent(JSON.stringify(intent))))}`;
-  window.open(`${url}#${hash}`, '_blank', 'noopener');
+  // A voice "open" is not a click, so a blocked new tab opens here instead.
+  const w = window.open(`${url}#${hash}`, '_blank');
+  if (w) { try { w.opener = null; } catch { /* other site */ } } else location.href = `${url}#${hash}`;
   saveRecent({ id: n.id, title: n.name_text || n.name_en, lang: n.lang, step: 'stepSite', missing: n.documents?.value_list ?? [], need: n });
 }
 

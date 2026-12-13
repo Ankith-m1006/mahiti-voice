@@ -9,6 +9,7 @@ import { applicationPdf, appealPdf } from './pdf.js';
 import { improveDraft, llmEnabled, routeQuestion } from './llm.js';
 import { answerNeed, checkClaim, langOf } from './knowledge.js';
 import { findVillage } from './villages.js';
+import { ackPdf } from './demoAck.js';
 import { buildDraft, buildAppeal, renderText, renderAppealText } from '../public/shared/drafter.js';
 import { transliterate, hasIndic } from '../extension/lib/formkit.js';
 import { recordStat, stats } from './stats.js';
@@ -57,6 +58,15 @@ export function createApp() {
     if (!out) return res.status(503).json({ error: 'knowledge unavailable' });
     res.json(out);
   });
+  // DEMO acknowledgement slip for the demo journey (see demoAck.js).
+  app.get('/demo/ack.pdf', async (req, res) => {
+    const q = (k) => String(req.query[k] ?? '').slice(0, 120);
+    const buf = await ackPdf({ gsc: q('gsc'), name: q('name'), service: q('service') || 'Income Certificate', applied: q('applied'), office: q('office') });
+    res.set('content-type', 'application/pdf');
+    res.set('content-disposition', `inline; filename="acknowledgement-${q('gsc').replace(/\W/g, '')}.pdf"`);
+    res.send(buf);
+  });
+
   // Village -> GP, taluk, district (LGD data; see villages.js).
   app.get('/api/village', (req, res) => {
     const q = String(req.query.q ?? '').slice(0, 120);

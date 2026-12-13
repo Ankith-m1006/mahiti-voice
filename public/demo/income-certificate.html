@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231f3c74'/%3E%3C/svg%3E">
+<title>DEMO · Income Certificate · Seva Sindhu style</title>
+<style>
+  body { margin: 0; font: 13px Arial, "Noto Sans Kannada", sans-serif; color: #222; background: #fff; }
+  .gov { background: #1f3c74; color: #fff; padding: 10px 40px; display: flex; justify-content: space-between; align-items: center; }
+  .gov b { font-size: 16px; }
+  .demo { background: #fff4e5; color: #8a4508; padding: 6px 40px; font-size: 12px; }
+  main { padding: 22px 40px; max-width: 980px; }
+  h1 { background: #1f3c74; color: #fff; padding: 10px 14px; font-size: 15px; margin: 0; }
+  table { width: 100%; border-collapse: collapse; border: 1px solid #c9c9c9; border-top: 0; }
+  td { padding: 8px 12px; border-bottom: 1px solid #ddd; vertical-align: middle; }
+  td.l { width: 300px; background: #f2f2f2; }
+  input[type=text], input[type=date], select { width: 260px; padding: 5px 8px; border: 1px solid #9a9a9a; font: inherit; }
+  .cap { display: inline-block; padding: 4px 10px; background: repeating-linear-gradient(45deg,#ddd 0 4px,#eee 4px 8px); font-style: italic; letter-spacing: 3px; margin-right: 10px; }
+  .actions { margin-top: 14px; display: flex; gap: 10px; align-items: center; }
+  button { padding: 7px 18px; background: #1f3c74; color: #fff; font-weight: 700; border: 0; cursor: pointer; }
+  #sent { color: #8a4508; font-weight: 700; }
+  .never { margin-top: 10px; padding: 8px 12px; background: #eef2ff; color: #1f3c74; font-weight: 700; display: inline-block; }
+  .ack { margin-top: 18px; border: 2px solid #16a34a; padding: 16px 18px; background: #f0fdf4; }
+  .ack h2 { margin: 0 0 8px; font-size: 16px; color: #166534; }
+  .ack .gsc { font: 700 20px monospace; letter-spacing: 2px; }
+  .ack .row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .ack a.b, .ack button { padding: 8px 16px; background: #1f3c74; color: #fff; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 14px; }
+  .ack .b.alt { background: #16a34a; }
+</style>
+<!-- The Mahiti helper, loaded straight from this server so the demo works even without the extension. -->
+<script src="/extension/content.js" defer></script>
+</head>
+<body>
+  <div class="gov"><b>ಸೇವಾ ಸಿಂಧು · Seva Sindhu (style)</b><span>DEMO page</span></div>
+  <div class="demo">DEMO FORM for Mahiti Voice. Not a government website; nothing on this page is sent anywhere.</div>
+  <main>
+    <form id="f" autocomplete="off">
+      <h1>ಆದಾಯ ಪ್ರಮಾಣ ಪತ್ರ / Income Certificate · DEMO</h1>
+      <table>
+        <tr><td class="l">ಜಿಲ್ಲೆ / District *</td><td>
+          <select name="district" required>
+            <option value="">-- Select --</option>
+            <option value="BLRU">Bengaluru Urban</option><option value="BLRR">Bengaluru Rural</option>
+            <option value="TMK">Tumakuru</option><option value="MYS">Mysuru</option>
+            <option value="DWD">Dharwad</option><option value="KLB">Kalaburagi</option>
+          </select></td></tr>
+        <tr><td class="l">ತಾಲ್ಲೂಕು / Taluk (in English) *</td><td><input type="text" name="taluk" required></td></tr>
+        <tr><td class="l">ಅರ್ಜಿದಾರರ ಹೆಸರು (ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ) / Applicant name in English *</td><td><input type="text" name="name" required></td></tr>
+        <tr><td class="l">ಲಿಂಗ / Gender *</td><td>
+          <label><input type="radio" name="gender" value="M"> Male</label> &nbsp;
+          <label><input type="radio" name="gender" value="F"> Female</label> &nbsp;
+          <label><input type="radio" name="gender" value="O"> Other</label></td></tr>
+        <tr><td class="l">ಆಧಾರ್ ಸಂಖ್ಯೆ / Aadhaar No. *</td><td><input type="text" name="aadhaar" inputmode="numeric" maxlength="14" placeholder="XXXX XXXX XXXX"></td></tr>
+        <tr><td class="l">ವಾರ್ಷಿಕ ಆದಾಯ / Annual income (₹) *</td><td><input type="text" name="income" inputmode="numeric"></td></tr>
+      </table>
+      <div class="actions"><button type="submit" id="submitBtn">Submit</button><span id="sent"></span></div>
+      <div class="never">Mahiti never submits. You press Submit yourself. · ಮಾಹಿತಿ ಎಂದಿಗೂ ಸಲ್ಲಿಸುವುದಿಲ್ಲ; ಸಲ್ಲಿಸು ನೀವೇ ಒತ್ತಿ.</div>
+    </form>
+    <div class="ack" id="ack" hidden>
+      <h2>ಅರ್ಜಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ · Application received (DEMO)</h2>
+      <div>GSC number: <span class="gsc" id="gsc"></span></div>
+      <div>Sakala time limit: 21 working days · Office: Nadakacheri, <span id="ackTaluk"></span></div>
+      <div class="row">
+        <a class="b" id="ackPdf" download>Download acknowledgement (PDF)</a>
+        <a class="b alt" id="ackHelp">Open in Mahiti PDF Help</a>
+        <a class="b" href="/">Back to Mahiti</a>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { tick, mountTicks } from '/shared/ticks.js';
+    mountTicks();
+    const f = document.getElementById('f');
+    const filled = () => f.name.value && f.taluk.value && f.district.value;
+    const onFill = () => { if (filled()) tick('filled'); };
+    f.addEventListener('input', onFill);
+    f.addEventListener('change', onFill);
+    setInterval(onFill, 1000);
+    const pad = (n) => String(n).padStart(2, '0');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!filled()) { document.getElementById('sent').textContent = 'Please fill the starred fields.'; return; }
+      const d = new Date();
+      const applied = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+      const gsc = `2612${pad(d.getDate())}${String(Math.floor(1e8 + Math.random() * 8.99e8))}`;
+      const name = f.name.value.trim();
+      const taluk = f.taluk.value.trim();
+      const office = `Nadakacheri, ${taluk} taluk, ${f.district.selectedOptions[0]?.textContent ?? ''} district`;
+      tick('filled'); tick('submitted');
+      // Mahiti's Recent list: submitted, with the GSC number, for the follow-up.
+      try {
+        const KEY = 'mahiti.recent.v1';
+        const list = JSON.parse(localStorage.getItem(KEY) || '[]').filter((x) => x.id !== 'income_certificate');
+        list.unshift({ id: 'income_certificate', title: 'ಆದಾಯ ಪ್ರಮಾಣ ಪತ್ರ · Income certificate', lang: 'kn', step: 'stepSubmitted', gsc, applied, name, office, missing: [], at: Date.now() });
+        localStorage.setItem(KEY, JSON.stringify(list.slice(0, 12)));
+      } catch { /* ignore */ }
+      const q = new URLSearchParams({ gsc, name, applied, office, service: 'Income Certificate' }).toString();
+      const pdfUrl = `/demo/ack.pdf?${q}`;
+      document.getElementById('gsc').textContent = gsc.replace(/(\d{4})(\d{4})(\d{4})(\d+)/, '$1 $2 $3 $4');
+      document.getElementById('ackTaluk').textContent = `${taluk} taluk`;
+      const a = document.getElementById('ackPdf');
+      a.href = pdfUrl; a.download = `acknowledgement-${gsc}.pdf`;
+      document.getElementById('ackHelp').href = `/pdf/?src=${encodeURIComponent(pdfUrl)}${location.search.includes('browservoice') ? '&browservoice' : ''}`;
+      document.getElementById('sent').textContent = 'Submitted (DEMO).';
+      document.getElementById('submitBtn').disabled = true;
+      document.getElementById('ack').hidden = false;
+      document.getElementById('ack').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (!/browservoice/.test(location.search)) a.click();
+    });
+  </script>
+</body>
+</html>

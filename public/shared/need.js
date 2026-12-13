@@ -42,6 +42,8 @@ export const NEED_UI = {
   recent: { kn: 'ಇತ್ತೀಚಿನವು', hi: 'हाल के काम', en: 'Recent' },
   stepInfo: { kn: 'ಮಾಹಿತಿ ನೋಡಿದ್ದಾರೆ', hi: 'जानकारी देखी', en: 'Looked up' },
   stepSite: { kn: 'ವೆಬ್‌ಸೈಟ್ ತೆರೆದಿದ್ದಾರೆ', hi: 'वेबसाइट खोली', en: 'Website opened' },
+  stepSubmitted: { kn: 'ಸಲ್ಲಿಸಲಾಗಿದೆ', hi: 'जमा किया', en: 'Submitted' },
+  jump: { kn: '41 ದಿನಗಳ ನಂತರ (DEMO): ಸ್ಥಿತಿ ನೋಡಿ', hi: '41 दिन बाद (DEMO): स्थिति देखें', en: '41 days later (DEMO): check status' },
   stepDocs: { kn: 'ದಾಖಲೆ ಸಿದ್ಧಪಡಿಸುತ್ತಿದ್ದಾರೆ', hi: 'दस्तावेज़ तैयार कर रहे', en: 'Getting documents ready' },
 };
 

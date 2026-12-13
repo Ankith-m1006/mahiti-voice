@@ -313,3 +313,4 @@ body.choosing .text-row, body.choosing #textToggle { display: none !important; }
 .claim-box .verdict { font: 700 1.1rem var(--body); }
 
 .unofficial { text-align: center; font: 500 .72rem var(--body, system-ui); color: #8a877f; padding: 18px 16px 28px; }
+.recent-item.done { cursor: default; flex-wrap: wrap; border-left: 4px solid #16a34a; }

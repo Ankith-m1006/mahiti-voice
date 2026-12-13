@@ -5,6 +5,8 @@
 import * as pdfjsLib from '/vendor/pdfjs/pdf.min.mjs';
 import { findSpots, SAY_KN, STAMP_KN } from '/pdf/spots.js';
 import { withIcon } from '/shared/icons.js';
+import { mountTicks, tick } from '/shared/ticks.js';
+mountTicks();
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
 const $ = (id) => document.getElementById(id);
@@ -225,7 +227,7 @@ $('talk').addEventListener('click', listenOnce);
 $('yes').addEventListener('click', acceptOffer);
 $('no').addEventListener('click', () => go(st.i + 1));
 $('fillBtn').addEventListener('click', () => { const v = $('fillIn').value.trim(); if (!v) return; st.values[st.spots[st.i].id] = v; drawSpots(); go(st.i + 1); });
-$('guideCopy').addEventListener('click', () => download(true));
+$('guideCopy').addEventListener('click', () => { tick('pdf'); download(true); });
 $('cleanCopy').addEventListener('click', () => download(false));
 
 // Opened from the extension (?src=) or from "Open with" (installed app).

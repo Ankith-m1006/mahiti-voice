@@ -571,7 +571,7 @@
     return (await fetch('/api/sakala')).json();
   }
 
-  function todayIso() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+  function todayIso() { const fake = new URLSearchParams(location.search).get('today'); if (/^\d{4}-\d{2}-\d{2}$/.test(fake ?? '') && /\/demo\//.test(location.pathname)) return fake; const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 
   function lightLines(ls, keys) {
     for (const el of lit) { el.style.background = ''; el.style.outline = ''; }
@@ -678,6 +678,8 @@
   }
 
   function writeLetters() {
+    // The demo journey's last tick (same-site pages share localStorage).
+    try { const k = 'mahiti.demo.ticks.v1'; const t = JSON.parse(localStorage.getItem(k) || 'null'); if (t && !t.followup) { t.followup = Date.now(); localStorage.setItem(k, JSON.stringify(t)); window.dispatchEvent(new Event('mahiti-ticks')); } } catch { /* not the demo */ }
     const g = $('#guide');
     const warn = document.createElement('p');
     warn.className = 'warn';

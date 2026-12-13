@@ -3,6 +3,7 @@
 // hear each one read back, and keep them encrypted on this device.
 
 import { createVault, indexedStore, mask, refuse, SENSITIVE } from '/profile/vault.js';
+import { startDemo, tick, mountTicks } from '/shared/ticks.js';
 import { transliterate, hasIndic, parseAmount, parseDate } from '/extension/lib/formkit.js';
 
 const $ = (id) => document.getElementById(id);
@@ -186,6 +187,8 @@ $('demoFill').addEventListener('click', async () => {
   try {
     localStorage.setItem('mahiti.profile.v1', JSON.stringify({ consent: true, demo: true, values: { name: DEMO_PROFILE.name, district: 'Tumakuru', taluk: 'Gubbi', income: 60000, gender: 'female', village: 'Hosahalli' } }));
   } catch { /* ignore */ }
+  startDemo(); mountTicks(); tick('profile');
+  try { localStorage.removeItem('mahiti.recent.v1'); } catch { /* ignore */ }
   $('msg').textContent = 'ಡೆಮೊ ಪ್ರೊಫೈಲ್ ಸಿದ್ಧ (PIN 1234). ಮಾಹಿತಿಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ…';
   setTimeout(() => { location.href = `/?from=profile${quiet ? '&browservoice' : ''}`; }, 700);
 });

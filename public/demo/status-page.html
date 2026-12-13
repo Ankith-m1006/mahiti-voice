@@ -28,14 +28,23 @@
     <h1>Application status</h1>
     <table>
       <tr><td class="l">Service</td><td>Income Certificate</td></tr>
-      <tr><td class="l">GSC number</td><td>2611 0204 1234 567</td></tr>
-      <tr><td class="l">Applicant name</td><td>Siddamma</td></tr>
-      <tr><td class="l">Office</td><td>Nadakacheri, Gubbi taluk, Tumakuru district</td></tr>
-      <tr><td class="l">Date of application</td><td>02/11/2026</td></tr>
+      <tr><td class="l">GSC number</td><td id="sGsc">2611 0204 1234 567</td></tr>
+      <tr><td class="l">Applicant name</td><td id="sName">Siddamma</td></tr>
+      <tr><td class="l">Office</td><td id="sOffice">Nadakacheri, Gubbi taluk, Tumakuru district</td></tr>
+      <tr><td class="l">Date of application</td><td id="sApplied">02/11/2026</td></tr>
       <tr><td class="l">Application status</td><td class="pending">Pending at Revenue Inspector</td></tr>
       <tr><td class="l">Sakala time limit</td><td>21 working days</td></tr>
     </table>
     <p class="note">Status is updated by the office handling your application.</p>
   </main>
+  <script>
+    // DEMO: the record comes from the query (the demo journey's own application).
+    const q = new URLSearchParams(location.search);
+    for (const [k, id] of [['gsc', 'sGsc'], ['name', 'sName'], ['office', 'sOffice'], ['applied', 'sApplied']]) if (q.get(k)) document.getElementById(id).textContent = k === 'gsc' ? q.get(k).replace(/(\d{4})(\d{4})(\d{4})(\d+)/, '$1 $2 $3 $4') : q.get(k);
+    if (q.get('today')) document.querySelector('.note').textContent += ` DEMO: today is shown as ${q.get('today')}.`;
+    // Opened from Mahiti's Recent list: Mahiti starts watching by itself.
+    if (q.get('gsc')) window.addEventListener('load', () => setTimeout(() => window.mahitiForm?.start(), 500));
+  </script>
+  <script type="module">import { mountTicks } from '/shared/ticks.js'; mountTicks();</script>
 </body>
 </html>
