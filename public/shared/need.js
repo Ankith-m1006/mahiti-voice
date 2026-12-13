@@ -10,6 +10,7 @@ export const NEED_SAY = {
   aloneNo: { kn: 'ಇದನ್ನು ನೀವೊಬ್ಬರೇ ಹಾಕಲು ಆಗುವುದಿಲ್ಲ; ಹತ್ತಿರದ ಗ್ರಾಮ ಒನ್ ಅಥವಾ ಬಾಪೂಜಿ ಸೇವಾ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಿ. ದಾಖಲೆಗಳನ್ನು ಸಿದ್ಧ ಮಾಡಿಕೊಳ್ಳಿ.', hi: 'यह आप अकेले नहीं कर सकते; नज़दीकी ग्राम वन या बापूजी सेवा केंद्र जाइए। दस्तावेज़ तैयार रखिए।', en: "You can't apply alone; visit your nearest Grama One or Bapuji Seva Kendra. Keep the documents ready." },
   aloneUnsure: { kn: 'ಆನ್‌ಲೈನ್ ಅಥವಾ ಗ್ರಾಮ ಒನ್ ಕೇಂದ್ರದಲ್ಲಿ ಹಾಕಬಹುದು.', hi: 'ऑनलाइन या ग्राम वन केंद्र पर आवेदन हो सकता है।', en: 'You can apply online or at a Grama One centre.' },
   docs: { kn: 'ಬೇಕಾದ ದಾಖಲೆಗಳು: {l}.', hi: 'ज़रूरी दस्तावेज़: {l}।', en: 'Documents needed: {l}.' },
+  docsMore: { kn: 'ಮತ್ತು ಇನ್ನೂ {n}; ಎಲ್ಲವೂ ಪರದೆಯ ಮೇಲಿದೆ.', hi: 'और {n} और; सब स्क्रीन पर हैं।', en: 'and {n} more, all on the screen.' },
   fee: { kn: 'ಶುಲ್ಕ: {t}.', hi: 'शुल्क: {t}।', en: 'Fee: {t}.' },
   time: { kn: 'ಕಾಲಮಿತಿ: {t}.', hi: 'समय-सीमा: {t}।', en: 'Time limit: {t}.' },
   amount: { kn: 'ಎಷ್ಟು ಹಣ ಬರುತ್ತದೆ ಎಂಬುದು ಖಚಿತವಾಗಿ ಸಿಗಲಿಲ್ಲ; ದಯವಿಟ್ಟು ಸಹಾಯವಾಣಿ 1902 ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.', hi: 'कितनी रकम मिलेगी, यह पक्का नहीं मिला; कृपया हेल्पलाइन 1902 पर पुष्टि करें।', en: 'I could not find the exact amount; please confirm on helpline 1902.' },
@@ -58,7 +59,7 @@ export function needLines(n) {
   if (n.department?.text) lines.push(say('dept', L, { d: n.department.text }));
   lines.push(say(n.apply_alone === 'yes' ? 'aloneYes' : n.apply_alone === 'no' ? 'aloneNo' : 'aloneUnsure', L));
   const docs = n.documents?.value_list ?? n.documents?.value ?? [];
-  if (docs.length) lines.push(say('docs', L, { l: docs.join(', ') }));
+  if (docs.length) lines.push(say('docs', L, { l: docs.slice(0, 3).join(', ') }) + (docs.length > 3 ? ` ${say('docsMore', L, { n: docs.length - 3 })}` : ''));
   if (n.fee?.value) lines.push(say('fee', L, { t: n.fee.value }));
   if (n.time?.value) lines.push(say('time', L, { t: n.time.value }));
   if (n.amountUnknown) lines.push(say('amount', L));

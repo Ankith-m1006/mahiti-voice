@@ -32,7 +32,7 @@ export async function sarvamTts(text, lang, { fetchImpl = fetch } = {}) {
         target_language_code: LANG[lang] ?? 'kn-IN',
         speaker: process.env.SARVAM_SPEAKER || 'kavya',
         model: process.env.SARVAM_TTS_MODEL || 'bulbul:v3',
-        pace: 0.95,
+        pace: Number(process.env.SARVAM_PACE) || 1.1,
       }),
       signal: ctl.signal,
     });
