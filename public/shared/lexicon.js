@@ -309,3 +309,34 @@ export function parseFieldEdit(text) {
   const value = words.join(' ').replace(/^[,.\s]+|[,.\s]+$/g, '');
   return { field, value };
 }
+
+// ---- turn-taking (from the Ruko listening layer) ------------------------
+// A sentence that ends on a filler, a joining word, "ward" with no number,
+// or a "not" waiting for its correction is not finished: wait longer.
+
+const TRAILING = [
+  // Kannada
+  'ಅಂದ್ರೆ', 'ಅಂದರೆ', 'ಏನಂದ್ರೆ', 'ಮತ್ತು', 'ಆಮೇಲೆ', 'ಅದು', 'ಹಾಗೆ', 'ಅಂದ್ರೆ', 'ಉಂ', 'ಅ', 'ಅಲ್ಲ', 'ಅಲ್ಲಾ', 'ನಮ್ಮ', 'ನನ್ನ', 'ವಾರ್ಡ್', 'ನಂಬರ್', 'ಗ್ರಾಮ', 'ಹೆಸರು',
+  // Hindi
+  'मतलब', 'वो', 'और', 'तो', 'कि', 'नहीं', 'मेरा', 'मेरी', 'हमारा', 'वार्ड', 'नंबर',
+  // romanised and English
+  'matlab', 'woh', 'aur', 'toh', 'nahi', 'and', 'so', 'um', 'uh', 'like', 'the', 'of', 'to', 'in', 'my', 'our', 'not', 'ward', 'number', 'from', 'since',
+];
+
+export function turnLooksIncomplete(text) {
+  const m = matchForm(text);
+  if (!m) return true;
+  const last = m.split(' ').pop();
+  return TRAILING.includes(last);
+}
+
+// "ತುಮಕೂರು ಅಲ್ಲ, ಗುಬ್ಬಿ" / "15 nahi 50" / "Friday, sorry, Saturday": keep
+// what comes after the correction. Only for short answers (place, name,
+// period), never for the request itself.
+export function selfCorrected(text) {
+  const s = normalise(text);
+  const m = s.match(/^(.{1,40}?)[,\s]+(ಅಲ್ಲ|ಅಲ್ಲಾ|नहीं|nahi|nahin|not|sorry)[,.\s]+(.+)$/i);
+  if (!m) return s;
+  if (wordCount(m[1]) > 4 || wordCount(m[3]) < 1) return s;
+  return m[3].trim();
+}

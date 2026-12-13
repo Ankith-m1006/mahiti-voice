@@ -87,3 +87,22 @@ test('natural spoken answers: ಇದೆ for having a BPL card, ಅಷ್ಟೇ f
   assert.equal(go('ಇಲ್ಲ').draft.bpl, false);
   assert.equal(go('ಕಾರ್ಡ್ ಇಲ್ಲ').draft.bpl, false);
 });
+
+test('Ruko-style listening: unfinished turns and self-corrections', async () => {
+  const { turnLooksIncomplete, selfCorrected } = await import('../public/shared/lexicon.js');
+  assert.ok(turnLooksIncomplete('ನಮ್ಮ ವಾರ್ಡ್'));
+  assert.ok(turnLooksIncomplete('ರಸ್ತೆ ಮತ್ತು'));
+  assert.ok(turnLooksIncomplete('ward 12 not'));
+  assert.ok(!turnLooksIncomplete('ನಮ್ಮ ವಾರ್ಡ್ 12 ರಸ್ತೆ ದುರಸ್ತಿಯ ದಾಖಲೆಗಳು ಬೇಕು'));
+  assert.ok(!turnLooksIncomplete('ಹೌದು'));
+  assert.equal(selfCorrected('ತುಮಕೂರು ಅಲ್ಲ, ಗುಬ್ಬಿ'), 'ಗುಬ್ಬಿ');
+  assert.equal(selfCorrected('ರಮೇಶ್ ಅಲ್ಲ ಸುರೇಶ್'), 'ಸುರೇಶ್');
+  assert.equal(selfCorrected('March nahi, April 2026'), 'April 2026');
+  assert.equal(selfCorrected('ವಾರ್ಡ್ 12, ತುಮಕೂರು'), 'ವಾರ್ಡ್ 12, ತುಮಕೂರು');
+  assert.equal(selfCorrected('Gubbi'), 'Gubbi');
+});
+
+test('"no" inside an address or place is never a correction', async () => {
+  const { selfCorrected } = await import('../public/shared/lexicon.js');
+  assert.equal(selfCorrected('Site no 4, Jayanagar'), 'Site no 4, Jayanagar');
+});

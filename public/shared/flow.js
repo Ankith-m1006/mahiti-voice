@@ -11,7 +11,7 @@ import { SAY, t } from './i18n.js';
 import { CASES } from './cases.js';
 import {
   isCommand, pickCommand, detectLanguageSwitch, normalise, wordCount,
-  hasWardWord, spokenNumbers, wardNumber, wardDigits, parseFieldEdit,
+  hasWardWord, spokenNumbers, wardNumber, wardDigits, parseFieldEdit, selfCorrected,
 } from './lexicon.js';
 import {
   classify, officeOptions, officeShort, buildDraft, editPoint, removePoint, addPoint, formatDate, checkDraft,
@@ -180,7 +180,7 @@ function step(state, text, ctx) {
     }
 
     case 'ask_place': {
-      const next = advance(state, { data: { ...d, place: wardDigits(text) }, stage: 'confirm_place' });
+      const next = advance(state, { data: { ...d, place: wardDigits(selfCorrected(text)) }, stage: 'confirm_place' });
       return { state: next, say: promptFor(next), effects: [] };
     }
 
@@ -208,12 +208,12 @@ function step(state, text, ctx) {
     }
 
     case 'ask_period': {
-      const next = advance(state, { data: { ...d, period: text }, stage: 'ask_name' });
+      const next = advance(state, { data: { ...d, period: selfCorrected(text) }, stage: 'ask_name' });
       return { state: next, say: promptFor(next), effects: [] };
     }
 
     case 'ask_name': {
-      const next = advance(state, { data: { ...d, name: text }, stage: 'ask_address' });
+      const next = advance(state, { data: { ...d, name: selfCorrected(text) }, stage: 'ask_address' });
       return { state: next, say: promptFor(next), effects: [] };
     }
 

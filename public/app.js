@@ -7,7 +7,7 @@ import { LANGS, UI, SAY, t } from './shared/i18n.js';
 import {
   formatDate, todayISO, daysBetween, buildAppeal, renderText, renderAppealText, labels, officeShort,
 } from './shared/drafter.js';
-import { wardNumber, isCommand, hasWardWord } from './shared/lexicon.js';
+import { wardNumber, isCommand, hasWardWord, turnLooksIncomplete } from './shared/lexicon.js';
 import { guideStart, guideHandle, factText, docsOf } from './shared/guide.js';
 import { track, parseFiledOn, wantsAppeal, paperOrOnline, icsFor } from './shared/tracker.js';
 import { buildDraft, addDays } from './shared/drafter.js';
@@ -407,26 +407,42 @@ function startListening() {
   rec.lang = LANGS[app.lang].speech;
   rec.interimResults = true;
   rec.maxAlternatives = 4;
-  rec.continuous = false;
+  // Mahiti, not Chrome, decides when the person has finished (the Ruko
+  // listening layer): keep listening through short pauses, end the turn
+  // after a quiet moment, and wait longer when the sentence is unfinished
+  // ("ನಮ್ಮ ವಾರ್ಡ್…", "ಮತ್ತು…", "12 ಅಲ್ಲ…").
+  rec.continuous = true;
   let finalText = '';
   let confidence = 1;
   let failedWith = null;
   let alts = [];
+  let segments = 0;
+  let endTimer = 0;
+  const started = Date.now();
+  const endTurnSoon = (heard) => {
+    clearTimeout(endTimer);
+    const wait = !heard ? 8000 : turnLooksIncomplete(heard) ? 2800 : 1200;
+    endTimer = setTimeout(() => { try { rec.stop(); } catch { /* ended */ } }, Date.now() - started > 25000 ? 0 : wait);
+  };
+  rec._clear = () => clearTimeout(endTimer);
+  endTurnSoon('');
 
   rec.onresult = (e) => {
     let interim = '';
     for (let i = e.resultIndex; i < e.results.length; i += 1) {
       const r = e.results[i];
       if (r.isFinal) {
-        finalText += r[0].transcript;
+        finalText = `${finalText} ${r[0].transcript}`.trim();
         confidence = r[0].confidence;
+        segments += 1;
         alts = Array.from(r).map((a) => a.transcript.trim());
       } else {
         interim += r[0].transcript;
       }
     }
-    const heard = (finalText + interim).trim();
+    const heard = `${finalText} ${interim}`.trim();
     if (heard) $('heard').textContent = `${ui('you')} · “${heard}”`;
+    endTurnSoon(heard);
   };
   rec.onerror = (e) => {
     // 'no-speech' means silence: treat as not heard. Anything else is the
@@ -435,6 +451,7 @@ function startListening() {
     if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { notice(ui('noMic')); toggleText(true); app.autoListen = false; }
   };
   rec.onend = () => {
+    rec._clear();
     // A session stopped by a button may end after a new one started: it
     // must not touch the new one.
     if (app.rec !== rec) return;
@@ -451,7 +468,7 @@ function startListening() {
     }
     // Silence: stop quietly and wait for a tap, never nag in a loop.
     if (!finalText.trim()) { $('heard').textContent = ui('tapWhenReady'); return; }
-    const chosen = pickHeard(finalText.trim(), alts);
+    const chosen = segments === 1 ? pickHeard(finalText.trim(), alts) : finalText.trim();
     submit(chosen, chosen === finalText.trim() ? confidence : 1);
   };
   try {
@@ -489,6 +506,7 @@ function abortListening() {
   if (app.rec) {
     const rec = app.rec;
     rec._aborted = true;
+    rec._clear?.();
     app.rec = null;
     app.listening = false;
     stopMeter();
