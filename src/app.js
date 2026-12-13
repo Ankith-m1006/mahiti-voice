@@ -9,6 +9,7 @@ import { improveDraft, llmEnabled } from './llm.js';
 import { buildDraft, buildAppeal, renderText, renderAppealText } from '../public/shared/drafter.js';
 import { transliterate, hasIndic } from '../extension/lib/formkit.js';
 import { recordStat, stats } from './stats.js';
+import { verbxEnabled, stt, tts, translate } from './verbx.js';
 
 function validDraft(d) {
   return d && typeof d === 'object' && Array.isArray(d.langs) && d.langs.length >= 1 && d.langs.length <= 2
@@ -23,7 +24,7 @@ function safeName(s) {
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
-  app.use(express.json({ limit: '200kb' }));
+  app.use((req, res, next) => (req.path === '/api/stt' ? next() : express.json({ limit: '200kb' })(req, res, next)));
 
   // The extension runs on other sites; only extension pages and our own
   // origin may call the API across origins.
@@ -42,12 +43,40 @@ export function createApp() {
   // Names and places in English letters for forms that want them.
   // Without a speech/translation key this is Mahiti's own transliteration;
   // full translation needs a key and otherwise returns the text unchanged.
-  app.post('/api/translate', (req, res) => {
+  app.post('/api/translate', async (req, res) => {
     const text = String(req.body?.text ?? '').slice(0, 2000);
     const mode = req.body?.mode === 'translate' ? 'translate' : 'translit';
-    const to = String(req.body?.to ?? 'en');
+    const to = ['kn', 'hi', 'en'].includes(req.body?.to) ? req.body.to : 'en';
+    const from = ['kn', 'hi', 'en'].includes(req.body?.from) ? req.body.from : (hasIndic(text) ? 'kn' : 'en');
     if (mode === 'translit' && to === 'en' && hasIndic(text)) return res.json({ text: transliterate(text), engine: 'mahiti-translit' });
+    if (mode === 'translate' && from !== to) {
+      const out = await translate(text, from, to);
+      if (out) return res.json({ text: out, engine: 'verbx' });
+    }
     res.json({ text, engine: 'none' });
+  });
+
+  // Speech through VerbX when a key is set. 503 tells the page to use the
+  // browser's own voice instead.
+  const LANGS = new Set(['kn', 'hi', 'en']);
+  app.post('/api/tts', async (req, res) => {
+    const text = String(req.body?.text ?? '').trim();
+    const lang = LANGS.has(req.body?.lang) ? req.body.lang : 'kn';
+    if (!text || text.length > 1200) return res.status(400).json({ error: 'text 1-1200 chars' });
+    const mp3 = await tts(text, lang);
+    if (!mp3) return res.status(503).json({ error: 'speech unavailable' });
+    res.set('content-type', 'audio/mpeg');
+    res.set('cache-control', 'private, max-age=3600');
+    res.send(mp3);
+  });
+
+  app.post('/api/stt', express.json({ limit: '14mb' }), async (req, res) => {
+    const audio = String(req.body?.audio_base64 ?? '');
+    const lang = LANGS.has(req.body?.lang) ? req.body.lang : 'kn';
+    if (!audio || audio.length > 14 * 1024 * 1024 || !/^[A-Za-z0-9+/=]+$/.test(audio.slice(0, 200))) return res.status(400).json({ error: 'audio_base64 required, under 10 MB' });
+    const text = await stt(audio, lang);
+    if (text === null) return res.status(503).json({ error: 'speech unavailable' });
+    res.json({ text });
   });
 
   // Anonymous counts for the impact strip. No personal data is accepted.
@@ -58,7 +87,7 @@ export function createApp() {
   app.get('/api/stats', (req, res) => res.json(stats()));
 
   app.get('/api/health', (req, res) => {
-    res.json({ ok: true, llm: llmEnabled() });
+    res.json({ ok: true, llm: llmEnabled(), speech: verbxEnabled() });
   });
 
   app.get('/api/rules', (req, res) => {

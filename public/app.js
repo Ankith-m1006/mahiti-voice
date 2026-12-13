@@ -44,6 +44,10 @@ async function boot() {
   } catch {
     app.rules = null;
   }
+  try {
+    const h = await (await fetch('/api/health')).json();
+    app.serverSpeech = Boolean(h.speech) && !new URLSearchParams(location.search).has('browservoice');
+  } catch { app.serverSpeech = false; }
 
   $('homeBtn').addEventListener('click', () => { renderHome(); show('lang'); });
   $('requestsBtn').addEventListener('click', openRequests);
@@ -140,7 +144,7 @@ function begin(lang) {
   app.state = r.state;
   $('talkLabel').textContent = ui('liveDraft');
   show('talk');
-  if (!SR) { notice(ui('noMic')); toggleText(true); }
+  if (!canListen()) { notice(ui('noMic')); toggleText(true); }
   reply(r.say);
 }
 
@@ -167,7 +171,7 @@ function reply(lines) {
   for (const l of lines) addMsg('app', l);
   showReply(lines);
   speak(lines, () => {
-    if (app.autoListen && SR && app.state && app.state.stage !== 'final' && $('screen-talk').classList.contains('active')) startListening();
+    if (app.autoListen && canListen() && app.state && app.state.stage !== 'final' && $('screen-talk').classList.contains('active')) startListening();
   });
 }
 
@@ -218,7 +222,42 @@ function pickVoice(lang) {
     || null;
 }
 
+// Mahiti's own Kannada voice (VerbX through our server) when the server has
+// a key; the browser's voice otherwise, or whenever that fails.
 function speak(lines, done) {
+  if (!lines.length) { done?.(); return; }
+  if (app.serverSpeech) { serverSpeak(lines, done); return; }
+  browserSpeak(lines, done);
+}
+
+async function serverSpeak(lines, done) {
+  stopSpeaking();
+  const token = (app.speakToken = (app.speakToken ?? 0) + 1);
+  app.speaking = true;
+  setStatus();
+  try {
+    for (const line of lines) {
+      const res = await fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: line, lang: app.lang }) });
+      if (token !== app.speakToken) return;
+      if (!res.ok) throw new Error(String(res.status));
+      const url = URL.createObjectURL(await res.blob());
+      const audio = new Audio(url);
+      app.audio = audio;
+      await new Promise((resolve, reject) => { audio.onended = resolve; audio.onerror = reject; audio.play().catch(reject); });
+      URL.revokeObjectURL(url);
+      if (token !== app.speakToken) return;
+    }
+    app.speaking = false;
+    setStatus();
+    done?.();
+  } catch {
+    if (token !== app.speakToken) return;
+    app.speaking = false;
+    browserSpeak(lines, done);
+  }
+}
+
+function browserSpeak(lines, done) {
   if (!('speechSynthesis' in window) || !lines.length) { done?.(); return; }
   const voice = pickVoice(app.lang);
   if (!voice) {
@@ -243,6 +282,8 @@ function speak(lines, done) {
 }
 
 function stopSpeaking() {
+  app.speakToken = (app.speakToken ?? 0) + 1;
+  if (app.audio) { app.audio.pause(); app.audio = null; }
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   app.speaking = false;
   setStatus();
@@ -250,15 +291,21 @@ function stopSpeaking() {
 
 // ---------- speech in ----------------------------------------------------
 
+function canListen() {
+  return Boolean(SR || (app.serverSpeech && window.MediaRecorder && navigator.mediaDevices?.getUserMedia));
+}
+
 function onMic() {
   if (app.speaking) { stopSpeaking(); startListening(); return; }
   if (app.listening) { stopListening(); return; }
-  if (!SR) { notice(ui('noMic')); toggleText(true); return; }
+  if (!canListen()) { notice(ui('noMic')); toggleText(true); return; }
   startListening();
 }
 
 function startListening() {
-  if (!SR || app.listening) return;
+  if (app.listening) return;
+  if (app.serverSpeech && window.MediaRecorder && navigator.mediaDevices?.getUserMedia && !app.recordFailed) { startRecording(); return; }
+  if (!SR) return;
   const rec = new SR();
   rec.lang = LANGS[app.lang].speech;
   rec.interimResults = true;
@@ -314,12 +361,91 @@ function startListening() {
 }
 
 function stopListening() {
+  if (app.recorder) { app.recorder.stopNow(); return; }
   if (app.rec) app.rec.stop();
 }
 
 // Stop without submitting what was heard (a button was used instead).
 function abortListening() {
+  if (app.recorder) { app.recorder.abort(); return; }
   if (app.rec) { app.rec._aborted = true; app.rec.abort(); }
+}
+
+// Record one answer and send it to our server's speech-to-text (VerbX).
+// Stops after a short pause once the person has spoken, or after 12 s.
+async function startRecording() {
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch {
+    app.recordFailed = true;
+    notice(ui('noMic'));
+    toggleText(true);
+    return;
+  }
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const an = ctx.createAnalyser();
+  an.fftSize = 512;
+  ctx.createMediaStreamSource(stream).connect(an);
+  const buf = new Uint8Array(an.fftSize);
+  const chunks = [];
+  const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'].find((m) => MediaRecorder.isTypeSupported?.(m)) || '';
+  const mr = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+  let aborted = false;
+  let spoke = false;
+  let quietSince = 0;
+  const started = performance.now();
+  let raf = 0;
+  const cleanup = () => {
+    cancelAnimationFrame(raf);
+    stream.getTracks().forEach((tr) => tr.stop());
+    ctx.close();
+    document.documentElement.style.setProperty('--level', '1');
+    app.recorder = null;
+    app.listening = false;
+    setStatus();
+  };
+  const tick = () => {
+    an.getByteTimeDomainData(buf);
+    let sum = 0;
+    for (const v of buf) sum += ((v - 128) / 128) ** 2;
+    const rms = Math.sqrt(sum / buf.length);
+    if (!REDUCED) document.documentElement.style.setProperty('--level', String(1 + Math.min(rms * 4, 0.35)));
+    const now = performance.now();
+    if (rms > 0.03) { spoke = true; quietSince = 0; } else if (spoke && !quietSince) quietSince = now;
+    if ((spoke && quietSince && now - quietSince > 1100) || now - started > 12000 || (!spoke && now - started > 7000)) { if (mr.state === 'recording') mr.stop(); return; }
+    raf = requestAnimationFrame(tick);
+  };
+  mr.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  mr.onstop = async () => {
+    cleanup();
+    if (aborted) return;
+    if (!spoke) { submit('', 0); return; }
+    $('status').textContent = ui('understanding');
+    try {
+      const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
+      const b64 = await new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(String(r.result).split(',')[1]); r.onerror = reject; r.readAsDataURL(blob); });
+      const res = await fetch('/api/stt', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ audio_base64: b64, lang: app.lang }) });
+      if (!res.ok) throw new Error(String(res.status));
+      const { text } = await res.json();
+      setStatus();
+      if (text) $('heard').textContent = `${ui('you')} · “${text}”`;
+      submit(text, 1);
+    } catch {
+      // Our speech service failed: use the browser's recogniser from now on.
+      app.recordFailed = true;
+      setStatus();
+      if (SR) startListening(); else { notice(ui('noMic')); toggleText(true); }
+    }
+  };
+  app.recorder = {
+    stopNow: () => { if (mr.state === 'recording') mr.stop(); },
+    abort: () => { aborted = true; if (mr.state === 'recording') mr.stop(); else cleanup(); },
+  };
+  mr.start();
+  app.listening = true;
+  setStatus();
+  tick();
 }
 
 // The orb grows with the voice so people can see the phone is hearing them.

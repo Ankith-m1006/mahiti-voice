@@ -374,6 +374,7 @@ export const UI = {
   prayerShortLabel: { en: 'Asks', kn: 'ಕೋರಿಕೆ', hi: 'माँग' },
   prayerShort: { en: 'Direct the PIO to give the information free, s.7(6)', kn: 'ಮಾಹಿತಿಯನ್ನು ಉಚಿತವಾಗಿ ನೀಡಲು ನಿರ್ದೇಶಿಸಿ, s.7(6)', hi: 'जानकारी मुफ़्त देने का निर्देश, s.7(6)' },
   lastDayLabel: { en: 'By', kn: 'ಕೊನೆ', hi: 'आख़िरी' },
+  understanding: { en: 'UNDERSTANDING…', kn: 'ಅರ್ಥ ಮಾಡಿಕೊಳ್ಳುತ್ತಿದೆ…', hi: 'समझ रहा है…' },
   readyLabel: { en: 'READY', kn: 'READY · ಸಿದ್ಧ', hi: 'READY · तैयार' },
   pointOk: { en: 'Is point {n} right?', kn: 'ಅಂಶ {n} ಸರಿಯೇ?', hi: 'बिंदु {n} ठीक है?' },
   fullText: { en: 'Full text', kn: 'ಪೂರ್ಣ ಪಠ್ಯ', hi: 'पूरा पाठ' },

@@ -6,6 +6,7 @@ import { buildDraft } from '../public/shared/drafter.js';
 import { loadRules } from '../src/rules.js';
 
 delete process.env.GEMINI_API_KEY;
+delete process.env.VERBX_API_KEY;
 process.env.MAHITI_STATS_FILE = '/nonexistent-dir/stats.json';
 
 async function withServer(fn) {
@@ -22,7 +23,7 @@ test('with no keys: page, health, rules, draft, pdf and appeal all work', async 
     assert.match(await page.text(), /Mahiti Voice/);
 
     const health = await (await fetch(`${base}/api/health`)).json();
-    assert.deepEqual(health, { ok: true, llm: false });
+    assert.deepEqual(health, { ok: true, llm: false, speech: false });
 
     const r = await (await fetch(`${base}/api/rules`)).json();
     assert.ok(r.sources.length > 20);
@@ -101,5 +102,14 @@ test('extension support: translit, anonymous stats, extension-only CORS, demo fo
     assert.equal((await fetch(`${base}/demo/ration-card-form.html`)).status, 200);
     assert.equal((await fetch(`${base}/extension/content.js`)).status, 200);
     assert.equal((await fetch(`${base}/extension/lib/formkit.js`)).status, 200);
+  });
+});
+
+test('with no VerbX key, speech endpoints say "use the browser" and nothing is called', async () => {
+  await withServer(async (base) => {
+    const tts = await fetch(`${base}/api/tts`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'ನಮಸ್ಕಾರ', lang: 'kn' }) });
+    assert.equal(tts.status, 503);
+    const stt = await fetch(`${base}/api/stt`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ audio_base64: 'AAAA', lang: 'kn' }) });
+    assert.equal(stt.status, 503);
   });
 });
