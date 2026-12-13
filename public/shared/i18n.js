@@ -23,6 +23,26 @@ export const SAY = {
     kn: 'ನಿಮಗೆ ಈ ವಿಷಯದ ಬಗ್ಗೆ ಮಾಹಿತಿ ಬೇಕು: {q}.',
     hi: 'आपको इस बारे में जानकारी चाहिए: {q}।',
   },
+  routeWait: {
+    en: 'Please wait a moment, I am finding which department handles this.',
+    kn: 'ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಕಾಯಿರಿ, ಇದು ಯಾವ ಇಲಾಖೆಗೆ ಸೇರಿದ್ದು ಎಂದು ನೋಡುತ್ತಿದ್ದೇನೆ.',
+    hi: 'कृपया थोड़ा रुकिए, मैं देख रहा हूँ कि यह किस विभाग का है।',
+  },
+  routeDept: {
+    en: 'This is handled by {dept}. Please confirm at the office.',
+    kn: 'ಇದು {dept} ಇವರಿಗೆ ಸಂಬಂಧಿಸಿದ್ದು. ದಯವಿಟ್ಟು ಕಚೇರಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.',
+    hi: 'यह {dept} के अंतर्गत आता है। कृपया दफ़्तर में पुष्टि करें।',
+  },
+  routeNeeds: {
+    en: 'Usually needed: {list}.',
+    kn: 'ಸಾಮಾನ್ಯವಾಗಿ ಬೇಕಾದ್ದು: {list}.',
+    hi: 'आम तौर पर ज़रूरी: {list}।',
+  },
+  routeRti: {
+    en: 'If it is stuck, I will write an RTI asking where your file is, who has it, and why it is late.',
+    kn: 'ಅದು ಸಿಲುಕಿದ್ದರೆ, ನಿಮ್ಮ ಕಡತ ಎಲ್ಲಿದೆ, ಯಾರ ಬಳಿ ಇದೆ, ಏಕೆ ತಡ ಎಂದು ಮಾಹಿತಿ ಹಕ್ಕಿನ ಅರ್ಜಿ ಬರೆಯುತ್ತೇನೆ.',
+    hi: 'अगर काम अटका है, तो मैं RTI लिखूँगा कि आपकी फ़ाइल कहाँ है, किसके पास है और देरी क्यों है।',
+  },
   askOffice: {
     en: 'Which office or department is this about?',
     kn: 'ಇದು ಯಾವ ಕಚೇರಿ ಅಥವಾ ಇಲಾಖೆಗೆ ಸಂಬಂಧಿಸಿದ್ದು?',
@@ -419,6 +439,7 @@ export const UI = {
   title_ration_card: { en: 'Ration card delay', kn: 'ಪಡಿತರ ಚೀಟಿ ವಿಳಂಬ', hi: 'राशन कार्ड में देरी' },
   title_mid_day_meal: { en: 'School mid-day meal records', kn: 'ಶಾಲೆ ಬಿಸಿಯೂಟದ ದಾಖಲೆಗಳು', hi: 'स्कूल मिड-डे मील के रिकॉर्ड' },
   title_crop_insurance: { en: 'Crop insurance claim', kn: 'ಬೆಳೆ ವಿಮೆ ಪರಿಹಾರ', hi: 'फ़सल बीमा दावा' },
+  title_e_khata: { en: 'e-Khata application', kn: 'ಇ-ಖಾತಾ ಅರ್ಜಿ', hi: 'ई-खाता आवेदन' },
   title_streetlight: { en: 'Streetlight records', kn: 'ಬೀದಿ ದೀಪದ ದಾಖಲೆಗಳು', hi: 'स्ट्रीट लाइट के रिकॉर्ड' },
   title_water_supply: { en: 'Drinking water records', kn: 'ಕುಡಿಯುವ ನೀರಿನ ದಾಖಲೆಗಳು', hi: 'पेयजल के रिकॉर्ड' },
   title_garbage: { en: 'Garbage collection records', kn: 'ಕಸ ಸಂಗ್ರಹಣೆಯ ದಾಖಲೆಗಳು', hi: 'कचरा उठाने के रिकॉर्ड' },

@@ -68,6 +68,14 @@
       "source_url": "https://bwssb.karnataka.gov.in/",
       "verified": false,
       "note": "Research doc 12 Dec 2026, table 2.2 lists BWSSB for Bengaluru water and sewerage. The division-level PIO designation was not confirmed on an official page."
+    },
+    "auth_khata": {
+      "value": "The Public Information Officer, Revenue Section (Assistant Revenue Officer), <city corporation / municipal council>; in villages the Grama Panchayat (e-Swathu)",
+      "text_en": "e-Khata for urban property is issued by the revenue section of the city corporation or municipal council (in Bengaluru, the Assistant Revenue Officer of the corporation under the Greater Bengaluru Authority); for village property the record is e-Swathu, handled by the Grama Panchayat.",
+      "law": "RTI Act 2005, Section 5(1)",
+      "source_url": "https://bbmp.gov.in/",
+      "verified": false,
+      "note": "Added 13 Dec 2026 from general knowledge of the e-Khata / e-Swathu process; not checked against an official notification. The app shows the office-check warning."
     }
   }
 }

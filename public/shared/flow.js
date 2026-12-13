@@ -11,7 +11,7 @@ import { SAY, t } from './i18n.js';
 import { CASES } from './cases.js';
 import {
   isCommand, pickCommand, detectLanguageSwitch, normalise, wordCount,
-  hasWardWord, spokenNumbers, wardNumber, wardDigits, parseFieldEdit, selfCorrected,
+  hasWardWord, spokenNumbers, wardNumber, wardDigits, parseFieldEdit, selfCorrected, fixDomainWords,
 } from './lexicon.js';
 import {
   classify, officeOptions, officeShort, buildDraft, editPoint, removePoint, addPoint, formatDate, checkDraft,
@@ -165,13 +165,22 @@ function step(state, text, ctx) {
 
     case 'ask_question': {
       if (wordCount(text) < 2) return failed(state);
-      const caseId = classify(text);
-      const data = { ...d, question: text, caseId };
-      const restate = caseId === 'generic'
-        ? s(state, 'restateGeneric', { q: text })
-        : s(state, 'restateCase', { topic: CASES[caseId].topic[state.lang] });
-      const next = advance(state, { data, stage: caseId === 'generic' ? 'ask_office' : 'ask_place' });
-      return { state: next, say: [restate, ...promptFor(next)], effects: [] };
+      text = fixDomainWords(text);
+      const route = ctx.route ?? null;
+      let caseId = classify(text);
+      if (caseId === 'generic' && route && CASES[route.caseId]?.points) caseId = route.caseId;
+      if (route?.fixed && caseId !== 'generic' && classify(text) === 'generic') text = route.fixed;
+      const dept = route?.department?.[state.lang === 'kn' ? 'kn' : 'en'] || route?.department?.en || '';
+      const data = { ...d, question: text, caseId, ...(caseId === 'generic' && dept ? { officeText: dept } : {}) };
+      const say = [caseId === 'generic'
+        ? s(state, 'restateGeneric', { q: route?.fixed || text })
+        : s(state, 'restateCase', { topic: CASES[caseId].topic[state.lang] })];
+      if (dept) say.push(s(state, 'routeDept', { dept }));
+      if (route?.needs?.length) say.push(s(state, 'routeNeeds', { list: route.needs.join('; ') }));
+      if (dept || route?.needs?.length) say.push(s(state, 'routeRti'));
+      // Mahiti finds the office itself; it asks only when it could not.
+      const next = advance(state, { data, stage: caseId === 'generic' && !dept ? 'ask_office' : 'ask_place' });
+      return { state: next, say: [...say, ...promptFor(next)], effects: [] };
     }
 
     case 'ask_office': {

@@ -340,3 +340,29 @@ export function selfCorrected(text) {
   if (wordCount(m[1]) > 4 || wordCount(m[3]) < 1) return s;
   return m[3].trim();
 }
+
+
+// ---- Karnataka government words that speech engines mishear --------------
+// Chrome does not know these words and returns everyday words instead
+// ("ಇ-ಖಾತಾ ಮಾಡಿಸಬೇಕು" comes back as "ಈಗ ಅರ್ಥ ಮಾಡಿಸಬೇಕು"). Each fix needs
+// the surrounding context, so ordinary sentences are left alone.
+const DOMAIN_FIXES = [
+  [/(ಈಗ|ಇಗ|ಈ)\s*(ಅರ್ಥ|ಕಥಾ|ಕತಾ|ಖತಾ|ಖಾತ|ಕಾತ|ಗತ|ಗಾತ)(?=\s*(ಮಾಡಿಸ|ಮಾಡಿಸಿ|ಬೇಕು|ಅರ್ಜಿ|ಆಗಿಲ್ಲ|ಸಿಕ್ಕಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ಬಂದಿಲ್ಲ|ಗೆ|ದ|$))/g, 'ಇ-ಖಾತಾ'],
+  [/\b(e[\s-]?(k|kh)at+h?a|ekhata|e katha|equator)\b/gi, 'ಇ-ಖಾತಾ'],
+  [/ಇ\s*-?\s*ಖಾತೆ(?=\s*(ಮಾಡಿಸ|ಬೇಕು|ಅರ್ಜಿ|ಆಗಿಲ್ಲ|ಸಿಕ್ಕಿಲ್ಲ))/g, 'ಇ-ಖಾತಾ'],
+  [/(ಈ|ಇ)\s*ಸ್ವತ್ತು/g, 'ಇ-ಸ್ವತ್ತು'],
+  [/ಪಾಣಿ|ಪಹಣಿ|ಪಹಾಣಿ/g, 'ಪಹಣಿ'],
+  [/\b(r\s*t\s*c)\b/gi, 'ಆರ್‌ಟಿಸಿ'],
+  [/ಸೇವಾ\s*ಸಿಂಧು|ಸೇವ\s*ಸಿಂದು|ಸೇವಾ\s*ಸಿಂದು/g, 'ಸೇವಾ ಸಿಂಧು'],
+  [/ಗ್ರಹ\s*ಲಕ್ಷ್ಮಿ|ಗೃಹ\s*ಲಕ್ಷ್ಮೀ|ಗೃಹ\s*ಲಕ್ಷ್ಮಿ/g, 'ಗೃಹಲಕ್ಷ್ಮಿ'],
+  [/ಗ್ರಹ\s*ಜ್ಯೋತಿ|ಗೃಹ\s*ಜ್ಯೋತಿ/g, 'ಗೃಹಜ್ಯೋತಿ'],
+];
+
+export function fixDomainWords(text) {
+  let out = String(text ?? '');
+  for (const [re, to] of DOMAIN_FIXES) out = out.replace(re, to);
+  return out;
+}
+
+// Words the second listener is told to expect.
+export const DOMAIN_HINTS = 'ಇ-ಖಾತಾ (e-Khata), ಇ-ಸ್ವತ್ತು, ಪಹಣಿ (RTC), ಸೇವಾ ಸಿಂಧು, ಗೃಹಲಕ್ಷ್ಮಿ, ಗೃಹಜ್ಯೋತಿ, ಪಡಿತರ ಚೀಟಿ, ಪಿಂಚಣಿ, ಮಾಹಿತಿ ಹಕ್ಕು, ವಾರ್ಡ್, ಗ್ರಾಮ ಪಂಚಾಯಿತಿ';

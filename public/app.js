@@ -7,10 +7,10 @@ import { LANGS, UI, SAY, t } from './shared/i18n.js';
 import {
   formatDate, todayISO, daysBetween, buildAppeal, renderText, renderAppealText, labels, officeShort,
 } from './shared/drafter.js';
-import { wardNumber, isCommand, hasWardWord, turnLooksIncomplete } from './shared/lexicon.js';
+import { wardNumber, isCommand, hasWardWord, turnLooksIncomplete, fixDomainWords, normalise } from './shared/lexicon.js';
 import { guideStart, guideHandle, factText, docsOf } from './shared/guide.js';
 import { track, parseFiledOn, wantsAppeal, paperOrOnline, icsFor } from './shared/tracker.js';
-import { buildDraft, addDays } from './shared/drafter.js';
+import { buildDraft, addDays, classify } from './shared/drafter.js';
 import { shouldCheck, mergeHeard } from './shared/ears.js';
 import { earsOn, startClip, askEars } from './shared/earsclient.js';
 import { pickNumber } from './profile/voicekit.js';
@@ -204,7 +204,22 @@ function submit(text, confidence, { silentUser = false } = {}) {
   }
   if (text && !app.startedAt) app.startedAt = Date.now();
   if (!silentUser && text) addMsg('user', text);
-  const r = handle(app.state, { text, confidence }, { rules: app.rules });
+  // A request Mahiti does not recognise: say "please wait", ask the model
+  // which department it is, then carry on without asking the person.
+  if (app.state.stage === 'ask_question' && !app.routing && String(text).trim().split(/\s+/).length >= 2
+      && ['generic', 'e_khata'].includes(classify(fixDomainWords(normalise(text))))) {
+    app.routing = true;
+    reply([t(SAY, 'routeWait', app.lang)]);
+    fetch('/api/route', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, alts: app.lastAlts ?? [] }), signal: AbortSignal.timeout(7000) })
+      .then((res) => (res.ok ? res.json() : null)).catch(() => null)
+      .then((route) => { app.routing = false; finishSubmit(text, confidence, route); });
+    return;
+  }
+  finishSubmit(text, confidence, null);
+}
+
+function finishSubmit(text, confidence, route) {
+  const r = handle(app.state, { text, confidence }, { rules: app.rules, route });
   const prevLang = app.state.lang;
   app.state = r.state;
   if (app.state.lang !== prevLang) { app.lang = app.state.lang; translateStatic(); }
@@ -521,6 +536,7 @@ function startListening() {
     }
     // Silence: stop quietly and wait for a tap, never nag in a loop.
     if (!finalText.trim()) { $('heard').textContent = ui('tapWhenReady'); return; }
+    app.lastAlts = alts.slice(1, 4);
     const chosen = segments === 1 ? pickHeard(finalText.trim(), alts) : finalText.trim();
     clipP.then(async (clip) => {
       const blob = clip ? await clip.stop() : null;

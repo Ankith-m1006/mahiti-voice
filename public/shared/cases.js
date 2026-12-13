@@ -316,6 +316,38 @@ export const CASES = {
     },
   },
 
+  e_khata: {
+    keywords: ['e-khata', 'ekhata', 'e khata', 'khata', 'e-swathu', 'eswathu', 'ಇ-ಖಾತಾ', 'ಖಾತಾ', 'ಇ-ಸ್ವತ್ತು', 'ಈ-ಸ್ವತ್ತು', 'ಖಾತೆ ಬದಲಾವಣೆ', 'ಖಾತಾ ವರ್ಗಾವಣೆ', 'ई-खाता', 'खाता'],
+    topic: { en: 'your e-Khata', kn: 'ನಿಮ್ಮ ಇ-ಖಾತಾದ', hi: 'आपके ई-खाता' },
+    subject: {
+      en: 'Status of my application for e-Khata / e-Swathu for my property at the place mentioned below',
+      kn: 'ಕೆಳಗೆ ತಿಳಿಸಿದ ಸ್ಥಳದ ನನ್ನ ಆಸ್ತಿಗೆ ಇ-ಖಾತಾ / ಇ-ಸ್ವತ್ತು ಅರ್ಜಿಯ ಸ್ಥಿತಿ',
+      hi: 'नीचे बताई गई जगह पर मेरी संपत्ति के ई-खाता / ई-स्वत्तु आवेदन की स्थिति',
+    },
+    askPlace: 'askPlaceHome',
+    offices: { urban: ['khata_office'], rural: ['gram_panchayat'], unknown: ['khata_office', 'gram_panchayat'] },
+    points: {
+      en: [
+        'The present status of my application for e-Khata / e-Swathu for my property at the place mentioned above, and the name and designation of the officer with whom it is pending.',
+        'Copies of the file notings, inspection or verification reports recorded on my application.',
+        'The list of documents still required from me, if any, with a copy of the order or circular that requires them.',
+        'The time limit fixed for issuing an e-Khata / e-Swathu, and the reasons recorded for the delay in my case.',
+      ],
+      kn: [
+        'ಮೇಲೆ ತಿಳಿಸಿದ ಸ್ಥಳದ ನನ್ನ ಆಸ್ತಿಗೆ ಇ-ಖಾತಾ / ಇ-ಸ್ವತ್ತು ಕೋರಿ ಸಲ್ಲಿಸಿದ ಅರ್ಜಿಯ ಈಗಿನ ಸ್ಥಿತಿ, ಮತ್ತು ಅದು ಬಾಕಿ ಇರುವ ಅಧಿಕಾರಿಯ ಹೆಸರು ಮತ್ತು ಹುದ್ದೆ.',
+        'ನನ್ನ ಅರ್ಜಿಯ ಮೇಲೆ ದಾಖಲಿಸಿರುವ ಕಡತ ಟಿಪ್ಪಣಿಗಳು, ತಪಾಸಣಾ ಅಥವಾ ಪರಿಶೀಲನಾ ವರದಿಗಳ ಪ್ರತಿಗಳು.',
+        'ನನ್ನಿಂದ ಇನ್ನೂ ಬೇಕಾಗಿರುವ ದಾಖಲೆಗಳ ಪಟ್ಟಿ ಇದ್ದರೆ, ಅವುಗಳನ್ನು ಕೇಳುವ ಆದೇಶ ಅಥವಾ ಸುತ್ತೋಲೆಯ ಪ್ರತಿಯೊಂದಿಗೆ.',
+        'ಇ-ಖಾತಾ / ಇ-ಸ್ವತ್ತು ನೀಡಲು ನಿಗದಿಪಡಿಸಿರುವ ಕಾಲಮಿತಿ, ಮತ್ತು ನನ್ನ ಪ್ರಕರಣದಲ್ಲಿ ವಿಳಂಬಕ್ಕೆ ದಾಖಲಿಸಿರುವ ಕಾರಣಗಳು.',
+      ],
+      hi: [
+        'ऊपर बताई गई जगह पर मेरी संपत्ति के ई-खाता / ई-स्वत्तु आवेदन की वर्तमान स्थिति, और जिस अधिकारी के पास यह लंबित है उनका नाम और पद।',
+        'मेरे आवेदन पर दर्ज फ़ाइल नोटिंग, निरीक्षण या सत्यापन रिपोर्टों की प्रतियाँ।',
+        'मुझसे अभी भी ज़रूरी दस्तावेज़ों की सूची, अगर कोई हो, उन्हें माँगने वाले आदेश या परिपत्र की प्रति के साथ।',
+        'ई-खाता / ई-स्वत्तु देने की तय समय-सीमा, और मेरे मामले में देरी के दर्ज कारण।',
+      ],
+    },
+  },
+
   generic: {
     keywords: [],
     topic: { en: '', kn: '', hi: '' },
@@ -384,6 +416,16 @@ export const OFFICES = {
       hi: 'लोक सूचना अधिकारी, कार्यपालक अभियंता (रखरखाव) का कार्यालय, बेंगलुरु जल आपूर्ति और सीवरेज बोर्ड, {place} क्षेत्र का डिवीज़न',
     },
     short: { en: 'BWSSB (Bengaluru water board)', kn: 'ಬೆಂಗಳೂರು ಜಲಮಂಡಳಿ', hi: 'बेंगलुरु जल बोर्ड' },
+  },
+  // e-Khata in a city: the revenue section of the corporation / council.
+  khata_office: {
+    fact: 'auth_khata',
+    name: {
+      en: 'The Public Information Officer, Revenue Section (Assistant Revenue Officer), city corporation or municipal council covering {place}',
+      kn: 'ಸಾರ್ವಜನಿಕ ಮಾಹಿತಿ ಅಧಿಕಾರಿ, ಕಂದಾಯ ವಿಭಾಗ (ಸಹಾಯಕ ಕಂದಾಯ ಅಧಿಕಾರಿ), {place} ವ್ಯಾಪ್ತಿಯ ನಗರ ಪಾಲಿಕೆ / ನಗರಸಭೆ',
+      hi: 'लोक सूचना अधिकारी, राजस्व अनुभाग (सहायक राजस्व अधिकारी), {place} क्षेत्र का नगर निगम / नगर परिषद',
+    },
+    short: { en: 'the revenue office (ARO) of the city corporation', kn: 'ನಗರ ಪಾಲಿಕೆಯ ಕಂದಾಯ ಕಚೇರಿ (ARO)', hi: 'नगर निगम का राजस्व कार्यालय' },
   },
   gram_panchayat: {
     fact: 'auth_gram_panchayat_pio',

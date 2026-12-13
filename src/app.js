@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { loadRules, sourceList, rootDir } from './rules.js';
 import { readFileSync } from 'node:fs';
 import { applicationPdf, appealPdf } from './pdf.js';
-import { improveDraft, llmEnabled } from './llm.js';
+import { improveDraft, llmEnabled, routeQuestion } from './llm.js';
 import { buildDraft, buildAppeal, renderText, renderAppealText } from '../public/shared/drafter.js';
 import { transliterate, hasIndic } from '../extension/lib/formkit.js';
 import { recordStat, stats } from './stats.js';
@@ -47,6 +47,15 @@ export function createApp() {
   // Names and places in English letters for forms that want them.
   // Without a speech/translation key this is Mahiti's own transliteration;
   // full translation needs a key and otherwise returns the text unchanged.
+  // Which department handles what the person said (the model; see llm.js).
+  app.post('/api/route', async (req, res) => {
+    const text = String(req.body?.text ?? '').slice(0, 600);
+    const alts = Array.isArray(req.body?.alts) ? req.body.alts.slice(0, 3).map((a) => String(a).slice(0, 300)) : [];
+    const out = await routeQuestion(text, alts);
+    if (!out) return res.status(503).json({ error: 'routing unavailable' });
+    res.json(out);
+  });
+
   app.post('/api/translate', async (req, res) => {
     const text = String(req.body?.text ?? '').slice(0, 2000);
     const mode = req.body?.mode === 'translate' ? 'translate' : 'translit';

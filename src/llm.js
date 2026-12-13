@@ -21,13 +21,13 @@ export function llmEnabled() {
 }
 
 // The model's JSON reply as text, or '' on any failure.
-async function complete(prompt, fetchImpl, signal) {
+async function complete(prompt, fetchImpl, signal, model = null) {
   if (llmProvider() === 'openai') {
     const res = await fetchImpl('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.OPENAI_API_KEY.trim()}` },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || 'gpt-4o',
+        model: model || process.env.OPENAI_MODEL || 'gpt-4o',
         messages: [{ role: 'user', content: prompt }],
         response_format: { type: 'json_object' },
         temperature: 0.2,
@@ -104,4 +104,51 @@ export async function improveDraft(draft, { fetchImpl = globalThis.fetch, timeou
   } finally {
     clearTimeout(timer);
   }
+}
+
+
+// ---- Which department is this about? -------------------------------------
+// People do not know which office handles their problem; that is why they
+// come to Mahiti. The model reads what they said (the speech may be
+// misheard), picks one of Mahiti's known cases or names the department, and
+// lists what is usually needed. Everything it says is shown as "please
+// confirm"; the RTI rules themselves still come only from the rules files.
+const ROUTE_CASES = {
+  road_repair: 'road not repaired / road work', ration_card: 'ration card not received or delayed',
+  pension: 'old-age / widow / disability pension not paid', mid_day_meal: 'school mid-day meal',
+  crop_insurance: 'crop insurance claim', streetlight: 'streetlight not working',
+  water_supply: 'drinking water supply', garbage: 'garbage not collected', drainage: 'drain / sewage blocked',
+  e_khata: 'e-Khata / e-Swathu / khata for a house or site', generic: 'anything else',
+};
+
+export function routePrompt(text, alts = []) {
+  return `A person in Karnataka spoke to a voice assistant in Kannada (or Hindi/English). Speech recognition may have misheard government words, e.g. "ಇ-ಖಾತಾ" heard as "ಈಗ ಅರ್ಥ", "ಪಹಣಿ" as "ಪಾಣಿ".
+What they said: "${text}"${alts.length ? `\nOther hearings: ${alts.map((a) => `"${a}"`).join(', ')}` : ''}
+
+Reply in JSON only:
+{"caseId": one of ${JSON.stringify(Object.keys(ROUTE_CASES))} (${Object.entries(ROUTE_CASES).map(([k, v]) => `${k}=${v}`).join('; ')}),
+ "fixed_kn": what they most likely meant, in simple Kannada,
+ "department_kn": the Karnataka government department or office that handles it, short, in Kannada,
+ "department_en": the same in English,
+ "needs_kn": up to 3 short Kannada phrases: what a person usually needs or does for this (documents or steps)}
+Note: e_khata is only for urban house/site property tax records (e-Khata) or village e-Swathu. Farm land records (ಪಹಣಿ / RTC, mutation) are "generic", handled by the Revenue Department (Tahsildar office, Bhoomi). Use plain, correct Kannada words a villager knows.
+Never invent laws, fees or deadlines. If unsure of the department, say the most likely one.`;
+}
+
+export async function routeQuestion(text, alts = [], { fetchImpl = globalThis.fetch, timeoutMs = 6000 } = {}) {
+  if (!llmEnabled() || !text) return null;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const raw = await complete(routePrompt(text, alts), fetchImpl, ctl.signal, process.env.OPENAI_ROUTE_MODEL || 'gpt-4o');
+    const j = JSON.parse(raw || '{}');
+    const caseId = Object.hasOwn(ROUTE_CASES, j.caseId) ? j.caseId : 'generic';
+    const clip = (v, n) => String(v ?? '').trim().slice(0, n);
+    return {
+      caseId,
+      fixed: clip(j.fixed_kn, 300),
+      department: { kn: clip(j.department_kn, 120), en: clip(j.department_en, 120) },
+      needs: Array.isArray(j.needs_kn) ? j.needs_kn.slice(0, 3).map((x) => clip(x, 120)).filter(Boolean) : [],
+    };
+  } catch { return null; } finally { clearTimeout(timer); }
 }
