@@ -1,4 +1,7 @@
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/kannada)
+Noto Serif Kannada: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/kannada)
+Manrope: Copyright 2018 The Manrope Project Authors (https://github.com/sharanda/manrope)
+Instrument Serif: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
