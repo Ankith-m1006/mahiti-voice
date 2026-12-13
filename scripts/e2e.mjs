@@ -327,14 +327,14 @@ const shot = (p, name) => p.screenshot({ path: `${out}/e2e-${name}.png` });
   await p.fill('#newPin', '4821');
   await p.click('#create');
   await p.waitForFunction(() => !document.getElementById('open').hidden);
-  await p.evaluate(() => window.mahitiProfile.takeDigiLocker({ name: 'Siddamma', gender: 'Female', district: 'Tumakuru', aadhaar: '999988887777', annual_income: '180000' }));
+  await p.evaluate(() => window.mahitiProfile.takeDigiLocker({ name: 'Siddamma', gender: 'Female', district: 'Tumakuru', aadhaar: '999980187777', annual_income: '180000' }));
   await p.waitForTimeout(2800);
-  for (let k = 0; k < 5; k += 1) { await p.waitForFunction(() => !document.getElementById('ask').hidden); const q = await p.textContent('#askQ'); if (k === 3) ok(/7777/.test(q) && !/99998888/.test(q), `J Aadhaar read back by last 4 only (${q})`); await p.click('#askYes'); await p.waitForTimeout(150); }
+  for (let k = 0; k < 5; k += 1) { await p.waitForFunction(() => !document.getElementById('ask').hidden); const q = await p.textContent('#askQ'); if (k === 3) ok(/7777/.test(q) && !/99998018/.test(q), `J Aadhaar read back by last 4 only (${q})`); await p.click('#askYes'); await p.waitForTimeout(150); }
   await p.waitForTimeout(400);
   const list = await p.textContent('#list');
-  ok(/Siddamma/.test(list) && /XXXX XXXX 7777/.test(list) && !/999988887777/.test(list), `J saved list shows masked Aadhaar (${list.slice(0, 80)})`);
+  ok(/Siddamma/.test(list) && /XXXX XXXX 7777/.test(list) && !/999980187777/.test(list), `J saved list shows masked Aadhaar (${list.slice(0, 80)})`);
   const raw = await p.evaluate(() => new Promise((res) => { const r = indexedDB.open('mahiti-vault', 1); r.onsuccess = () => { const t = r.result.transaction('kv').objectStore('kv').getAll(); t.onsuccess = () => res(JSON.stringify(t.result)); }; }));
-  ok(!raw.includes('999988887777') && !raw.includes('Siddamma'), 'J nothing readable in storage (encrypted)');
+  ok(!raw.includes('999980187777') && !raw.includes('Siddamma'), 'J nothing readable in storage (encrypted)');
   await p.click('#lock');
   await p.click('#people .btn:first-child');
   await p.fill('#pin', '0000');
@@ -360,7 +360,7 @@ const shot = (p, name) => p.screenshot({ path: `${out}/e2e-${name}.png` });
   await p.addInitScript(FAKE);
   await p.goto(`${BASE}/profile/?browservoice`);
   await p.waitForFunction(() => window.mahitiProfile);
-  await p.evaluate(async () => { await window.mahitiProfile.vault.create('Amma', '4821'); await window.mahitiProfile.vault.put('aadhaar', '999988887777'); });
+  await p.evaluate(async () => { await window.mahitiProfile.vault.create('Amma', '4821'); await window.mahitiProfile.vault.put('aadhaar', '999980187777'); });
   await p.goto(`${BASE}/demo/ration-card-form.html?browservoice`);
   await p.waitForFunction(() => window.mahitiForm);
   await p.evaluate(() => window.mahitiForm.start());
@@ -371,11 +371,50 @@ const shot = (p, name) => p.screenshot({ path: `${out}/e2e-${name}.png` });
   ok(/PIN/.test(q1), `K Aadhaar field asks for the profile PIN (${q1.slice(0, 60)})`);
   await say(p, '4821', 1500);
   const q2 = await p.evaluate(() => [...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot).shadowRoot.querySelector('#question').textContent);
-  ok(/7777/.test(q2) && !/99998888/.test(q2), `K only the last 4 digits are read back (${q2})`);
+  ok(/7777/.test(q2) && !/99998018/.test(q2), `K only the last 4 digits are read back (${q2})`);
   ok((await p.evaluate(() => document.getElementById('f').aadhaar.value)) === '', 'K not filled before the yes');
   await say(p, 'ಹೌದು', 500);
-  ok((await p.evaluate(() => document.getElementById('f').aadhaar.value)) === '999988887777', 'K filled after the yes');
+  ok((await p.evaluate(() => document.getElementById('f').aadhaar.value)) === '999980187777', 'K filled after the yes');
   ok(p.errors.length === 0, `K no console errors ${p.errors.join(' | ')}`);
+  await ctx.close();
+}
+
+// L. Voice-first profile: everything by voice, names by number, numbers checked, change by voice.
+{
+  const ctx = await browser.newContext({ viewport: { width: 520, height: 900 } });
+  const p = await ctx.newPage();
+  p.errors = [];
+  p.on('pageerror', (e) => p.errors.push(String(e)));
+  p.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text())) p.errors.push(m.text()); });
+  await p.route('**/api/name-variants', (r) => r.fulfill({ contentType: 'application/json', body: '{"candidates":[]}' }));
+  await p.addInitScript(FAKE);
+  await p.goto(`${BASE}/profile/?browservoice`);
+  await p.waitForFunction(() => window.mahitiVoiceProfile);
+  await p.click('#voiceStart');
+  await say(p, 'ಅಂಕಿತ್', 600);
+  const cards = await p.$$eval('#vcards .vcard .en', (xs) => xs.map((x) => x.textContent));
+  ok(cards.join(',') === 'Ankit,Ankith,Ankita', `L three spellings shown (${cards})`);
+  await p.screenshot({ path: `${out}/e2e-L1-names.png` });
+  await say(p, 'ಎರಡು', 400);
+  await say(p, 'ನಾಲ್ಕು ಎಂಟು ಎರಡು ಒಂದು', 300);
+  await say(p, 'ಹೌದು', 1500);
+  for (const t of ['ಬೇಡ', 'ಹದಿನೈದು ಆಗಸ್ಟ್ ಸಾವಿರದ ಒಂಬೈನೂರ ಐವತ್ತು', 'ಹೌದು', 'ಪುರುಷ', 'ಗುಬ್ಬಿ ತುಮಕೂರು', 'ಹೌದು', 'ಒಂಬತ್ತು ಒಂಬತ್ತು ಒಂಬತ್ತು ಒಂಬತ್ತು ಎಂಟು ಸೊನ್ನೆ']) await say(p, t, 350);
+  ok(/ಇನ್ನೂ 6 ಅಂಕೆ/.test(await p.textContent('#vq')), 'L Aadhaar: asks only for the 6 missing digits');
+  for (const t of ['ಒಂದು ಎಂಟು ಏಳು ಏಳು ಏಳು ಏಳು', 'ಹೌದು', 'ಬೇಡ', 'ಬೇಡ', 'ಬೇಡ', 'ಒಂದು ಎರಡು ಮೂರು ನಾಲ್ಕು ಐದು ಆರು ಏಳು ಎಂಟು ನಾಲ್ಕು ಐದು ಎರಡು ಒಂದು', 'ಹೌದು', 'ಎಸ್ ಬಿ ಐ ಎನ್ ಸೊನ್ನೆ ಸೊನ್ನೆ ಒಂದು ಎರಡು ಮೂರು ನಾಲ್ಕು ಐದು']) await say(p, t, 350);
+  ok(/State Bank of India/.test(await p.textContent('#vq')), 'L IFSC: bank named offline');
+  for (const t of ['ಹೌದು', 'ಒಂಬತ್ತು ಎಂಟು ನಾಲ್ಕು ಐದು ಸೊನ್ನೆ ಒಂದು ಎರಡು ಮೂರು ನಾಲ್ಕು ಐದು', 'ಹೌದು']) await say(p, t, 400);
+  await p.waitForFunction(() => !document.getElementById('summary').hidden, null, { timeout: 8000 }).catch(() => {});
+  const sum = await p.textContent('#sumList');
+  ok(/Ankith/.test(sum) && /15-08-1950/.test(sum) && /XXXX XXXX 7777/.test(sum) && /•••• 4521/.test(sum) && /SBIN0012345/.test(sum) && /2345/.test(sum) && !/999980187777|9845012345/.test(sum), `L summary in large print, sensitive numbers masked (${sum.slice(0, 140)})`);
+  await p.screenshot({ path: `${out}/e2e-L2-summary.png`, fullPage: true });
+  await p.click('#sumListen');
+  for (const t of ['ವಿಳಾಸ ಬದಲಿಸಿ', 'ಹೊಸಹಳ್ಳಿ ಗುಬ್ಬಿ', 'ಹೌದು']) await say(p, t, 400);
+  await p.waitForFunction(() => !document.getElementById('summary').hidden, null, { timeout: 8000 }).catch(() => {});
+  ok(/ಹೊಸಹಳ್ಳಿ ಗುಬ್ಬಿ/.test(await p.textContent('#sumList')), 'L address changed by voice from the summary');
+  const raw = await p.evaluate(() => new Promise((res) => { const r = indexedDB.open('mahiti-vault', 1); r.onsuccess = () => { const t = r.result.transaction('kv').objectStore('kv').getAll(); t.onsuccess = () => res(JSON.stringify(t.result)); }; }));
+  // Only the person's label (to pick who is using a shared phone) is readable; every detail is encrypted.
+  ok(!/999980187777|123456784521|9845012345|1950-08-15|ಗುಬ್ಬಿ/.test(raw), 'L details stored encrypted');
+  ok(p.errors.length === 0, `L no console errors ${p.errors.join(' | ')}`);
   await ctx.close();
 }
 

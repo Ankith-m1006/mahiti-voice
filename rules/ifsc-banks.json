@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "title": "IFSC bank codes (first four letters) for banks common in Karnataka",
+    "checked_on": "2026-12-13",
+    "note": "Offline subset so Mahiti can name the bank from an IFSC without sending it anywhere. Only the bank is named from the first four letters; the branch is not looked up, so the person checks it on their passbook. Source: the RBI IFSC list (the bank code is the first four characters of every IFSC)."
+  },
+  "source_url": "https://www.rbi.org.in/Scripts/IFSCMICRDetails.aspx",
+  "banks": {
+    "SBIN": "State Bank of India",
+    "CNRB": "Canara Bank",
+    "KARB": "Karnataka Bank",
+    "UBIN": "Union Bank of India",
+    "BARB": "Bank of Baroda",
+    "PUNB": "Punjab National Bank",
+    "IOBA": "Indian Overseas Bank",
+    "IDIB": "Indian Bank",
+    "BKID": "Bank of India",
+    "CBIN": "Central Bank of India",
+    "MAHB": "Bank of Maharashtra",
+    "UCBA": "UCO Bank",
+    "HDFC": "HDFC Bank",
+    "ICIC": "ICICI Bank",
+    "UTIB": "Axis Bank",
+    "KKBK": "Kotak Mahindra Bank",
+    "IBKL": "IDBI Bank",
+    "KVGB": "Karnataka Vikas Grameena Bank",
+    "PKGB": "Karnataka Grameena Bank",
+    "IPOS": "India Post Payments Bank",
+    "KVBL": "Karur Vysya Bank",
+    "FDRL": "Federal Bank",
+    "CIUB": "City Union Bank"
+  }
+}

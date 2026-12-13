@@ -13,8 +13,8 @@ const b64 = (u8) => btoa(String.fromCharCode(...u8));
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const subtle = () => globalThis.crypto.subtle;
 
-export const FIELDS = ['name', 'dob', 'gender', 'address', 'district', 'taluk', 'aadhaar', 'ration_card', 'caste_certificate', 'income_certificate', 'annual_income', 'bank_account', 'ifsc', 'marks'];
-export const SENSITIVE = new Set(['aadhaar', 'bank_account', 'ration_card', 'ifsc']);
+export const FIELDS = ['name', 'name_kn', 'father_name', 'dob', 'gender', 'address', 'district', 'taluk', 'aadhaar', 'ration_card', 'caste_certificate', 'income_certificate', 'annual_income', 'bank_account', 'ifsc', 'mobile', 'marks'];
+export const SENSITIVE = new Set(['aadhaar', 'bank_account', 'ration_card', 'mobile']);
 const FORBIDDEN = /otp|cvv|\bpin\b|password|card_number|debit|credit/i;
 
 function luhn(num) {
@@ -38,6 +38,7 @@ export function mask(field, value) {
   if (field === 'aadhaar') return `XXXX XXXX ${d.slice(-4)}`;
   if (field === 'bank_account') return `•••• ${d.slice(-4)}`;
   if (field === 'ration_card') return `•••• ${v.slice(-4)}`;
+  if (field === 'mobile') return `••••••${d.slice(-4)}`;
   return v;
 }
 

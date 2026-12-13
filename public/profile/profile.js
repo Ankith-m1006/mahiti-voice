@@ -162,6 +162,7 @@ window.addEventListener('message', (e) => { if (e.origin === location.origin && 
 setInterval(() => { if (!$('open').hidden && !vault.isUnlocked()) { showOpen(); renderPeople(); } }, 3000);
 
 window.mahitiProfile.takeDigiLocker = takeDigiLocker;
+window.mahitiProfile.renderList = renderList;
 window.mahitiProfile.askNext = askNext;
 renderPeople();
 showOpen();

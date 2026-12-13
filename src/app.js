@@ -106,6 +106,35 @@ export function createApp() {
   // extension's follow-up ("Mahiti Watch").
   app.get('/api/sakala', (req, res) => res.json(loadRules().sakala));
 
+  // Bank names from the first four letters of an IFSC, offline.
+  app.get('/api/ifsc-banks', (req, res) => {
+    try { res.json(JSON.parse(readFileSync(join(rootDir, 'rules', 'ifsc-banks.json'), 'utf8'))); } catch { res.status(500).json({ error: 'unavailable' }); }
+  });
+
+  // Up to 3 English spellings of a spoken Kannada name (model, if a key is
+  // set; the page always adds its own rule-based spellings). 2.5 s cap.
+  app.post('/api/name-variants', async (req, res) => {
+    const heard = (Array.isArray(req.body?.heard) ? req.body.heard : []).map((h) => String(h).slice(0, 60)).filter(Boolean).slice(0, 4);
+    const key = process.env.OPENAI_API_KEY?.trim();
+    if (!key || !heard.length) return res.json({ candidates: [] });
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 2500);
+    try {
+      const r = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+        body: JSON.stringify({
+          model: process.env.OPENAI_MODEL || 'gpt-4o', temperature: 0, response_format: { type: 'json_object' },
+          messages: [{ role: 'system', content: 'A speech recogniser heard a person say their name in Kannada. Give the 3 most likely ways this exact name is written, as JSON {"candidates":[{"kn":"<Kannada script>","en":"<English letters as written on Indian ID cards>"}]}. Only spellings of the same name; no other names.' }, { role: 'user', content: heard.join(' | ') }],
+        }),
+        signal: ctl.signal,
+      });
+      const j = await r.json();
+      const list = JSON.parse(j?.choices?.[0]?.message?.content ?? '{}').candidates ?? [];
+      res.json({ candidates: list.filter((c) => c && /^[A-Za-z .'-]{2,40}$/.test(c.en ?? '') && /[\u0c80-\u0cff]/.test(c.kn ?? '')).slice(0, 3) });
+    } catch { res.json({ candidates: [] }); } finally { clearTimeout(timer); }
+  });
+
   app.get('/api/health', (req, res) => {
     res.json({ ok: true, llm: llmEnabled(), speech: voiceEnabled() });
   });
