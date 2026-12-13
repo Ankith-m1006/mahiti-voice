@@ -27,7 +27,8 @@ Without Docker (Node 20 or later):
 ```
 npm ci
 npm start          # http://localhost:3000
-npm test           # 83 tests
+npm test           # 86 tests
+node scripts/e2e.mjs /tmp   # end-to-end voice run in Chrome (server running)
 ```
 
 ## How the voice part works
