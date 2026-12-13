@@ -115,6 +115,8 @@ function submit(text, confidence, { silentUser = false } = {}) {
   if (r.effects.includes('stopSpeaking')) { stopSpeaking(); return; }
   if (r.effects.includes('showText')) toggleText(true);
   if (r.effects.includes('draftReady')) maybeImprove();
+  app.lastChange = r.effects.includes('fieldChanged') ? r.change : null;
+  if (app.lastChange && app.state.stage === 'final') updateSaved(app.state.draft);
   renderDraft();
   if (r.effects.includes('final')) onFinal();
   focusDraft();
@@ -475,6 +477,16 @@ function onFinal() {
     list.unshift({ id, savedOn: todayISO(), draft: { ...d, id } });
     saveRequests(list.slice(0, 50));
   }
+}
+
+// A field changed by voice after the PDF was made: keep the saved copy in step.
+function updateSaved(d) {
+  if (!d?.id) return;
+  const list = loadRequests();
+  const item = list.find((x) => x.id === d.id);
+  if (!item) return;
+  item.draft = d;
+  saveRequests(list);
 }
 
 function renderRequests() {

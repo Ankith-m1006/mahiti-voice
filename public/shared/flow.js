@@ -9,7 +9,10 @@
 
 import { SAY, t } from './i18n.js';
 import { CASES } from './cases.js';
-import { isCommand, pickCommand, detectLanguageSwitch, normalise, wordCount } from './lexicon.js';
+import {
+  isCommand, pickCommand, detectLanguageSwitch, normalise, wordCount,
+  hasWardWord, spokenNumbers, wardNumber, wardDigits, parseFieldEdit,
+} from './lexicon.js';
 import {
   classify, officeOptions, officeShort, buildDraft, editPoint, removePoint, addPoint, formatDate, checkDraft,
 } from './drafter.js';
@@ -77,6 +80,7 @@ export function promptFor(state) {
 }
 
 function reviewPrompt(state) {
+  if (state.reviewMode === 'field') return [s(state, 'askField', { field: fieldName(state, state.pendingField) })];
   if (state.reviewMode === 'change') return [s(state, 'askChange', { n: state.reviewIndex + 1 })];
   if (state.reviewMode === 'add') return [s(state, 'askAdd')];
   if (state.reviewIndex >= state.draft.points.length) return [s(state, 'allRead')];
@@ -176,7 +180,7 @@ function step(state, text, ctx) {
     }
 
     case 'ask_place': {
-      const next = advance(state, { data: { ...d, place: text }, stage: 'confirm_place' });
+      const next = advance(state, { data: { ...d, place: wardDigits(text) }, stage: 'confirm_place' });
       return { state: next, say: promptFor(next), effects: [] };
     }
 
@@ -233,8 +237,11 @@ function step(state, text, ctx) {
     case 'review':
       return review(state, text, ctx);
 
-    case 'final':
+    case 'final': {
+      const edit = fieldEdit(state, text, ctx);
+      if (edit) return edit;
       return { state, say: [finalLine(state)], effects: ['final'] };
+    }
 
     default:
       return failed(state);
@@ -253,6 +260,17 @@ function review(state, text, ctx = {}) {
     const next = { ...state, draft, reviewMode: 'cmd', reviewIndex: draft.points.length };
     return { state: next, say: [s(state, 'added'), ...reviewPrompt(next)], effects: ['draftChanged'] };
   }
+
+  if (state.reviewMode === 'field') {
+    const r = applyField(state, state.pendingField, text, ctx);
+    if (r) return r;
+    return { state: { ...state, reviewMode: 'cmd', pendingField: null }, say: [s(state, 'fieldUnchanged'), ...reviewPrompt({ ...state, reviewMode: 'cmd' })], effects: [] };
+  }
+
+  // A named field ("ವಾರ್ಡ್ 12 ಅಲ್ಲ, ವಾರ್ಡ್ 14", "change the place to Gubbi")
+  // is checked before the command words, so "ಸರಿ, ವಾರ್ಡ್ 14" is an edit.
+  const edit = fieldEdit(state, text, ctx);
+  if (edit) return edit;
 
   const atEnd = i >= state.draft.points.length;
   const cmd = pickCommand(text, ['done', 'remove', 'change', 'add', 'ok']);
@@ -299,4 +317,101 @@ export function focusPoint(state, index) {
   if (state.stage !== 'review') return { state, say: [], effects: [] };
   const next = { ...state, reviewIndex: index, reviewMode: 'cmd' };
   return { state: next, say: reviewPrompt(next), effects: [] };
+}
+
+// ---- voice edits of the form's fields, any time in review or final ------
+
+const WARD_WORD = { en: 'Ward', kn: 'ವಾರ್ಡ್', hi: 'वार्ड' };
+
+function fieldName(state, field) {
+  return t(SAY, `field_${field}`, state.lang);
+}
+
+// Returns a handled result, or null when the text names no field.
+function fieldEdit(state, text, ctx) {
+  if (hasWardWord(text)) {
+    const nums = spokenNumbers(text).filter((n) => n >= 1 && n <= 400);
+    if (nums.length) {
+      const cur = wardNumber(state.data.place ?? '');
+      const pick = [...nums].reverse().find((n) => n !== cur);
+      if (pick === undefined) return { state, say: [s(state, 'wardSame', { n: cur }), ...promptFor(state)], effects: [] };
+      return applyWard(state, cur, pick, ctx);
+    }
+  }
+  const p = parseFieldEdit(text);
+  if (!p) return null;
+  if (!p.value) {
+    if (p.field === 'bpl') return null;
+    const next = { ...state, reviewMode: 'field', pendingField: p.field };
+    return { state: next, say: reviewPrompt(next), effects: [] };
+  }
+  return applyField(state, p.field, p.value, ctx);
+}
+
+function swapWard(text, from, to, lang) {
+  const src = String(text ?? '');
+  if (from !== null && from !== undefined) {
+    const re = new RegExp(`((?:ward|ವಾರ್ಡ್|ವಾರ್ಡು|वार्ड)\\s*(?:no\\.?|number|ನಂ\\.?|ಸಂಖ್ಯೆ|नंबर|नं\\.?)?\\s*)${from}(?!\\d)`, 'i');
+    if (re.test(src)) return src.replace(re, `$1${to}`);
+  }
+  return null;
+}
+
+function applyWard(state, from, to, ctx) {
+  const d = state.data;
+  const place = swapWard(d.place, from, to, state.lang) ?? `${WARD_WORD[state.lang] ?? 'Ward'} ${to}, ${d.place}`;
+  const question = swapWard(d.question, from, to, state.lang) ?? d.question;
+  const data = { ...d, place, question };
+  return rebuilt(state, data, ctx, { field: 'ward', from: from === null ? '' : String(from), to: String(to) },
+    s(state, 'wardChanged', { n: to }));
+}
+
+function applyField(state, field, value, ctx) {
+  const d = state.data;
+  const v = normalise(value);
+  if (!v) return null;
+  let data;
+  let from;
+  let to = v;
+  switch (field) {
+    case 'name': from = d.name; data = { ...d, name: v }; break;
+    case 'address': from = d.address; data = { ...d, address: v }; break;
+    case 'period': from = d.period; data = { ...d, period: v }; break;
+    case 'place': from = d.place; to = wardDigits(v); data = { ...d, place: to }; break;
+    case 'bpl': {
+      const yes = isCommand(v, 'yes', 6) || /ಇದೆ|है|have/.test(v);
+      const no = isCommand(v, 'no', 6);
+      if (yes === no) return null;
+      from = String(!!d.bpl); to = String(yes); data = { ...d, bpl: yes };
+      break;
+    }
+    default: return null;
+  }
+  if (from === to) return { state: { ...state, reviewMode: 'cmd', pendingField: null }, say: [s(state, 'fieldSame'), ...promptFor({ ...state, reviewMode: 'cmd' })], effects: [] };
+  return rebuilt(state, data, ctx, { field, from: from ?? '', to },
+    s(state, 'fieldChanged', { field: fieldName(state, field), v: field === 'bpl' ? '' : to }));
+}
+
+// Rebuild the draft from the new answers, keeping the points as the user
+// left them, the point being read, and the saved request's id.
+function rebuilt(state, data, ctx, change, line) {
+  const old = state.draft;
+  const options = officeOptions(data.caseId, data.place);
+  const officeKey = data.caseId === 'generic' || options.includes(data.officeKey) ? data.officeKey : options[0];
+  const nd = { ...data, officeKey };
+  const fresh = buildDraft({ ...nd, lang: state.lang, today: old.createdOn }, ctx.rules);
+  const points = old.points.map((p) => (p.edited ? p : {
+    ...p,
+    text: Object.fromEntries(Object.entries(p.text).map(([l, tx]) => [l, old.question && fresh.question ? tx.split(old.question).join(fresh.question) : tx])),
+  }));
+  const draft = {
+    ...fresh,
+    points,
+    id: old.id,
+    subject: old.drafter && old.drafter !== 'rules' ? old.subject : fresh.subject,
+    drafter: old.drafter,
+  };
+  const next = { ...state, data: nd, draft, reviewMode: 'cmd', pendingField: null, warned: false };
+  const after = state.stage === 'final' ? [finalLine(next)] : reviewPrompt(next);
+  return { state: next, say: [line, ...after], effects: ['fieldChanged', 'draftChanged'], change };
 }
