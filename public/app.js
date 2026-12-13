@@ -7,7 +7,7 @@ import { LANGS, UI, SAY, t } from './shared/i18n.js';
 import {
   formatDate, todayISO, daysBetween, buildAppeal, renderText, renderAppealText, labels, officeShort,
 } from './shared/drafter.js';
-import { wardNumber } from './shared/lexicon.js';
+import { wardNumber, isCommand, hasWardWord } from './shared/lexicon.js';
 import { guideStart, guideHandle, factText, docsOf } from './shared/guide.js';
 import { track, parseFiledOn, wantsAppeal, paperOrOnline, icsFor } from './shared/tracker.js';
 import { buildDraft, addDays } from './shared/drafter.js';
@@ -49,8 +49,12 @@ async function boot() {
   }
   try {
     const h = await (await fetch('/api/health')).json();
-    app.serverSpeech = Boolean(h.speech) && !new URLSearchParams(location.search).has('browservoice');
-  } catch { app.serverSpeech = false; }
+    const q = new URLSearchParams(location.search);
+    app.serverSpeech = Boolean(h.speech) && !q.has('browservoice');
+    // Listening: Chrome's recogniser by default (it follows natural pauses and
+    // shows words live); VerbX speech-to-text only when asked with ?verbxstt.
+    app.serverListen = app.serverSpeech && q.has('verbxstt');
+  } catch { app.serverSpeech = false; app.serverListen = false; }
 
   $('homeBtn').addEventListener('click', () => { renderHome(); show('lang'); });
   $('requestsBtn').addEventListener('click', openRequests);
@@ -321,7 +325,7 @@ function stopSpeaking() {
 // ---------- speech in ----------------------------------------------------
 
 function canListen() {
-  return Boolean(SR || (app.serverSpeech && window.MediaRecorder && navigator.mediaDevices?.getUserMedia));
+  return Boolean(SR || (app.serverListen && window.MediaRecorder && navigator.mediaDevices?.getUserMedia));
 }
 
 function onMic() {
@@ -333,16 +337,17 @@ function onMic() {
 
 function startListening() {
   if (app.listening) return;
-  if (app.serverSpeech && window.MediaRecorder && navigator.mediaDevices?.getUserMedia && !app.recordFailed) { startRecording(); return; }
+  if (app.serverListen && window.MediaRecorder && navigator.mediaDevices?.getUserMedia && !app.recordFailed) { startRecording(); return; }
   if (!SR) return;
   const rec = new SR();
   rec.lang = LANGS[app.lang].speech;
   rec.interimResults = true;
-  rec.maxAlternatives = 1;
+  rec.maxAlternatives = 4;
   rec.continuous = false;
   let finalText = '';
   let confidence = 1;
   let failedWith = null;
+  let alts = [];
 
   rec.onresult = (e) => {
     let interim = '';
@@ -351,6 +356,7 @@ function startListening() {
       if (r.isFinal) {
         finalText += r[0].transcript;
         confidence = r[0].confidence;
+        alts = Array.from(r).map((a) => a.transcript.trim());
       } else {
         interim += r[0].transcript;
       }
@@ -376,7 +382,8 @@ function startListening() {
       toggleText(true);
       return;
     }
-    submit(finalText.trim(), confidence);
+    const chosen = pickHeard(finalText.trim(), alts);
+    submit(chosen, chosen === finalText.trim() ? confidence : 1);
   };
   try {
     rec.start();
@@ -392,6 +399,19 @@ function startListening() {
 function stopListening() {
   if (app.recorder) { app.recorder.stopNow(); return; }
   if (app.rec) app.rec.stop();
+}
+
+// When a short answer is expected, prefer the recogniser's guess that is
+// one (ಹೌದು, ಸರಿ, ಬದಲಿಸಿ, "ವಾರ್ಡ್ 14") over a first guess that is not.
+const SHORT = ['yes', 'no', 'ok', 'change', 'remove', 'done', 'add', 'first', 'second', 'back', 'restart'];
+function pickHeard(first, alts) {
+  const st = app.state;
+  if (!first || alts.length < 2 || app.mode !== 'rti' || !st) return first;
+  const expectsShort = ['confirm_heard', 'confirm_place', 'ask_bpl', 'choose_office', 'final'].includes(st.stage) || (st.stage === 'review' && st.reviewMode === 'cmd');
+  if (!expectsShort) return first;
+  const valid = (t) => SHORT.some((c) => isCommand(t, c)) || hasWardWord(t);
+  if (valid(first)) return first;
+  return alts.find(valid) ?? first;
 }
 
 // Stop without submitting what was heard (a button was used instead).
