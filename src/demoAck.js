@@ -45,8 +45,8 @@ export function ackPdf({ gsc = '', name = '', service = 'Income Certificate', ap
       y += 40;
     }
     y += 6;
-    doc.font('kn').fontSize(9.5).fillColor(ink).text('ಪ್ರಮಾಣ ಪತ್ರ ಪಡೆಯುವಾಗ ಕೆಳಗೆ ಸಹಿ ಮಾಡಿ, ಭಾವಚಿತ್ರ ಅಂಟಿಸಿ.', 48, y);
-    doc.font('lat').fontSize(8.5).fillColor('#555').text('When you collect the certificate, sign below and paste your photo.', 48, y + 15);
+    doc.font('kn').fontSize(9.5).fillColor(ink).text('ಪ್ರಮಾಣ ಪತ್ರ ಪಡೆಯುವಾಗ ಕೆಳಗಿನ ಜಾಗಗಳನ್ನು ತುಂಬಿ.', 48, y);
+    doc.font('lat').fontSize(8.5).fillColor('#555').text('When you collect the certificate, complete the boxes below.', 48, y + 15);
 
     y += 52;
     doc.font('kn').fontSize(9.5).fillColor(ink).text('ದಿನಾಂಕ', 48, y, { continued: true }).font('lat').text(' / Date:');

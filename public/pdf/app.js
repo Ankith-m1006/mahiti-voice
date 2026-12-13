@@ -121,6 +121,7 @@ function sayFor(s) {
 
 function go(k) {
   if (!st.spots.length) return;
+  if (k >= st.spots.length) { finish(); return; }
   st.i = Math.max(0, Math.min(st.spots.length - 1, k));
   const s = st.spots[st.i];
   drawSpots();
@@ -263,4 +264,36 @@ if (EN) {
   set('#guideCopy', 'Guide copy (with marks)');
   set('#cleanCopy', 'Copy to submit (clean)');
   document.title = 'Mahiti · PDF Help';
+}
+
+// After the last spot: everything is checked; download the guide copy and
+// go on to the follow-up (the demo application's status, Mahiti Watch).
+function followUrl() {
+  const src = new URLSearchParams(location.search).get('src') ?? '';
+  const q = new URLSearchParams(src.split('?')[1] ?? '');
+  if (!q.get('gsc')) return null;
+  const [d, m, y] = String(q.get('applied') ?? '').split('/').map(Number);
+  const base = d ? new Date(Date.UTC(y, m - 1, d)) : new Date();
+  const later = new Date(base.getTime() + 41 * 86400000).toISOString().slice(0, 10);
+  const out = new URLSearchParams({ gsc: q.get('gsc'), name: q.get('name') ?? '', applied: q.get('applied') ?? '', office: q.get('office') ?? '', today: later });
+  if (location.search.includes('browservoice')) out.set('browservoice', '');
+  return `/demo/status-page.html?${out}`;
+}
+function finish() {
+  $('step').textContent = `${st.spots.length} / ${st.spots.length}`;
+  $('title').textContent = TX('ಎಲ್ಲಾ ಜಾಗಗಳು ಮುಗಿದವು', 'All places checked');
+  $('fill').hidden = true; $('offer').hidden = true;
+  const url = followUrl();
+  const line = TX('ಎಲ್ಲಾ ಜಾಗಗಳನ್ನು ನೋಡಿದ್ದೇವೆ. ಮಾರ್ಗದರ್ಶಿ ಪ್ರತಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.' + (url ? ' ನಂತರ ಅನುಸರಣೆ ಗುಂಡಿ ಒತ್ತಿ: ನಿಮ್ಮ ಅರ್ಜಿ ತಡವಾದರೆ ಮಾಹಿತಿ ನೋಡಿಕೊಳ್ಳುತ್ತದೆ.' : ''),
+    'All places are checked. Download the guide copy.' + (url ? ' Then tap Follow-up: Mahiti keeps watch if your application is late.' : ''));
+  $('say').textContent = line;
+  speak(line);
+  let b = document.getElementById('followBtn');
+  if (url && !b) {
+    b = document.createElement('a');
+    b.id = 'followBtn'; b.className = 'btn primary'; b.href = url;
+    b.style.cssText = 'margin-top:10px;width:100%;min-height:56px;text-decoration:none;background:#16a34a';
+    b.textContent = TX('ಅನುಸರಣೆ · Follow-up (41 ದಿನಗಳ ನಂತರ, DEMO) →', 'Follow-up (41 days later, DEMO) →');
+    $('guideCopy').after(b);
+  }
 }
