@@ -41,11 +41,23 @@ export function recordStat(body) {
   return true;
 }
 
+// Real user tests, read from USER-TESTS.md: one table row per person,
+// starting with the date, with a column saying yes/no for "finished
+// unaided". No file, no claim.
+export function userTests(file = join(rootDir, 'USER-TESTS.md')) {
+  let text;
+  try { text = readFileSync(file, 'utf8'); } catch { return null; }
+  const rows = text.split(/\r?\n/).filter((l) => /^\|\s*\d{4}-\d{2}-\d{2}/.test(l));
+  if (!rows.length) return null;
+  const unaided = rows.filter((l) => /\|\s*(yes|ಹೌದು)\s*\|/i.test(l)).length;
+  return { people: rows.length, unaided };
+}
+
 export function stats() {
   const s = load();
   const sorted = [...s.seconds].sort((a, b) => a - b);
   const median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : null;
-  return { drafts: s.drafts, forms: s.forms, fields: s.fields, langs: s.langs, medianSeconds: median };
+  return { drafts: s.drafts, forms: s.forms, fields: s.fields, langs: s.langs, medianSeconds: median, userTests: userTests() };
 }
 
 export function resetStats() {

@@ -276,6 +276,7 @@
 
   // Counts one filled form for the impact strip. No personal data.
   function ping() {
+    if (navigator.webdriver) return; // automated checks are not real use
     const filled = st.fields.length;
     const body = JSON.stringify({ event: 'form_filled', fields: filled });
     try {

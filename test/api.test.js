@@ -113,3 +113,21 @@ test('with no VerbX key, speech endpoints say "use the browser" and nothing is c
     assert.equal(stt.status, 503);
   });
 });
+
+test('impact counts: only numbers are kept; user tests come from a real file or are absent', async () => {
+  const { userTests } = await import('../src/stats.js');
+  const { writeFileSync, mkdtempSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const { tmpdir } = await import('node:os');
+  assert.equal(userTests('/no/such/USER-TESTS.md'), null);
+  const f = join(mkdtempSync(join(tmpdir(), 'mahiti-')), 'USER-TESTS.md');
+  writeFileSync(f, '| date | who | language | finished unaided | minutes |\n|---|---|---|---|---|\n| 2026-12-13 | P1 | kn | yes | 4 |\n| 2026-12-13 | P2 | kn | no | 7 |\n');
+  assert.deepEqual(userTests(f), { people: 2, unaided: 1 });
+  await withServer(async (base) => {
+    await fetch(`${base}/api/stat`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ event: 'draft_made', lang: 'kn', seconds: 95, name: 'x' }) });
+    const st = await (await fetch(`${base}/api/stats`)).json();
+    assert.ok(st.drafts >= 1);
+    assert.equal(st.langs.kn >= 1, true);
+    assert.ok(!('name' in st));
+  });
+});

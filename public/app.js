@@ -132,12 +132,30 @@ function renderHome() {
   if (!list.length) sub.textContent = ui('noRequestsShort');
   else if (late) sub.append(el('span', { class: 'late-text' }, ui('lateN', { n: late })), ` · ${ui('appealReady')}`);
   else sub.textContent = ui('activeN', { n: list.length });
+  renderImpact();
+}
+
+// Real counts from this server only; hidden until there is something real.
+async function renderImpact() {
+  const box = $('impact');
+  let st;
+  try { st = await (await fetch('/api/stats')).json(); } catch { box.classList.add('hidden'); return; }
+  box.innerHTML = '';
+  const cell = (num, cap) => el('div', { class: 'cell' }, el('span', { class: 'num' }, String(num)), el('span', { class: 'cap' }, cap));
+  const cells = [];
+  if (st.drafts) cells.push(cell(st.drafts, ui('impactDrafts')));
+  if (st.forms) cells.push(cell(st.forms, ui('impactForms')));
+  if (st.medianSeconds) cells.push(cell(st.medianSeconds < 120 ? `${st.medianSeconds}s` : `${Math.round(st.medianSeconds / 60)}m`, ui('impactTime')));
+  if (st.userTests) cells.push(el('div', { class: 'cell tested' }, el('span', { class: 'num' }, String(st.userTests.people)), el('span', { class: 'cap' }, ui('impactTested', { n: st.userTests.unaided }))));
+  box.append(...cells);
+  box.classList.toggle('hidden', !cells.length);
 }
 
 // ---------- conversation -------------------------------------------------
 
 function begin(lang) {
   app.mode = 'rti';
+  app.startedAt = 0;
   app.lang = lang;
   translateStatic();
   $('log').innerHTML = '';
@@ -158,6 +176,7 @@ function submit(text, confidence, { silentUser = false } = {}) {
   if (app.mode === 'guide') { guideSubmit(text); return; }
   if (app.mode === 'requests') { requestsSubmit(text); return; }
   if (!app.state) return;
+  if (text && !app.startedAt) app.startedAt = Date.now();
   if (!silentUser && text) addMsg('user', text);
   const r = handle(app.state, { text, confidence }, { rules: app.rules });
   const prevLang = app.state.lang;
@@ -854,6 +873,9 @@ function onFinal() {
     app.state = { ...app.state, draft: { ...d, id } };
     list.unshift({ id, savedOn: todayISO(), draft: { ...d, id } });
     saveRequests(list.slice(0, 50));
+    // Anonymous count for the impact strip: language and seconds only.
+    const seconds = app.startedAt ? Math.round((Date.now() - app.startedAt) / 1000) : null;
+    if (!navigator.webdriver) fetch('/api/stat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ event: 'draft_made', lang: d.lang, seconds }) }).catch(() => {});
   }
 }
 
