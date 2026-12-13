@@ -115,7 +115,11 @@ export function officeOptions(caseId, place) {
   const c = CASES[caseId] ?? CASES.generic;
   const kind = placeKind(place) ?? 'unknown';
   const list = c.offices[kind] ?? c.offices.unknown;
-  return list.map((k) => (k === 'city_corporation' ? cityOffice(place) : k));
+  return list.map((k) => {
+    if (k === 'city_corporation') return cityOffice(place);
+    if (k === 'water_board') return isBengaluru(place) ? 'bwssb' : cityOffice(place);
+    return k;
+  });
 }
 
 // Values the office templates can use.

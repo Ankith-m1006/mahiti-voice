@@ -182,6 +182,140 @@ export const CASES = {
     },
   },
 
+  streetlight: {
+    keywords: ['streetlight', 'streetlights', 'street light', 'street lights', 'light', 'lights', 'lamp post', 'ಬೀದಿ ದೀಪ', 'ಬೀದಿದೀಪ', 'ಬೀದಿ ದೀಪಗಳು', 'ದೀಪ', 'ಲೈಟ್', 'स्ट्रीट लाइट', 'स्ट्रीटलाइट', 'बत्ती'],
+    topic: { en: 'the streetlights', kn: 'ಬೀದಿ ದೀಪಗಳ', hi: 'स्ट्रीट लाइटों' },
+    subject: {
+      en: 'Records of streetlight installation and maintenance at the place mentioned below',
+      kn: 'ಕೆಳಗೆ ತಿಳಿಸಿದ ಸ್ಥಳದ ಬೀದಿ ದೀಪ ಅಳವಡಿಕೆ ಮತ್ತು ನಿರ್ವಹಣೆಯ ದಾಖಲೆಗಳು',
+      hi: 'नीचे बताई गई जगह पर स्ट्रीट लाइट लगाने और रखरखाव के रिकॉर्ड',
+    },
+    askPlace: 'askPlaceRoad',
+    offices: { urban: ['city_corporation'], rural: ['gram_panchayat'], unknown: ['city_corporation', 'gram_panchayat'] },
+    points: {
+      en: [
+        'A certified copy of the sanctioned estimate and the approval for installing or maintaining streetlights at the place mentioned above, for the period mentioned above.',
+        'Copies of the work orders or maintenance contracts for these streetlights, with the contractor\'s name and the amount.',
+        'Copies of the bills paid to the contractor and the measurement book or maintenance register entries for these lights.',
+        'Copies of the complaints received about non-working streetlights at this place, with the date each was attended to.',
+      ],
+      kn: [
+        'ಮೇಲೆ ತಿಳಿಸಿದ ಸ್ಥಳದಲ್ಲಿ ಮೇಲೆ ತಿಳಿಸಿದ ಅವಧಿಯಲ್ಲಿ ಬೀದಿ ದೀಪ ಅಳವಡಿಕೆ ಅಥವಾ ನಿರ್ವಹಣೆಗೆ ಮಂಜೂರಾದ ಅಂದಾಜು ಪಟ್ಟಿ ಮತ್ತು ಅನುಮೋದನೆಯ ದೃಢೀಕೃತ ಪ್ರತಿ.',
+        'ಈ ಬೀದಿ ದೀಪಗಳ ಕಾರ್ಯಾದೇಶ ಅಥವಾ ನಿರ್ವಹಣಾ ಗುತ್ತಿಗೆಯ ಪ್ರತಿಗಳು, ಗುತ್ತಿಗೆದಾರರ ಹೆಸರು ಮತ್ತು ಮೊತ್ತದೊಂದಿಗೆ.',
+        'ಗುತ್ತಿಗೆದಾರರಿಗೆ ಪಾವತಿಸಿದ ಬಿಲ್ಲುಗಳ ಪ್ರತಿಗಳು ಮತ್ತು ಈ ದೀಪಗಳ ಅಳತೆ ಪುಸ್ತಕ ಅಥವಾ ನಿರ್ವಹಣಾ ವಹಿಯ ನಮೂದುಗಳು.',
+        'ಈ ಸ್ಥಳದಲ್ಲಿ ಕೆಟ್ಟುಹೋದ ಬೀದಿ ದೀಪಗಳ ಬಗ್ಗೆ ಬಂದ ದೂರುಗಳ ಪ್ರತಿಗಳು ಮತ್ತು ಪ್ರತಿಯೊಂದನ್ನು ಸರಿಪಡಿಸಿದ ದಿನಾಂಕ.',
+      ],
+      hi: [
+        'ऊपर बताई गई जगह पर ऊपर बताई गई अवधि में स्ट्रीट लाइट लगाने या रखरखाव के लिए स्वीकृत अनुमान और मंज़ूरी की प्रमाणित प्रति।',
+        'इन स्ट्रीट लाइटों के कार्यादेश या रखरखाव ठेके की प्रतियाँ, ठेकेदार के नाम और राशि के साथ।',
+        'ठेकेदार को भुगतान किए गए बिलों की प्रतियाँ और इन लाइटों की माप पुस्तिका या रखरखाव रजिस्टर की प्रविष्टियाँ।',
+        'इस जगह पर ख़राब स्ट्रीट लाइटों की शिकायतों की प्रतियाँ और हर शिकायत ठीक करने की तारीख।',
+      ],
+    },
+  },
+
+  water_supply: {
+    keywords: ['drinking water', 'water supply', 'water', 'borewell', 'pipeline', 'tap', 'ಕುಡಿಯುವ ನೀರು', 'ನೀರು', 'ನೀರಿನ', 'ನಲ್ಲಿ', 'ಕೊಳವೆ ಬಾವಿ', 'ಬೋರ್‌ವೆಲ್', 'ಬೋರ್ವೆಲ್', 'पानी', 'पेयजल', 'नल', 'बोरवेल'],
+    topic: { en: 'the drinking water supply', kn: 'ಕುಡಿಯುವ ನೀರಿನ ಪೂರೈಕೆಯ', hi: 'पीने के पानी की आपूर्ति' },
+    subject: {
+      en: 'Records of drinking water supply works at the place mentioned below',
+      kn: 'ಕೆಳಗೆ ತಿಳಿಸಿದ ಸ್ಥಳದ ಕುಡಿಯುವ ನೀರು ಪೂರೈಕೆ ಕಾಮಗಾರಿಗಳ ದಾಖಲೆಗಳು',
+      hi: 'नीचे बताई गई जगह पर पेयजल आपूर्ति कार्यों के रिकॉर्ड',
+    },
+    askPlace: 'askPlaceHome',
+    offices: { urban: ['water_board'], rural: ['gram_panchayat'], unknown: ['water_board', 'gram_panchayat'] },
+    points: {
+      en: [
+        'A certified copy of the sanctioned estimate for drinking water works (pipeline, borewell, tank or pump) at the place mentioned above, for the period mentioned above.',
+        'Copies of the work orders for these works, with the contractor\'s name and the amount, and the bills paid.',
+        'A copy of the water supply schedule fixed for this area, and the record of supply days during this period.',
+        'Copies of the water quality test reports for this area during this period.',
+        'Copies of the complaints received about water supply at this place and the action taken report on each.',
+      ],
+      kn: [
+        'ಮೇಲೆ ತಿಳಿಸಿದ ಸ್ಥಳದಲ್ಲಿ ಮೇಲೆ ತಿಳಿಸಿದ ಅವಧಿಯಲ್ಲಿ ಕುಡಿಯುವ ನೀರಿನ ಕಾಮಗಾರಿಗಳಿಗೆ (ಪೈಪ್‌ಲೈನ್, ಕೊಳವೆ ಬಾವಿ, ಟ್ಯಾಂಕ್ ಅಥವಾ ಪಂಪ್) ಮಂಜೂರಾದ ಅಂದಾಜು ಪಟ್ಟಿಯ ದೃಢೀಕೃತ ಪ್ರತಿ.',
+        'ಈ ಕಾಮಗಾರಿಗಳ ಕಾರ್ಯಾದೇಶಗಳ ಪ್ರತಿಗಳು, ಗುತ್ತಿಗೆದಾರರ ಹೆಸರು, ಮೊತ್ತ ಮತ್ತು ಪಾವತಿಸಿದ ಬಿಲ್ಲುಗಳೊಂದಿಗೆ.',
+        'ಈ ಪ್ರದೇಶಕ್ಕೆ ನಿಗದಿಪಡಿಸಿದ ನೀರು ಪೂರೈಕೆ ವೇಳಾಪಟ್ಟಿಯ ಪ್ರತಿ, ಮತ್ತು ಈ ಅವಧಿಯಲ್ಲಿ ನೀರು ಪೂರೈಸಿದ ದಿನಗಳ ದಾಖಲೆ.',
+        'ಈ ಅವಧಿಯಲ್ಲಿ ಈ ಪ್ರದೇಶದ ನೀರಿನ ಗುಣಮಟ್ಟ ಪರೀಕ್ಷಾ ವರದಿಗಳ ಪ್ರತಿಗಳು.',
+        'ಈ ಸ್ಥಳದ ನೀರು ಪೂರೈಕೆ ಬಗ್ಗೆ ಬಂದ ದೂರುಗಳ ಪ್ರತಿಗಳು ಮತ್ತು ಪ್ರತಿಯೊಂದರ ಮೇಲೆ ಕೈಗೊಂಡ ಕ್ರಮದ ವರದಿ.',
+      ],
+      hi: [
+        'ऊपर बताई गई जगह पर ऊपर बताई गई अवधि में पेयजल कार्यों (पाइपलाइन, बोरवेल, टंकी या पंप) के लिए स्वीकृत अनुमान की प्रमाणित प्रति।',
+        'इन कार्यों के कार्यादेशों की प्रतियाँ, ठेकेदार के नाम, राशि और भुगतान किए गए बिलों के साथ।',
+        'इस क्षेत्र के लिए तय जल आपूर्ति समय-सारिणी की प्रति, और इस अवधि में आपूर्ति के दिनों का रिकॉर्ड।',
+        'इस अवधि में इस क्षेत्र की पानी की गुणवत्ता जाँच रिपोर्टों की प्रतियाँ।',
+        'इस जगह की जल आपूर्ति की शिकायतों की प्रतियाँ और हर शिकायत पर की गई कार्रवाई की रिपोर्ट।',
+      ],
+    },
+  },
+
+  garbage: {
+    keywords: ['garbage', 'waste', 'trash', 'solid waste', 'ಕಸ', 'ತ್ಯಾಜ್ಯ', 'ಕಸದ', 'कचरा', 'कूड़ा', 'कूड़े'],
+    topic: { en: 'garbage collection', kn: 'ಕಸ ಸಂಗ್ರಹಣೆಯ', hi: 'कचरा उठाने' },
+    subject: {
+      en: 'Records of garbage collection at the place mentioned below',
+      kn: 'ಕೆಳಗೆ ತಿಳಿಸಿದ ಸ್ಥಳದ ಕಸ ಸಂಗ್ರಹಣೆಯ ದಾಖಲೆಗಳು',
+      hi: 'नीचे बताई गई जगह पर कचरा उठाने के रिकॉर्ड',
+    },
+    askPlace: 'askPlaceRoad',
+    offices: { urban: ['city_corporation'], rural: ['gram_panchayat'], unknown: ['city_corporation', 'gram_panchayat'] },
+    points: {
+      en: [
+        'A copy of the contract or work order for garbage collection at the place mentioned above for the period mentioned above, with the agency\'s name and the amount.',
+        'Month-wise details of the payments made to this agency during this period, with copies of the bills.',
+        'The collection schedule and route fixed for this area, and the number of vehicles and workers assigned to it.',
+        'Copies of the complaints received about garbage at this place and the action taken report on each.',
+      ],
+      kn: [
+        'ಮೇಲೆ ತಿಳಿಸಿದ ಸ್ಥಳದಲ್ಲಿ ಮೇಲೆ ತಿಳಿಸಿದ ಅವಧಿಗೆ ಕಸ ಸಂಗ್ರಹಣೆಯ ಗುತ್ತಿಗೆ ಅಥವಾ ಕಾರ್ಯಾದೇಶದ ಪ್ರತಿ, ಸಂಸ್ಥೆಯ ಹೆಸರು ಮತ್ತು ಮೊತ್ತದೊಂದಿಗೆ.',
+        'ಈ ಅವಧಿಯಲ್ಲಿ ಈ ಸಂಸ್ಥೆಗೆ ಮಾಡಿದ ಪಾವತಿಗಳ ತಿಂಗಳುವಾರು ವಿವರ, ಬಿಲ್ಲುಗಳ ಪ್ರತಿಗಳೊಂದಿಗೆ.',
+        'ಈ ಪ್ರದೇಶಕ್ಕೆ ನಿಗದಿಪಡಿಸಿದ ಕಸ ಸಂಗ್ರಹಣೆಯ ವೇಳಾಪಟ್ಟಿ ಮತ್ತು ಮಾರ್ಗ, ಮತ್ತು ನಿಯೋಜಿಸಿದ ವಾಹನಗಳು ಹಾಗೂ ಕಾರ್ಮಿಕರ ಸಂಖ್ಯೆ.',
+        'ಈ ಸ್ಥಳದ ಕಸದ ಬಗ್ಗೆ ಬಂದ ದೂರುಗಳ ಪ್ರತಿಗಳು ಮತ್ತು ಪ್ರತಿಯೊಂದರ ಮೇಲೆ ಕೈಗೊಂಡ ಕ್ರಮದ ವರದಿ.',
+      ],
+      hi: [
+        'ऊपर बताई गई जगह पर ऊपर बताई गई अवधि के लिए कचरा उठाने के ठेके या कार्यादेश की प्रति, एजेंसी के नाम और राशि के साथ।',
+        'इस अवधि में इस एजेंसी को किए गए भुगतान का महीनेवार विवरण, बिलों की प्रतियों के साथ।',
+        'इस क्षेत्र के लिए तय कचरा उठाने की समय-सारिणी और रास्ता, और लगाए गए वाहनों व कर्मचारियों की संख्या।',
+        'इस जगह के कचरे की शिकायतों की प्रतियाँ और हर शिकायत पर की गई कार्रवाई की रिपोर्ट।',
+      ],
+    },
+  },
+
+  drainage: {
+    keywords: ['drain', 'drains', 'drainage', 'sewage', 'sewer', 'ugd', 'gutter', 'ಚರಂಡಿ', 'ಒಳಚರಂಡಿ', 'ಮೋರಿ', 'ಕೊಳಚೆ', 'नाली', 'सीवर', 'नाला'],
+    topic: { en: 'the drain works', kn: 'ಚರಂಡಿ ಕಾಮಗಾರಿಯ', hi: 'नाली के काम' },
+    subject: {
+      en: 'Records of drain and sewer works at the place mentioned below',
+      kn: 'ಕೆಳಗೆ ತಿಳಿಸಿದ ಸ್ಥಳದ ಚರಂಡಿ ಮತ್ತು ಒಳಚರಂಡಿ ಕಾಮಗಾರಿಗಳ ದಾಖಲೆಗಳು',
+      hi: 'नीचे बताई गई जगह पर नाली और सीवर कार्यों के रिकॉर्ड',
+    },
+    askPlace: 'askPlaceRoad',
+    offices: { urban: ['city_corporation'], rural: ['gram_panchayat'], unknown: ['city_corporation', 'gram_panchayat'] },
+    points: {
+      en: [
+        'A certified copy of the sanctioned estimate and technical sanction for drain or sewer works at the place mentioned above, for the period mentioned above.',
+        'Copies of the work orders for these works, with the contractor\'s name and the amount.',
+        'Copies of the measurement book entries and the bills paid for these works, with the dates of payment.',
+        'A copy of the completion certificate and any quality test reports for these works.',
+        'Copies of the complaints received about blocked or overflowing drains at this place and the action taken on each.',
+      ],
+      kn: [
+        'ಮೇಲೆ ತಿಳಿಸಿದ ಸ್ಥಳದಲ್ಲಿ ಮೇಲೆ ತಿಳಿಸಿದ ಅವಧಿಯಲ್ಲಿ ಚರಂಡಿ ಅಥವಾ ಒಳಚರಂಡಿ ಕಾಮಗಾರಿಗಳಿಗೆ ಮಂಜೂರಾದ ಅಂದಾಜು ಪಟ್ಟಿ ಮತ್ತು ತಾಂತ್ರಿಕ ಮಂಜೂರಾತಿಯ ದೃಢೀಕೃತ ಪ್ರತಿ.',
+        'ಈ ಕಾಮಗಾರಿಗಳ ಕಾರ್ಯಾದೇಶಗಳ ಪ್ರತಿಗಳು, ಗುತ್ತಿಗೆದಾರರ ಹೆಸರು ಮತ್ತು ಮೊತ್ತದೊಂದಿಗೆ.',
+        'ಈ ಕಾಮಗಾರಿಗಳ ಅಳತೆ ಪುಸ್ತಕದ ನಮೂದುಗಳು ಮತ್ತು ಪಾವತಿಸಿದ ಬಿಲ್ಲುಗಳ ಪ್ರತಿಗಳು, ಪಾವತಿ ದಿನಾಂಕಗಳೊಂದಿಗೆ.',
+        'ಈ ಕಾಮಗಾರಿಗಳು ಪೂರ್ಣಗೊಂಡ ಪ್ರಮಾಣಪತ್ರ ಮತ್ತು ಗುಣಮಟ್ಟ ಪರೀಕ್ಷಾ ವರದಿಗಳ ಪ್ರತಿಗಳು.',
+        'ಈ ಸ್ಥಳದಲ್ಲಿ ಕಟ್ಟಿಕೊಂಡ ಅಥವಾ ಉಕ್ಕಿ ಹರಿಯುವ ಚರಂಡಿಗಳ ಬಗ್ಗೆ ಬಂದ ದೂರುಗಳ ಪ್ರತಿಗಳು ಮತ್ತು ಕೈಗೊಂಡ ಕ್ರಮ.',
+      ],
+      hi: [
+        'ऊपर बताई गई जगह पर ऊपर बताई गई अवधि में नाली या सीवर कार्यों के स्वीकृत अनुमान और तकनीकी स्वीकृति की प्रमाणित प्रति।',
+        'इन कार्यों के कार्यादेशों की प्रतियाँ, ठेकेदार के नाम और राशि के साथ।',
+        'इन कार्यों की माप पुस्तिका की प्रविष्टियाँ और भुगतान किए गए बिलों की प्रतियाँ, भुगतान की तारीखों के साथ।',
+        'इन कार्यों के पूरा होने का प्रमाणपत्र और गुणवत्ता जाँच रिपोर्टों की प्रतियाँ।',
+        'इस जगह पर जाम या उफनती नालियों की शिकायतों की प्रतियाँ और की गई कार्रवाई।',
+      ],
+    },
+  },
+
   generic: {
     keywords: [],
     topic: { en: '', kn: '', hi: '' },
@@ -240,6 +374,16 @@ export const OFFICES = {
       hi: 'लोक सूचना अधिकारी, कार्यपालक अभियंता का कार्यालय, {place} क्षेत्र का नगर निगम / नगर परिषद / नगर पंचायत',
     },
     short: { en: 'the city corporation or municipal council', kn: 'ನಗರ ಪಾಲಿಕೆ / ನಗರಸಭೆ / ಪುರಸಭೆ', hi: 'नगर निगम या नगर परिषद' },
+  },
+  // Drinking water: BWSSB in Bengaluru, the town's body elsewhere.
+  bwssb: {
+    fact: 'auth_bwssb',
+    name: {
+      en: 'The Public Information Officer, Office of the Executive Engineer (Maintenance), Bangalore Water Supply and Sewerage Board (BWSSB), division covering {place}',
+      kn: 'ಸಾರ್ವಜನಿಕ ಮಾಹಿತಿ ಅಧಿಕಾರಿ, ಕಾರ್ಯಪಾಲಕ ಎಂಜಿನಿಯರ್ (ನಿರ್ವಹಣೆ) ಅವರ ಕಚೇರಿ, ಬೆಂಗಳೂರು ಜಲಮಂಡಳಿ, {place} ವ್ಯಾಪ್ತಿಯ ವಿಭಾಗ',
+      hi: 'लोक सूचना अधिकारी, कार्यपालक अभियंता (रखरखाव) का कार्यालय, बेंगलुरु जल आपूर्ति और सीवरेज बोर्ड, {place} क्षेत्र का डिवीज़न',
+    },
+    short: { en: 'BWSSB (Bengaluru water board)', kn: 'ಬೆಂಗಳೂರು ಜಲಮಂಡಳಿ', hi: 'बेंगलुरु जल बोर्ड' },
   },
   gram_panchayat: {
     fact: 'auth_gram_panchayat_pio',

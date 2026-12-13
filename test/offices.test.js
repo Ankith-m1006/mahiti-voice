@@ -34,3 +34,21 @@ test('a village road goes to the gram panchayat', () => {
   assert.deepEqual(officeOptions('road_repair', 'Hosahalli village, Magadi taluk'), ['gram_panchayat']);
   assert.equal(draft('Hosahalli village, Magadi taluk').officeKey, 'gram_panchayat');
 });
+
+test('four new cases: streetlight, water, garbage, drainage, with the right office', () => {
+  const mk = (question, place) => buildDraft({ ...base, question, place, lang: 'kn' }, rules);
+  const cases = [
+    ['ನಮ್ಮ ಬೀದಿ ದೀಪ ಮೂರು ತಿಂಗಳಿಂದ ಉರಿಯುತ್ತಿಲ್ಲ', 'streetlight'],
+    ['ಕುಡಿಯುವ ನೀರು ಬರುತ್ತಿಲ್ಲ', 'water_supply'],
+    ['ಕಸ ತೆಗೆಯುತ್ತಿಲ್ಲ', 'garbage'],
+    ['ಚರಂಡಿ ಕಟ್ಟಿಕೊಂಡಿದೆ', 'drainage'],
+    ['Our street lights are not working', 'streetlight'],
+    ['कचरा नहीं उठाया जाता', 'garbage'],
+  ];
+  for (const [q, id] of cases) assert.equal(mk(q, 'Ward 5, Mysuru').caseId, id, q);
+  assert.equal(mk('ಕುಡಿಯುವ ನೀರು ಬರುತ್ತಿಲ್ಲ', 'Ward 112, Jayanagar, Bengaluru').officeKey, 'bwssb');
+  assert.equal(mk('ಕುಡಿಯುವ ನೀರು ಬರುತ್ತಿಲ್ಲ', 'Ward 5, Mysuru').officeKey, 'town_corporation');
+  assert.equal(mk('ಕುಡಿಯುವ ನೀರು ಬರುತ್ತಿಲ್ಲ', 'Hosahalli village, Gubbi taluk').officeKey, 'gram_panchayat');
+  assert.equal(mk('ಚರಂಡಿ ಕಟ್ಟಿಕೊಂಡಿದೆ', 'Ward 5, Mysuru').points.length, 5);
+  assert.match(mk('ಚರಂಡಿ ಕಟ್ಟಿಕೊಂಡಿದೆ', 'Ward 5, Mysuru').points[2].text.en, /measurement book/);
+});

@@ -60,6 +60,14 @@
       "source_url": "https://righttoinformation.wiki/rules/karnataka",
       "verified": false,
       "note": "Research doc 12 Dec 2026, table 2.2 (secondary). Which section of each body acts as PIO is not confirmed on an official page; the app tells the user to confirm the PIO on the office notice board."
+    },
+    "auth_bwssb": {
+      "value": "The Public Information Officer, Office of the Executive Engineer (Maintenance), <division>, Bangalore Water Supply and Sewerage Board",
+      "text_en": "In Bengaluru, drinking water supply and sewerage are run by the Bangalore Water Supply and Sewerage Board (BWSSB), not the city corporations; write to the PIO of the BWSSB division that covers the area.",
+      "law": "RTI Act 2005, Section 5(1); BWSSB Act 1964",
+      "source_url": "https://bwssb.karnataka.gov.in/",
+      "verified": false,
+      "note": "Research doc 12 Dec 2026, table 2.2 lists BWSSB for Bengaluru water and sewerage. The division-level PIO designation was not confirmed on an official page."
     }
   }
 }
