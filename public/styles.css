@@ -249,7 +249,7 @@ body.final #screen-talk { padding-bottom: 200px; }
 /* ---------- dock ---------- */
 .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: 10px 22px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 70%, rgba(245,243,238,0)); }
 .dock-row { max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-body:not(.final):not([data-screen="guide"]) #dockMic { visibility: hidden; }
+body:not(.final):not([data-screen="guide"]):not([data-screen="requests"]) #dockMic { visibility: hidden; }
 .ghost { background: none; border: 0; color: var(--muted); font: 600 .82rem var(--body); min-height: 44px; padding: 0 4px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(20,20,20,.15); }
 .text-row { max-width: 560px; margin: 8px auto 0; display: flex; gap: 8px; }
 .text-row input { flex: 1; min-width: 0; font: 1rem var(--body); padding: 12px 14px; border-radius: 14px; border: 0; background: #fff; box-shadow: var(--hair-2); }

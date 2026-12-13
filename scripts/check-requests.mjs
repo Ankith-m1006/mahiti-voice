@@ -1,0 +1,20 @@
+// Rehearsal check in real Chrome: node scripts/check-requests.mjs <screenshot dir>  (server on :3000)
+import { chromium } from 'playwright-core';
+const out = process.argv[2];
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const errors = [];
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+page.on('pageerror', (e) => errors.push(String(e)));
+await page.goto('http://localhost:3000/?seed=demo');
+await page.waitForTimeout(600);
+await page.screenshot({ path: `${out}/req-home.png` });
+await page.evaluate(() => window.mahiti.openRequests());
+await page.waitForTimeout(300);
+await page.screenshot({ path: `${out}/req-list.png` });
+await page.evaluate(() => window.mahiti.submit('ಮೇಲ್ಮನವಿ', 1));
+await page.waitForTimeout(600);
+await page.screenshot({ path: `${out}/req-appeal.png`, fullPage: true });
+console.log(await page.evaluate(() => [document.querySelector('.req .state')?.textContent, document.querySelector('#appealView .done')?.textContent, document.querySelector('#appealView .kv')?.textContent]));
+console.log('errors:', errors.length ? errors : 'none');
+await browser.close();

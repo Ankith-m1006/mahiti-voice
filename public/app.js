@@ -9,6 +9,8 @@ import {
 } from './shared/drafter.js';
 import { wardNumber } from './shared/lexicon.js';
 import { guideStart, guideHandle, factText, docsOf } from './shared/guide.js';
+import { track, parseFiledOn, wantsAppeal, paperOrOnline, icsFor } from './shared/tracker.js';
+import { buildDraft, addDays } from './shared/drafter.js';
 
 const $ = (id) => document.getElementById(id);
 const ui = (key, vars) => t(UI, key, app.lang, vars);
@@ -72,17 +74,19 @@ async function boot() {
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
   translateStatic();
   renderHome();
+  if (new URLSearchParams(location.search).get('seed') === 'demo') seedDemo();
 }
 
 function show(name) {
   for (const s of document.querySelectorAll('.screen')) s.classList.toggle('active', s.id === `screen-${name}`);
-  $('dock').classList.toggle('hidden', name !== 'talk' && name !== 'guide');
+  $('dock').classList.toggle('hidden', !['talk', 'guide', 'requests'].includes(name));
   document.body.dataset.screen = name;
   if (name !== 'talk') { abortListening(); stopSpeaking(); }
   window.scrollTo({ top: 0 });
 }
 
 function openRequests() {
+  app.mode = 'requests';
   renderRequests();
   show('requests');
 }
@@ -121,7 +125,7 @@ function setLang(next) {
 function renderHome() {
   const list = loadRequests();
   const today = todayISO();
-  const late = list.filter((x) => x.draft.dueDate && daysBetween(today, dueOf(x)) < 0).length;
+  const late = list.filter((x) => track(x, today).late).length;
   $('lateDot').classList.toggle('hidden', !late);
   const sub = $('reqTileSub');
   sub.innerHTML = '';
@@ -152,6 +156,7 @@ function begin(lang) {
 
 function submit(text, confidence, { silentUser = false } = {}) {
   if (app.mode === 'guide') { guideSubmit(text); return; }
+  if (app.mode === 'requests') { requestsSubmit(text); return; }
   if (!app.state) return;
   if (!silentUser && text) addMsg('user', text);
   const r = handle(app.state, { text, confidence }, { rules: app.rules });
@@ -682,6 +687,7 @@ function renderReady(box) {
 // A short title: "ವಾರ್ಡ್ 14 ರಸ್ತೆ ದುರಸ್ತಿಯ ದಾಖಲೆಗಳು" rather than the formal subject.
 function titleOf(d, l) {
   if (d.caseId === 'road_repair') return t(UI, 'roadRecords', l, { place: d.place.split(',')[0] });
+  if (UI[`title_${d.caseId}`]) return t(UI, `title_${d.caseId}`, l);
   return d.subject[l] ?? d.subject.en;
 }
 
@@ -840,14 +846,6 @@ function saveRequests(list) {
   try { localStorage.setItem(STORE, JSON.stringify(list)); } catch { /* private mode: list stays in memory only */ }
 }
 
-// Reply due counts from the day it was filed (or saved, until row 8 asks).
-function dueOf(item) {
-  const filed = item.filedOn ?? item.savedOn;
-  const days = item.draft.replyDays ?? 30;
-  const [y, m, dd] = filed.split('-').map(Number);
-  return new Date(Date.UTC(y, m - 1, dd + days)).toISOString().slice(0, 10);
-}
-
 function onFinal() {
   const d = app.state.draft;
   const list = loadRequests();
@@ -877,6 +875,30 @@ function dayRing(left, total) {
     el('span', { style: late ? 'color: var(--late)' : '' }, late ? `+${-left}` : String(left)));
 }
 
+function setItem(id, patch) {
+  const list = loadRequests();
+  const item = list.find((x) => x.id === id);
+  if (!item) return null;
+  Object.assign(item, patch);
+  saveRequests(list);
+  return item;
+}
+
+function downloadIcs(item) {
+  const d = item.draft;
+  const l = d.lang;
+  const ics = icsFor(item, `RTI · ${titleOf(d, l)}`, {
+    soon: t(UI, 'remSoon', l), soonBody: t(UI, 'remSoonBody', l),
+    late: t(UI, 'remLate', l), lateBody: t(UI, 'remLateBody', l),
+  });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = `mahiti-rti-reminders-${item.id}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+
 function renderRequests() {
   const box = $('requestList');
   box.innerHTML = '';
@@ -888,23 +910,97 @@ function renderRequests() {
     const d = item.draft;
     const l = d.lang;
     const total = d.replyDays ?? 30;
-    const left = d.dueDate ? daysBetween(today, dueOf(item)) : null;
-    const late = left !== null && left < 0;
-    const filed = item.filedOn ?? item.savedOn;
+    const tk = track(item, today);
+    const office = officeShort(d.officeKey, l, { place: d.place, office: d.office[l] });
+    const chip = (label, onclick) => el('button', { type: 'button', class: 'chip', onclick }, label);
+    const filedRow = tk.filedKnown
+      ? ''
+      : el('div', { class: 'acts' },
+        el('span', { class: 'meta', style: 'width:100%' }, ui('askFiled')),
+        chip(ui('today'), () => { setItem(item.id, { filedOn: today }); renderRequests(); renderHome(); }),
+        chip(ui('yesterday'), () => { setItem(item.id, { filedOn: addDays(today, -1) }); renderRequests(); renderHome(); }),
+        el('input', { type: 'date', max: today, class: 'chip', 'aria-label': ui('askFiled'), onchange: (e) => { if (e.target.value) { setItem(item.id, { filedOn: e.target.value }); renderRequests(); renderHome(); } } }));
+    const modeRow = tk.filedKnown && !item.mode
+      ? el('div', { class: 'acts' },
+        el('span', { class: 'meta', style: 'width:100%' }, ui('askMode')),
+        chip(ui('modeOnline'), () => { setItem(item.id, { mode: 'online' }); renderRequests(); }),
+        chip(ui('modePaper'), () => { setItem(item.id, { mode: 'paper' }); renderRequests(); }))
+      : '';
+    const regRow = tk.registrationDue
+      ? el('div', { class: `note ${tk.registrationLate ? 'unverified' : 'plain'}`, style: 'margin-top:8px' },
+        item.regNo ? `${ui('regNo')}: ${item.regNo}` : ui(tk.registrationLate ? 'regLate' : 'regDue', { date: formatDate(tk.registrationDue, app.lang) }),
+        item.regNo ? '' : el('form', { class: 'text-row', style: 'margin-top:8px', onsubmit: (e) => { e.preventDefault(); const v = e.target.querySelector('input').value.trim(); if (v) { setItem(item.id, { regNo: v.slice(0, 40) }); renderRequests(); } } },
+          el('input', { type: 'text', placeholder: ui('regNo'), 'aria-label': ui('regNo') }),
+          el('button', { type: 'submit', class: 'btn primary small' }, ui('save'))))
+      : '';
     box.append(el('div', { class: 'req' },
-      left === null ? '' : dayRing(left, total),
+      dayRing(tk.left, total),
       el('div', { class: 'info' },
         el('span', { class: 'title' }, titleOf(d, l)),
-        el('span', { class: 'meta' }, `${ui(item.filedOn ? 'filedOnShort' : 'savedOnShort')} ${formatDate(filed, app.lang)} · ${officeShort(d.officeKey, l, { place: d.place, office: d.office[l] })}`),
-        left === null ? '' : el('span', { class: `state${late ? ' late' : ''}` }, late ? ui('lateNoReply', { n: -left }) : ui('daysLeft', { n: left })),
+        el('span', { class: 'meta' }, `${ui(tk.filedKnown ? 'filedOnShort' : 'savedOnShort')} ${formatDate(tk.filed, app.lang)} · ${office}${item.mode ? ` · ${ui(item.mode === 'paper' ? 'modePaper' : 'modeOnline')}` : ''}`),
+        el('span', { class: `state${tk.late ? ' late' : ''}` }, tk.late ? ui('lateNoReply', { n: -tk.left }) : ui('daysLeft', { n: tk.left })),
+        filedRow, modeRow, regRow,
         el('div', { class: 'acts' },
-          el('button', { type: 'button', class: late ? 'btn primary small' : 'btn', onclick: () => showAppeal(item) }, ui(late ? 'appealNow' : 'noReply')),
+          el('button', { type: 'button', class: tk.late ? 'btn primary small' : 'btn', onclick: () => showAppeal(item) }, ui(tk.late ? 'appealNow' : 'noReply')),
+          el('button', { type: 'button', class: 'btn', onclick: () => downloadIcs(item) }, ui('reminder')),
           el('button', { type: 'button', class: 'btn', onclick: () => downloadPdf('/api/pdf', { draft: d }, `RTI-${d.createdOn}.pdf`) }, 'PDF'),
           el('button', { type: 'button', class: 'btn danger', onclick: () => { saveRequests(loadRequests().filter((x) => x.id !== item.id)); renderRequests(); renderHome(); } }, ui('deleteReq'))))));
   }
 }
 
-function showAppeal(item) {
+// Voice on My requests: "ಮೇಲ್ಮನವಿ" opens the appeal for the most overdue
+// request; "ನಿನ್ನೆ ಸಲ್ಲಿಸಿದೆ" / "ಕಚೇರಿಗೆ ಕೊಟ್ಟೆ" fill in the newest one.
+function requestsSubmit(text) {
+  const list = loadRequests();
+  const today = todayISO();
+  if (!text) return;
+  $('heard').textContent = '';
+  if (!list.length) { speak([ui('noRequests')]); return; }
+  if (wantsAppeal(text)) {
+    const ranked = [...list].sort((a, b) => track(a, today).left - track(b, today).left);
+    const item = ranked[0];
+    showAppeal(item, text);
+    const l = item.draft.lang;
+    const appeal = buildAppeal(item.draft, item.filedOn ?? item.savedOn);
+    const prev = app.lang; app.lang = l;
+    speak([t(UI, 'appealReadyTitle', l), t(SAY, 'appealIntro', l, { date: appeal.appealBy ? formatDate(appeal.appealBy, l) : '-' })]);
+    app.lang = prev;
+    return;
+  }
+  const target = list.find((x) => !x.filedOn) ?? list.find((x) => !x.mode) ?? list[0];
+  const date = parseFiledOn(text, today);
+  const mode = paperOrOnline(text);
+  if (!date && !mode) { speak([ui('reqHelp')]); return; }
+  const patch = {};
+  if (date) patch.filedOn = date;
+  if (mode) patch.mode = mode;
+  const item = setItem(target.id, patch);
+  renderRequests();
+  renderHome();
+  const tk = track(item, today);
+  const lines = [ui('filedSaved', { date: formatDate(tk.filed, app.lang) })];
+  if (!item.mode) lines.push(ui('askMode'));
+  else if (tk.registrationDue && !item.regNo) lines.push(ui('regDue', { date: formatDate(tk.registrationDue, app.lang) }));
+  speak(lines);
+}
+
+// The demo starts from a clean list with one overdue widow pension request,
+// filed on paper 40 days ago. Open the app with ?seed=demo.
+function seedDemo() {
+  if (!app.rules) return;
+  const today = todayISO();
+  const filed = addDays(today, -40);
+  const draft = buildDraft({
+    lang: 'kn', question: 'ನನ್ನ ವಿಧವಾ ಪಿಂಚಣಿ ಮೂರು ತಿಂಗಳಿಂದ ನಿಂತಿದೆ', place: 'ಹೊಸಹಳ್ಳಿ ಗ್ರಾಮ, ಗುಬ್ಬಿ ತಾಲ್ಲೂಕು',
+    period: 'ಆಗಸ್ಟ್ 2026 ರಿಂದ', name: 'ಸಿದ್ದಮ್ಮ', address: 'ಹೊಸಹಳ್ಳಿ, ಗುಬ್ಬಿ ತಾಲ್ಲೂಕು, ತುಮಕೂರು', bpl: true, today: filed,
+  }, app.rules);
+  const id = `demo-${Date.now()}`;
+  saveRequests([{ id, savedOn: filed, filedOn: filed, mode: 'paper', regNo: 'RTI/TMK/2026/0412', draft: { ...draft, id } }]);
+  history.replaceState(null, '', location.pathname);
+  renderHome();
+}
+
+function showAppeal(item, said) {
   const d = item.draft;
   const l = d.lang;
   const filed = item.filedOn ?? item.savedOn;
@@ -920,7 +1016,7 @@ function showAppeal(item) {
     el('div', { class: 'who' },
       el('div', { class: 'mini-wrap' }, el('div', { class: 'orb' })),
       el('div', {},
-        el('div', { class: 'said' }, `${ui('you')} · “${t(UI, 'appealWord', l)}”`),
+        el('div', { class: 'said' }, `${ui('you')} · “${said ?? t(UI, 'appealWord', l)}”`),
         el('div', { class: 'done' }, t(UI, 'appealReadyTitle', l)))),
     el('div', { class: 'kv' },
       el('span', { class: 'k' }, t(UI, 'to', l)), el('span', {}, toWho),
@@ -936,6 +1032,6 @@ function showAppeal(item) {
 }
 
 // For tests, demos and the console.
-window.mahiti = { app, submit, begin, openRequests, showAppeal, loadRequests, saveRequests, renderHome, promptFor: () => promptFor(app.state) };
+window.mahiti = { app, submit, begin, openRequests, seedDemo, openGuide, showAppeal, loadRequests, saveRequests, renderHome, promptFor: () => promptFor(app.state) };
 
 boot();
