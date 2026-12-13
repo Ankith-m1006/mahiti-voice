@@ -189,11 +189,18 @@ function submit(text, confidence, { silentUser = false } = {}) {
   if (app.earsChoice) {
     const n = pickNumber(text);
     const pickedText = n && app.earsChoice[n - 1] ? app.earsChoice[n - 1] : (app.earsChoice.includes(text) ? text : null);
-    if (!pickedText) { reply([t(SAY, 'pickOneOrTwo', app.lang)]); return; }
-    app.earsChoice = null;
-    renderChoices();
-    text = pickedText;
-    silentUser = false;
+    if (!pickedText) {
+      if (!String(text ?? '').trim()) { reply([t(SAY, 'pickOneOrTwo', app.lang)]); return; }
+      // Not "one" or "two": the person answered again, so use that answer.
+      app.earsChoice = null;
+      renderChoices();
+    }
+    if (pickedText) {
+      app.earsChoice = null;
+      renderChoices();
+      text = pickedText;
+      silentUser = false;
+    }
   }
   if (text && !app.startedAt) app.startedAt = Date.now();
   if (!silentUser && text) addMsg('user', text);
@@ -273,6 +280,7 @@ function addMsg(kind, text) {
   div.className = `msg ${kind}`;
   div.textContent = text;
   $('log').appendChild(div);
+  if (window.matchMedia?.('(min-width: 900px)').matches) { $('history').open = true; $('log').scrollTop = $('log').scrollHeight; }
   if (kind === 'user') { app.lastHeard = text; $('heard').textContent = `${ui('you')} · “${text}”`; }
   return div;
 }

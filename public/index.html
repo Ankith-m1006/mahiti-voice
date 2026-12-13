@@ -70,11 +70,13 @@
         <p class="heard" id="heard"></p>
         <p class="reply" id="caption" aria-live="polite"></p>
       </div>
-      <article class="draft hidden" id="draft" aria-label="Draft application"></article>
-      <details class="history">
-        <summary data-ui="conversation">Conversation</summary>
-        <div class="log" id="log"></div>
-      </details>
+      <div class="talk-side">
+        <details class="history" id="history">
+          <summary data-ui="conversation">Conversation</summary>
+          <div class="log" id="log"></div>
+        </details>
+        <article class="draft hidden" id="draft" aria-label="Draft application"></article>
+      </div>
     </section>
 
     <!-- How do I apply -->
