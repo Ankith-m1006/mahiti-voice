@@ -18,7 +18,7 @@
       file: 'ಈ ಫೈಲ್ ಅನ್ನು ನೀವೇ ಲಗತ್ತಿಸಿ.', done: 'ಎಲ್ಲಾ ತುಂಬಿದೆ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ, ಸಲ್ಲಿಸುವ ಬಟನ್ ನೀವೇ ಒತ್ತಿ.', stopped: 'ನಿಲ್ಲಿಸಿದೆ.', none: 'ಈ ಪುಟದಲ್ಲಿ ತುಂಬಬೇಕಾದ ಜಾಗ ಸಿಗಲಿಲ್ಲ.',
       ok: 'ಸರಿ · ಮುಂದೆ', redo: 'ಬದಲಿಸಿ', skip: 'ಬಿಡಿ', stop: 'ನಿಲ್ಲಿಸಿ', type: 'ಟೈಪ್ ಮಾಡಿ…', send: 'ಕಳುಹಿಸಿ',
       foot: 'Skips captcha and OTP · never submits', badgeFilled: '✓ filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
-      forget: 'ನನ್ನ ಮಾಹಿತಿ ಮರೆತುಬಿಡಿ', reading: 'ಈ ಪುಟವನ್ನು ಓದುತ್ತಿದ್ದೇನೆ…',
+      forget: 'ನನ್ನ ಮಾಹಿತಿ ಮರೆತುಬಿಡಿ', openPdf: 'PDF ಅನ್ನು ಮಾಹಿತಿಯಲ್ಲಿ ತೆರೆಯಿರಿ', reading: 'ಈ ಪುಟವನ್ನು ಓದುತ್ತಿದ್ದೇನೆ…',
       portalIs: 'ಇದು {name}.', nSchemes: 'ಇಲ್ಲಿ {n} ಯೋಜನೆಗಳಿವೆ.', schemeLine: '{name}. ಕೊನೆಯ ದಿನಾಂಕ {date}.', schemeNoDate: '{name}.',
       askCheck: 'ನಿಮಗೆ ಯಾವುದು ಸಿಗಬಹುದು ಎಂದು ನೋಡೋಣವೇ? ಕೆಲವು ಸಣ್ಣ ಪ್ರಶ್ನೆ ಕೇಳುತ್ತೇನೆ.', checkBtn: 'ಅರ್ಹತೆ ನೋಡಿ', fillBtn: 'ಅರ್ಜಿ ತುಂಬಿಸಿ',
       qCategory: 'ನಿಮ್ಮ ವರ್ಗ ಯಾವುದು? ಎಸ್‌ಸಿ, ಎಸ್‌ಟಿ, ಒಬಿಸಿ, ಅಥವಾ ಸಾಮಾನ್ಯ?', qLevel: 'ಯಾವ ತರಗತಿ ಅಥವಾ ಕೋರ್ಸ್?', qGender: 'ನೀವು ಮಹಿಳೆಯೇ ಪುರುಷರೇ?', qTax: 'ನಿಮ್ಮ ಕುಟುಂಬದಲ್ಲಿ ಯಾರಾದರೂ ಆದಾಯ ತೆರಿಗೆ ಕಟ್ಟುತ್ತಾರೆಯೇ?', woman: 'ಮಹಿಳೆ', man: 'ಪುರುಷ', yesPay: 'ಹೌದು, ಕಟ್ಟುತ್ತಾರೆ', noPay: 'ಇಲ್ಲ', neither: 'ಯಾವುದೂ ಇಲ್ಲ', qIncome: 'ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ ಎಷ್ಟು? ಉದಾಹರಣೆಗೆ, ಎರಡು ಲಕ್ಷ.',
@@ -44,7 +44,7 @@
       file: 'Please attach this file yourself.', done: 'All filled. Please check and press Submit yourself.', stopped: 'Stopped.', none: 'I found no fields to fill on this page.',
       ok: 'OK · next', redo: 'Change', skip: 'Skip', stop: 'Stop', type: 'Type…', send: 'Send',
       foot: 'Skips captcha and OTP · never submits', badgeFilled: '✓ filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
-      forget: 'Forget my answers', reading: 'Reading this page…',
+      forget: 'Forget my answers', openPdf: 'Open PDF in Mahiti', reading: 'Reading this page…',
       portalIs: 'This is {name}.', nSchemes: 'It lists {n} schemes.', schemeLine: '{name}. Last date {date}.', schemeNoDate: '{name}.',
       askCheck: 'Shall we see which ones may suit you? A few quick questions.', checkBtn: 'Check eligibility', fillBtn: 'Fill the form',
       qCategory: 'Your category: SC, ST, OBC or General?', qLevel: 'Which class or course?', qGender: 'Are you a woman or a man?', qTax: 'Does anyone in your family pay income tax?', woman: 'Woman', man: 'Man', yesPay: 'Yes, someone pays', noPay: 'No', neither: 'Neither', qIncome: 'Annual family income? For example, two lakh.',
@@ -158,7 +158,7 @@
       <button class="go" data-cmd="next">${T[lang].ok}</button><button data-cmd="redo">${T[lang].redo}</button>
       <button data-cmd="skip">${T[lang].skip}</button><button data-cmd="stop">${T[lang].stop}</button>
     </div>
-    <p class="foot">${T[lang].foot} · <button class="forget" id="forget" type="button">${T[lang].forget}</button></p>
+    <p class="foot">${T[lang].foot} · <button class="forget" id="forget" type="button">${T[lang].forget}</button> · <button class="forget" id="openPdf" type="button">${T[lang].openPdf}</button></p>
   </section>`;
   const $ = (s) => root.querySelector(s);
   const panel = $('.panel');
@@ -970,6 +970,13 @@
 
   // ---------- wiring ----------
   $('.fab').addEventListener('click', start);
+  // PDF Help opens in Mahiti's own viewer (never inside Chrome's). If the
+  // page links to a PDF, that one is opened; otherwise the file picker.
+  $('#openPdf').addEventListener('click', () => {
+    const viewer = inExtension ? `${SERVER}/pdf/` : '/pdf/';
+    const link = /\.pdf(\?|#|$)/i.test(location.href) ? location.href : [...document.querySelectorAll('a[href]')].map((a) => a.href).find((h) => /\.pdf(\?|#|$)/i.test(h));
+    window.open(link ? `${viewer}?src=${encodeURIComponent(link)}` : viewer, '_blank', 'noopener');
+  });
   $('#forget').addEventListener('click', async () => { await forgetProfile(); $('#say').textContent = T[lang].forgotten; speak(tr('forgotten')); });
   $('.close').addEventListener('click', () => { stop(); wakeAudio(false); panel.classList.add('hidden'); $('.fab').classList.remove('hidden'); });
   $('#talk').addEventListener('click', () => { if (!st.running) { start(); return; } if (panel.classList.contains('listening')) { stopListening(); panel.classList.remove('listening'); $('#talkLabel').textContent = T[lang].speak; return; } stopVoice(); panel.classList.remove('speaking'); listen(); });

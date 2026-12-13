@@ -284,6 +284,40 @@ const shot = (p, name) => p.screenshot({ path: `${out}/e2e-${name}.png` });
   await p.close();
 }
 
+// I. PDF Help: spots found and explained, saved name offered, two copies built.
+{
+  const p = await page(`${BASE}/pdf/?browservoice`, 1280);
+  await p.evaluate(() => localStorage.setItem('mahiti.profile.v1', JSON.stringify({ consent: true, values: { name: 'Siddamma', district: 'Tumakuru' } })));
+  await p.reload();
+  await p.waitForFunction(() => window.mahitiPdf);
+  await p.click('#sampleForm');
+  await p.waitForFunction(() => window.mahitiPdf.st.spots.length > 0, null, { timeout: 20000 });
+  const kinds = await p.evaluate(() => window.mahitiPdf.st.spots.map((s) => s.kind));
+  ok(kinds.length === 11 && ['signature', 'photo', 'thumb', 'date', 'place'].every((k) => kinds.includes(k)), `I sample form: ${kinds.length} spots incl. signature, photo, thumb, date, place`);
+  const nameIdx = await p.evaluate(() => window.mahitiPdf.st.spots.findIndex((s) => s.fieldName === 'applicant_name'));
+  await p.evaluate((k) => window.mahitiPdf.go(k), nameIdx);
+  await p.waitForTimeout(200);
+  ok(await p.isVisible('#offer') && (await p.textContent('#say')).includes('Siddamma'), 'I saved name offered for the name field');
+  await p.click('#yes');
+  const sigIdx = await p.evaluate(() => window.mahitiPdf.st.spots.findIndex((s) => s.kind === 'signature'));
+  await p.evaluate((k) => window.mahitiPdf.go(k), sigIdx);
+  await p.waitForTimeout(200);
+  ok(/ಸಹಿ/.test(await p.textContent('#say')) && !(await p.isVisible('#fill')), 'I signature spot explained, nothing to type there');
+  await p.screenshot({ path: `${out}/e2e-I1-pdf.png` });
+  const got = await p.evaluate(async () => {
+    const clean = await window.mahitiPdf.build(false);
+    const guide = await window.mahitiPdf.build(true);
+    const doc = await window.PDFLib.PDFDocument.load(clean);
+    return { name: doc.getForm().getTextField('applicant_name').getText(), clean: clean.length, guide: guide.length };
+  });
+  ok(got.name === 'Siddamma' && got.guide > got.clean, `I clean copy has the name; guide copy carries the stamps (${JSON.stringify(got)})`);
+  await p.click('#myRti');
+  await p.waitForFunction(() => window.mahitiPdf.st.spots.some((s) => s.kind === 'signature'), null, { timeout: 20000 });
+  ok(true, 'I Mahiti RTI PDF opens with its signature spot');
+  ok(p.errors.length === 0, `I no console errors ${p.errors.join(' | ')}`);
+  await p.close();
+}
+
 await browser.close();
 console.log(fails.length ? `\n${fails.length} FAILED` : '\nALL PASSED');
 process.exit(fails.length ? 1 : 0);

@@ -1,0 +1,17 @@
+{
+  "name": "Mahiti PDF Help",
+  "short_name": "Mahiti PDF",
+  "description": "Every box on a government form explained in Kannada, before you sign. Mahiti never signs for you.",
+  "start_url": "/pdf/",
+  "scope": "/pdf/",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "icons": [
+    { "src": "/pdf/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/pdf/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "file_handlers": [
+    { "action": "/pdf/", "accept": { "application/pdf": [".pdf"] }, "launch_type": "single-client" }
+  ]
+}
