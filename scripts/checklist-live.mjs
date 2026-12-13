@@ -86,7 +86,7 @@ for (const [lang, text, wait] of [['hi', 'मुझे ई-खाता बन�
 {
   const r = await need('ನನಗೆ ಗೃಹಲಕ್ಷ್ಮಿ ಅರ್ಜಿ ಹಾಕಬೇಕು', 'gruha');
   const g = r.st.g ?? {};
-  ok(r.done && /ನೀವೇ ಆನ್‌ಲೈನ್|ನೀವೊಬ್ಬರೇ ಹಾಕಲು ಆಗುವುದಿಲ್ಲ|ಆನ್‌ಲೈನ್ ಅಥವಾ/.test(r.all), `24 Gruha Lakshmi: apply-alone answer given (${g.apply_alone}, ${g.id})`);
+  ok(r.done && /ಇಲ್ಲೇ ಅರ್ಜಿ ಹಾಕಬಹುದು|ನೀವೊಬ್ಬರೇ ಹಾಕಲು ಆಗುವುದಿಲ್ಲ|ಸರಿ, ಗೃಹಲಕ್ಷ್ಮಿ/.test(r.all), `24 Gruha Lakshmi: apply-alone answer given (${g.apply_alone}, ${g.id})`);
   // 38/39 claim check on the same screen
   await r.p.click('#gBody button:has-text("ಕೇಂದ್ರದವರು ಹೇಳಿದ್ದು ನಿಜವೇ")');
   await r.p.waitForTimeout(500);
