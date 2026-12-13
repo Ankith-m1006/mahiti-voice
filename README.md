@@ -2,9 +2,17 @@
 
 File a Right to Information (RTI) request by speaking, Kannada first. Hindi and English also work.
 
-You say what you want to know from the government in your own words. Mahiti asks a few short questions back by voice (where, since when, your name and address, whether you have a BPL card). It then drafts the application in the Karnataka Form-A order, reads every point back aloud, and lets you keep, change or remove each point by voice. At the end you download a ready-to-file PDF (your language and English side by side) or copy the text. The app also shows the 30-day reply date, and if no reply comes it drafts the First Appeal.
+You say what you want to know from the government in your own words. Mahiti asks a few short questions back by voice (where, since when, your name and address, whether you have a BPL card). It then drafts the application in the Karnataka Form-A order, reads every point back aloud, and lets you keep, change or remove each point by voice. You can also change any field at any time just by saying it ("ವಾರ್ಡ್ 12 ಅಲ್ಲ, ವಾರ್ಡ್ 14", "change the place to Gubbi"): the draft updates in place, with no restart. Before the PDF it checks the Karnataka format rules (one subject, about 150 words, no "why" questions, no central office). At the end you download a ready-to-file PDF (your language and English side by side) or copy the text.
 
-Built for "India Runs on Voice / Build for Bharat" (Scaler x Wispr Flow), Round 2, theme: public infrastructure and civic services.
+Mahiti then keeps watch. Say when and how you filed it: online, or on paper, where the office now has 2 working days to put it on the portal. You get calendar reminders. If no reply comes, saying "ಮೇಲ್ಮನವಿ" drafts the First Appeal for the right officer.
+
+Two more parts:
+- **How do I apply**, by voice, for a ration card, an income or caste certificate, a passport, an Aadhaar update and pensions. Every fact is sourced, and anything not checked on an official page is marked "please confirm".
+- **The Mahiti extension** (`extension/`). A ಮಾಹಿತಿ button on any government form asks each field in Kannada, fills it (names in English letters: ಸಿದ್ದಮ್ಮ → Siddamma), reads it back, skips captcha and OTP, and never presses Submit.
+
+Mahiti prepares. The citizen checks, signs and submits through the existing government channels.
+
+Built for "India Runs on Voice / Build for Bharat" (Scaler x Wispr Flow), theme: public infrastructure and civic services. Round 2 build, extended for the 13 Dec 2026 finale.
 
 ## Start it (one command)
 
@@ -19,13 +27,13 @@ Without Docker (Node 20 or later):
 ```
 npm ci
 npm start          # http://localhost:3000
-npm test           # 42 tests
+npm test           # 83 tests
 ```
 
 ## How the voice part works
 
-- **Speech to text:** the browser's own Web Speech API (`kn-IN`, `hi-IN`, `en-IN`). It is free and needs no key. It works in Chrome and Edge on desktop and in Chrome on Android. Firefox does not support it, so the app shows a text box there.
-- **Read-back:** the browser's `speechSynthesis`, using the device's Kannada, Hindi or English voice. Android phones with Google speech services usually have a Kannada voice. Many Windows desktops do not, and then the app says so and shows the replies as text.
+- **Speech to text:** with no key, the browser's own Web Speech API (`kn-IN`, `hi-IN`, `en-IN`). It is free and works in Chrome and Edge on desktop and in Chrome on Android. Firefox does not support it, so the app shows a text box there. With `VERBX_API_KEY` set, the page records each answer (stopping at a short pause) and our server sends it to VerbX speech-to-text.
+- **Read-back:** with no key, the browser's `speechSynthesis` and the device's Kannada, Hindi or English voice. With `VERBX_API_KEY`, the server speaks through VerbX text-to-speech and caches each line. Any VerbX failure, an empty wallet (402) or a busy server after retries falls back to the browser voice without interrupting the user. The key never leaves the server.
 - **Conversation:** a small state machine (`public/shared/flow.js`). It understands short spoken commands in all three languages: ಹೌದು/ಇಲ್ಲ, ಸರಿ, ಬದಲಿಸಿ, ತೆಗೆದುಹಾಕಿ, ಸೇರಿಸಿ, ಮುಗಿಯಿತು (yes/no, OK, change, remove, add, done), plus the Hindi and English versions. You can say "go back", "start again" or "stop" at any step, or say "Kannada", "Hindi" or "English" to switch language.
 - **Mishearing:** the place you say is always read back for a yes/no. If the speech engine is unsure (low confidence), Mahiti reads back what it heard and asks if that is what you meant. If nothing is heard twice, it opens a text box without losing the conversation. Kannada and Devanagari digits become 0-9.
 - Typing is only a fallback for accessibility. Every step can be done by voice.
@@ -34,11 +42,12 @@ npm test           # 42 tests
 
 | | No key (default) | Optional key |
 |---|---|---|
-| Drafting | Deterministic. Templates for 5 cases (road repair, ration card delay, pension status, mid-day meal funds, crop insurance) and a generic template that keeps your own words | Same, except that for requests matching none of the 5 cases, Gemini rewrites the numbered points and gives an English version |
+| Drafting | Deterministic. Templates for 9 cases (road repair records, ration card delay, pension, mid-day meal funds, crop insurance, streetlights, drinking water, garbage collection, drains) and a generic template that keeps your own words | Same, except that for requests matching none of the 9 cases a model (OpenAI, or Gemini) rewrites the numbered points and gives an English version |
+| Voice | Browser speech | VerbX speech-to-text and text-to-speech, browser as fallback |
 | Legal facts | From the rules files | From the rules files. The model never sets fees, deadlines or offices |
-| Network | Only what the browser's speech engine uses | Plus one call to the Gemini API |
+| Names on forms | Mahiti's own Kannada/Devanagari transliteration | Same; VerbX translation for full sentences |
 
-To use the optional model, copy `.env.example` to `.env` and set `GEMINI_API_KEY`. If the call fails or returns anything malformed, the app keeps the rules-only draft. The model path is tested with a mocked API. It has not been run against the live Gemini API.
+Copy `.env.example` to `.env` and fill in only what you have (`VERBX_API_KEY`, `OPENAI_API_KEY` or `GEMINI_API_KEY`). If a call fails or returns anything malformed, the app keeps the rules-only result. The VerbX and model paths are tested with mocked APIs.
 
 ## Where the legal facts come from
 
@@ -46,7 +55,9 @@ All fees, deadlines, exemptions and form details live in three JSON files. Each 
 
 - `rules/central-rti.json`: the RTI Act 2005 and the Central RTI Rules 2012. All 19 facts are verified: 30-day reply (s.7(1)), 48 hours for life or liberty, +5 days via an APIO (s.5(2)), deemed refusal (s.7(2)), no fee for BPL (s.7(5)), free if late (s.7(6)), First Appeal within 30 days (s.19(1)), second appeal within 90 days (s.19(3)), and others. The Act text was read from a Government of India ministry copy because India Code refused the request. The 2012 Rules are from the Gazette copy on cic.gov.in.
 - `rules/karnataka-rti.json`: the Karnataka RTI Rules 2005. These are verified from official Karnataka Information Commission documents: the Rs 10 fee, the Form-A fields, and the payment modes named on Form-A (IPO, DD, cash). The state RTI Online portal and the Kannada term for PIO are also verified. These are **not yet verified** (they come from Indian Kanoon's text of the rules only): the full list of payment modes, the BPL cap of 100 free pages, the copy fees, and the absence of a First Appeal fee. The app marks them as unverified wherever they appear.
-- `rules/authorities-karnataka.json`: which office handles each case. **None of these are verified** against an official list yet; the sources are news reports, court orders and older documents. The app and the PDF tell the user to confirm the office and the PIO's address before filing.
+- `rules/karnataka-rti.json` also holds the 2026 changes, each verified against an official document: RTI and first appeals are handled only on rtionline.karnataka.gov.in since 2 Dec 2026 (GO PRSEI 113 RTI 2026), and paper RTIs must be registered there within 2 working days, which is a Sakala service (PRSEI 134 SSM 2026).
+- `rules/authorities-karnataka.json`: which office handles each case. Only a place that names Bengaluru goes to the Greater Bengaluru Authority corporations. Mysuru, Tumakuru, Hubballi-Dharwad and the other city corporations get their own office, and any other town gets the municipal council wording. **None of these are verified** against an official list yet; the sources are news reports, court orders and older documents. The app and the PDF tell the user to confirm the office and the PIO's address before filing.
+- `rules/services-karnataka.json`: the "How do I apply" facts, each with its source and `verified` flag.
 
 Tests check that every fact has a source, that the core deadlines are verified, and that changing a value in the rules file changes the draft, so nothing legal is hard-coded.
 
@@ -55,9 +66,14 @@ Tests check that every fact has a source, that the core deadlines are verified, 
 ```
 server.js              start the web server (port 3000)
 api/index.js           the same app as a Vercel function
-src/app.js             HTTP routes: /api/rules, /api/draft, /api/pdf, /api/appeal, /api/improve
+src/app.js             HTTP routes: rules, draft, pdf, appeal, improve, services, tts, stt, translate, stat(s)
 src/pdf.js             PDF in Kannada/Hindi + English (pdfkit, Noto Sans fonts, proper Indic shaping)
-src/llm.js             optional Gemini rewrite, off without a key
+src/llm.js             optional OpenAI / Gemini rewrite, off without a key
+src/verbx.js           optional VerbX speech and translation, off without a key
+src/stats.js           anonymous counts for the impact strip (numbers only)
+extension/             the Mahiti Chrome/Edge extension (see extension/README.md)
+public/demo/           a Seva Sindhu-style demo form for the extension
+scripts/               real-Chrome rehearsal checks (playwright-core)
 src/rules.js           loads the rules files
 public/                the web page (no build step)
 public/shared/         flow, drafter, case templates, word lists, UI text; used by the browser and the tests
@@ -71,11 +87,12 @@ test/                  node:test suites
 - **The office table is unverified.** Point 5 (the PIO's designation and address) is Mahiti's best guess for each case and must be confirmed. The ward or village becomes part of the office line, but Mahiti does not look up the actual division office.
 - **Speech recognition depends on the browser** and on Google's servers behind Chrome's Web Speech API. Quality on rural dialects and noisy places has not been measured. A Kannada voice for read-back depends on the device.
 - **Words you speak are not translated in no-key mode.** A point you change by voice, your name, the place and the period stay in your words in both columns, and English points you change are marked "(in the applicant's words)".
-- **"My requests" is stored only in your browser** (localStorage). There is no account and no server storage, and the 30-day count assumes you file on the day you save.
-- **No reminders are sent yet.** The countdown and the First Appeal draft are shown when you open the app.
+- **"My requests" is stored only in your browser** (localStorage). There is no account and no server storage. The 30-day count runs from the filed-on date you give, or from the day you saved it until you do.
+- **Reminders are calendar files** (.ics, day 25 and day 31), not SMS. Working-day counts skip weekends but not public holidays, and say so.
+- **The extension** is tested on our demo form. Real government sites can block it with iframes or strict page rules; it never submits, and captcha and OTP always stay with the person.
 - **The Karnataka Kannada form labels** are Mahiti's own wording. The official Kannada Form-A uses an old font encoding that could not be read as text.
 - The app was tested in headless Chromium using the typed path through to the PDF and the First Appeal. Live microphone input and spoken read-back still need a test on a real phone.
 
 ## Licence
 
-Code: MIT. Fonts in `public/fonts`: Noto Sans, SIL Open Font License 1.1 (`public/fonts/OFL.txt`).
+Code: MIT. Fonts in `public/fonts`: Noto Sans, Noto Serif Kannada, Manrope and Instrument Serif, all under the SIL Open Font License 1.1 (`public/fonts/OFL.txt`).

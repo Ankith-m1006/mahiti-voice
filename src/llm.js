@@ -1,4 +1,5 @@
-// Optional: if GEMINI_API_KEY is set, a language model rewrites the
+// Optional: if OPENAI_API_KEY or GEMINI_API_KEY is set (OpenAI first), a
+// language model rewrites the
 // numbered points of a request that did not match one of the built-in
 // cases, and gives an English version next to the user's language.
 // It never touches fees, deadlines, offices or any other legal fact; those
@@ -7,8 +8,48 @@
 const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const ENDPOINT = (m) => `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
 
+const has = (k) => Boolean(process.env[k] && process.env[k].trim());
+
+export function llmProvider() {
+  if (has('OPENAI_API_KEY')) return 'openai';
+  if (has('GEMINI_API_KEY')) return 'gemini';
+  return null;
+}
+
 export function llmEnabled() {
-  return Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim());
+  return llmProvider() !== null;
+}
+
+// The model's JSON reply as text, or '' on any failure.
+async function complete(prompt, fetchImpl, signal) {
+  if (llmProvider() === 'openai') {
+    const res = await fetchImpl('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.OPENAI_API_KEY.trim()}` },
+      body: JSON.stringify({
+        model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
+        messages: [{ role: 'user', content: prompt }],
+        response_format: { type: 'json_object' },
+        temperature: 0.2,
+      }),
+      signal,
+    });
+    if (!res.ok) return '';
+    const data = await res.json();
+    return data?.choices?.[0]?.message?.content ?? '';
+  }
+  const res = await fetchImpl(ENDPOINT(MODEL), {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY.trim() },
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
+    }),
+    signal,
+  });
+  if (!res.ok) return '';
+  const data = await res.json();
+  return data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join('') ?? '';
 }
 
 const LANG_NAME = { kn: 'Kannada', hi: 'Hindi', en: 'English' };
@@ -47,18 +88,7 @@ export async function improveDraft(draft, { fetchImpl = globalThis.fetch, timeou
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const res = await fetchImpl(ENDPOINT(MODEL), {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY.trim() },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: buildPrompt(draft) }] }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
-      }),
-      signal: ctrl.signal,
-    });
-    if (!res.ok) return draft;
-    const data = await res.json();
-    const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join('') ?? '';
+    const text = await complete(buildPrompt(draft), fetchImpl, ctrl.signal);
     const parsed = parseLlmJson(text, draft.langs);
     if (!parsed) return draft;
     return {

@@ -6,6 +6,7 @@ import { buildDraft } from '../public/shared/drafter.js';
 import { loadRules } from '../src/rules.js';
 
 delete process.env.GEMINI_API_KEY;
+delete process.env.OPENAI_API_KEY;
 delete process.env.VERBX_API_KEY;
 process.env.MAHITI_STATS_FILE = '/nonexistent-dir/stats.json';
 
@@ -130,4 +131,21 @@ test('impact counts: only numbers are kept; user tests come from a real file or 
     assert.equal(st.langs.kn >= 1, true);
     assert.ok(!('name' in st));
   });
+});
+
+test('OpenAI is used first when its key is set; a bad reply keeps the rules draft', async () => {
+  process.env.OPENAI_API_KEY = 'test-placeholder';
+  const rules = loadRules();
+  const d = buildDraft({ lang: 'kn', question: 'ಕೆರೆಯ ಬಳಿ ಮರಗಳನ್ನು ಕಡಿದಿದ್ದಾರೆ', officeText: 'ಅರಣ್ಯ ಇಲಾಖೆ', place: 'ಬೆಳ್ಳಂದೂರು', period: '2026', name: 'ಆಶಾ', address: 'ಬೆಳ್ಳಂದೂರು', bpl: false, today: '2026-12-13' }, rules);
+  let called = '';
+  const reply = { subject: { kn: 'ಮರ ಕಡಿತದ ದಾಖಲೆಗಳು', en: 'Records of tree felling' }, points: [{ kn: 'ಮರ ಕಡಿಯಲು ನೀಡಿದ ಅನುಮತಿಯ ಪ್ರತಿ.', en: 'Copy of the permission given to fell the trees.' }] };
+  const ok = async (url, init) => { called = url; assert.match(init.headers.authorization, /^Bearer /); return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) } }] })); };
+  const improved = await improveDraft(d, { fetchImpl: ok });
+  assert.match(called, /api\.openai\.com/);
+  assert.equal(improved.drafter, 'rules+llm');
+  assert.equal(improved.points[0].text.en, 'Copy of the permission given to fell the trees.');
+  assert.equal(improved.fee.amount, d.fee.amount); // legal facts untouched
+  const bad = async () => new Response(JSON.stringify({ choices: [{ message: { content: 'not json' } }] }));
+  assert.equal((await improveDraft(d, { fetchImpl: bad })).drafter, 'rules');
+  delete process.env.OPENAI_API_KEY;
 });
