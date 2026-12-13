@@ -17,7 +17,7 @@
       notMatched: 'ಸರಿಯಾಗಿ ಸಿಗಲಿಲ್ಲ. ಮತ್ತೆ ಹೇಳಿ, ಅಥವಾ ಬಿಡಿ ಎನ್ನಿ.', captcha: 'ಇದು ಕ್ಯಾಪ್ಚಾ. ಇದನ್ನು ನೀವೇ ಟೈಪ್ ಮಾಡಿ.', otp: 'ಇದು ಒಟಿಪಿ. ಇದನ್ನು ನೀವೇ ಟೈಪ್ ಮಾಡಿ.',
       file: 'ಈ ಫೈಲ್ ಅನ್ನು ನೀವೇ ಲಗತ್ತಿಸಿ.', done: 'ಎಲ್ಲಾ ತುಂಬಿದೆ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ, ಸಲ್ಲಿಸುವ ಬಟನ್ ನೀವೇ ಒತ್ತಿ.', stopped: 'ನಿಲ್ಲಿಸಿದೆ.', none: 'ಈ ಪುಟದಲ್ಲಿ ತುಂಬಬೇಕಾದ ಜಾಗ ಸಿಗಲಿಲ್ಲ.',
       ok: 'ಸರಿ · ಮುಂದೆ', redo: 'ಬದಲಿಸಿ', skip: 'ಬಿಡಿ', stop: 'ನಿಲ್ಲಿಸಿ', type: 'ಟೈಪ್ ಮಾಡಿ…', send: 'ಕಳುಹಿಸಿ',
-      foot: 'Skips captcha and OTP · never submits', badgeFilled: 'filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
+      foot: 'Unofficial helper · skips captcha and OTP · never submits', badgeFilled: 'filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
       forget: 'ನನ್ನ ಮಾಹಿತಿ ಮರೆತುಬಿಡಿ', askPin: 'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ {what} ಉಳಿಸಿದ್ದೀರಿ. ಬಳಸಲು PIN ಟೈಪ್ ಮಾಡಿ, ಅಥವಾ ಬಿಡಿ ಎನ್ನಿ.', badPin: 'PIN ಸರಿ ಇಲ್ಲ. ಮತ್ತೆ ಟೈಪ್ ಮಾಡಿ, ಅಥವಾ ಬಿಡಿ ಎನ್ನಿ.', offerLast4: '{what} ಕೊನೆಯ 4 ಅಂಕೆ {last4}. ಹಾಕಲೇ?', aadhaarWord: 'ಆಧಾರ್', accountWord: 'ಖಾತೆ', rationWord: 'ಪಡಿತರ ಚೀಟಿ', openPdf: 'PDF ಅನ್ನು ಮಾಹಿತಿಯಲ್ಲಿ ತೆರೆಯಿರಿ', reading: 'ಈ ಪುಟವನ್ನು ಓದುತ್ತಿದ್ದೇನೆ…',
       portalIs: 'ಇದು {name}.', nSchemes: 'ಇಲ್ಲಿ {n} ಯೋಜನೆಗಳಿವೆ.', schemeLine: '{name}. ಕೊನೆಯ ದಿನಾಂಕ {date}.', schemeNoDate: '{name}.',
       askCheck: 'ನಿಮಗೆ ಯಾವುದು ಸಿಗಬಹುದು ಎಂದು ನೋಡೋಣವೇ? ಕೆಲವು ಸಣ್ಣ ಪ್ರಶ್ನೆ ಕೇಳುತ್ತೇನೆ.', checkBtn: 'ಅರ್ಹತೆ ನೋಡಿ', fillBtn: 'ಅರ್ಜಿ ತುಂಬಿಸಿ',
@@ -43,7 +43,7 @@
       notMatched: 'I could not match that. Say it again, or say skip.', captcha: 'This is a captcha. Please type it yourself.', otp: 'This is an OTP. Please type it yourself.',
       file: 'Please attach this file yourself.', done: 'All filled. Please check and press Submit yourself.', stopped: 'Stopped.', none: 'I found no fields to fill on this page.',
       ok: 'OK · next', redo: 'Change', skip: 'Skip', stop: 'Stop', type: 'Type…', send: 'Send',
-      foot: 'Skips captcha and OTP · never submits', badgeFilled: 'filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
+      foot: 'Unofficial helper · skips captcha and OTP · never submits', badgeFilled: 'filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
       forget: 'Forget my answers', askPin: 'Your profile has your {what}. Type your PIN to use it, or say skip.', badPin: 'That PIN is not right. Type it again, or say skip.', offerLast4: '{what} ending {last4}. Fill it?', aadhaarWord: 'Aadhaar', accountWord: 'account number', rationWord: 'ration card', openPdf: 'Open PDF in Mahiti', reading: 'Reading this page…',
       portalIs: 'This is {name}.', nSchemes: 'It lists {n} schemes.', schemeLine: '{name}. Last date {date}.', schemeNoDate: '{name}.',
       askCheck: 'Shall we see which ones may suit you? A few quick questions.', checkBtn: 'Check eligibility', fillBtn: 'Fill the form',
@@ -430,7 +430,9 @@
   function prefillFor(f) {
     if (f.kind === 'select' && st.bestScheme && /scheme|ಯೋಜನೆ|योजना/i.test(f.label)) return st.bestScheme.name;
     const key = profileKey(f);
-    const v = st.profile?.consent ? st.profile.values?.[key] : undefined;
+    let v = st.profile?.consent ? st.profile.values?.[key] : undefined;
+    // Nothing remembered here: use what the Mahiti app sent with the intent.
+    if ((v === undefined || v === null || v === '') && key && st.intent?.profile) v = st.intent.profile[key];
     if (v === undefined || v === null || v === '') return null;
     if (key === 'category') return CAT_LABEL[v] ?? v;
     if (key === 'level') return LEVEL_LABEL[v] ?? v;
@@ -797,6 +799,7 @@
   function profileKey(f) {
     const l = `${f.label} ${f.el?.name ?? ''}`.toLowerCase();
     if (/father|mother|guardian|husband|ತಂದೆ|ತಾಯಿ|पिता|माता/.test(l)) return null;
+    if (/village|ಗ್ರಾಮ|ಹಳ್ಳಿ|गाँव|गांव/.test(l)) return 'village';
     if (/name|ಹೆಸರು|नाम/.test(l)) return 'name';
     if (/gender|sex|ಲಿಂಗ|लिंग/.test(l)) return 'gender';
     if (/category|caste|ವರ್ಗ|ಜಾತಿ|श्रेणी|जाति/.test(l)) return 'category';
@@ -1075,6 +1078,105 @@
     if (!st.running) return;
     onAnswer(v);
   });
+
+  // ---------- why the person came (intent sent by the Mahiti app) ----------
+  // The app opens the official site with #mahiti=<base64 JSON>. We keep it
+  // per site origin for 2 hours so it survives login and page changes,
+  // and take the hash off the URL so the site is not confused.
+  const INTENT_KEY = 'mahitiIntent';
+  const RECENT_KEY = 'mahitiRecent';
+  const INTENT_TTL = 2 * 60 * 60 * 1000;
+  const chromeStore = typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local ? chrome.storage.local : null;
+  const IT = {
+    kn: { hello: 'ನೀವು {s} ಅರ್ಜಿ ಹಾಕಲು ಬಂದಿದ್ದೀರಿ. ಖಾತೆ ಮಾಡಲು ಮತ್ತು ಅರ್ಜಿ ತುಂಬಲು ಸಹಾಯ ಮಾಡುತ್ತೇನೆ. ಕೊನೆಯಲ್ಲಿ ಸಲ್ಲಿಸು ಬಟನ್ ನೀವೇ ಒತ್ತಿ.', docs: 'ಇವು ಸಿದ್ಧ ಇಡಿ', fill: 'ಅರ್ಜಿ ತುಂಬಿಸಿ', notReady: 'ದಾಖಲೆ ಇಲ್ಲ, ಆಮೇಲೆ ಬರುತ್ತೇನೆ', later: 'ಸರಿ. ಈ ದಾಖಲೆಗಳನ್ನು ಸಿದ್ಧ ಮಾಡಿಕೊಳ್ಳಿ, ಯಾವಾಗ ಬೇಕಾದರೂ ಮತ್ತೆ ಬನ್ನಿ.' },
+    hi: { hello: 'आप {s} के लिए आवेदन करने आए हैं। मैं खाता बनाने और फ़ॉर्म भरने में मदद करूँगी। आख़िर में सबमिट बटन आप ख़ुद दबाएँ।', docs: 'ये तैयार रखें', fill: 'फ़ॉर्म भरें', notReady: 'दस्तावेज़ तैयार नहीं, बाद में आऊँगा', later: 'ठीक है। ये दस्तावेज़ तैयार कर लीजिए, कभी भी वापस आइए।' },
+    en: { hello: 'You came to apply for {s}. I will help you create the account and fill the form. You press Submit yourself.', docs: 'Keep these ready', fill: 'Fill the form', notReady: 'Documents not ready, come back later', later: 'OK. Get these documents ready and come back any time.' },
+  };
+  function readHashIntent() {
+    const m = /[#&]mahiti=([^&]+)/.exec(location.hash);
+    if (!m) return null;
+    const rest = location.hash.replace(/[#&]mahiti=[^&]+/, '').replace(/^&/, '#');
+    try { history.replaceState(history.state, '', location.pathname + location.search + (rest.length > 1 ? rest : '')); } catch { /* ignore */ }
+    try {
+      const bin = atob(decodeURIComponent(m[1]));
+      const it = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+      return it && typeof it === 'object' ? { ...it, savedAt: Date.now() } : null;
+    } catch { return null; }
+  }
+  async function intentMap() {
+    try {
+      if (chromeStore) return (await chromeStore.get(INTENT_KEY))[INTENT_KEY] ?? {};
+      return JSON.parse(sessionStorage.getItem(INTENT_KEY) || '{}');
+    } catch { return {}; }
+  }
+  async function saveIntentMap(map) {
+    try {
+      if (chromeStore) await chromeStore.set({ [INTENT_KEY]: map });
+      else sessionStorage.setItem(INTENT_KEY, JSON.stringify(map));
+    } catch { /* storage blocked: keep in memory only */ }
+  }
+  async function loadIntent() {
+    const fresh = readHashIntent();
+    const map = await intentMap();
+    if (fresh) { map[location.origin] = fresh; await saveIntentMap(map); return fresh; }
+    const it = map[location.origin];
+    if (it && Date.now() - (it.savedAt ?? 0) < INTENT_TTL) return it;
+    if (it) { delete map[location.origin]; await saveIntentMap(map); }
+    return null;
+  }
+  async function saveRecent(item) {
+    try {
+      if (chromeStore) {
+        const list = (await chromeStore.get(RECENT_KEY))[RECENT_KEY] ?? [];
+        await chromeStore.set({ [RECENT_KEY]: [item, ...list.filter((x) => x.id !== item.id)].slice(0, 20) });
+      } else {
+        const list = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+        localStorage.setItem(RECENT_KEY, JSON.stringify([item, ...list.filter((x) => x.id !== item.id)].slice(0, 20)));
+      }
+    } catch { /* ignore */ }
+  }
+  function greetIntent(it) {
+    const L = IT[it.lang] ? it.lang : lang;
+    const t = IT[L];
+    const title = it.service_text || it.service || '';
+    const docs = Array.isArray(it.documents) ? it.documents.filter(Boolean).map(String) : [];
+    panel.classList.remove('hidden');
+    $('.fab').classList.add('hidden');
+    $('#count').textContent = '';
+    $('#bar').innerHTML = '';
+    const hello = t.hello.split('{s}').join(title);
+    $('#question').textContent = hello;
+    const g = $('#guide');
+    g.innerHTML = '';
+    if (docs.length) {
+      const d = document.createElement('div');
+      d.className = 'docs';
+      d.id = 'intentDocs';
+      d.innerHTML = '<b></b><ul style="margin:0;padding-left:18px"></ul>';
+      d.querySelector('b').textContent = t.docs;
+      for (const x of docs) { const li = document.createElement('li'); li.textContent = x; d.querySelector('ul').appendChild(li); }
+      g.appendChild(d);
+      g.classList.remove('hidden');
+    }
+    const box = $('#opts');
+    box.innerHTML = '';
+    box.classList.remove('hidden');
+    const fillB = document.createElement('button');
+    fillB.type = 'button'; fillB.id = 'intentFill'; fillB.textContent = t.fill;
+    fillB.addEventListener('click', () => { stopVoice(); box.classList.add('hidden'); start(); });
+    const laterB = document.createElement('button');
+    laterB.type = 'button'; laterB.id = 'intentLater'; laterB.textContent = t.notReady;
+    laterB.addEventListener('click', async () => {
+      stopVoice();
+      await saveRecent({ id: `intent-${it.service || title}`, title, step: 'stepDocs', missing: docs, url: location.origin, at: Date.now() });
+      box.classList.add('hidden');
+      $('#question').textContent = t.later;
+      speak(t.later);
+    });
+    box.append(fillB, laterB);
+    speak(docs.length ? `${hello} ${t.docs}: ${docs.join(', ')}.` : hello);
+  }
+  loadIntent().then((it) => { if (it) { st.intent = it; greetIntent(it); } }).catch(() => {});
 
   // For demos and tests.
   window.mahitiForm = { start, answer: (t) => onAnswer(t), state: st };
