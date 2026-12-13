@@ -7,6 +7,8 @@ import { loadRules, sourceList, rootDir } from './rules.js';
 import { applicationPdf, appealPdf } from './pdf.js';
 import { improveDraft, llmEnabled } from './llm.js';
 import { buildDraft, buildAppeal, renderText, renderAppealText } from '../public/shared/drafter.js';
+import { transliterate, hasIndic } from '../extension/lib/formkit.js';
+import { recordStat, stats } from './stats.js';
 
 function validDraft(d) {
   return d && typeof d === 'object' && Array.isArray(d.langs) && d.langs.length >= 1 && d.langs.length <= 2
@@ -22,6 +24,38 @@ export function createApp() {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '200kb' }));
+
+  // The extension runs on other sites; only extension pages and our own
+  // origin may call the API across origins.
+  app.use('/api', (req, res, next) => {
+    const origin = req.get('origin') || '';
+    if (/^chrome-extension:\/\/[a-p]{32}$/.test(origin) || /^moz-extension:\/\//.test(origin)) {
+      res.set('access-control-allow-origin', origin);
+      res.set('access-control-allow-headers', 'content-type');
+      res.set('access-control-allow-methods', 'GET, POST');
+      res.set('vary', 'origin');
+    }
+    if (req.method === 'OPTIONS') return res.sendStatus(204);
+    next();
+  });
+
+  // Names and places in English letters for forms that want them.
+  // Without a speech/translation key this is Mahiti's own transliteration;
+  // full translation needs a key and otherwise returns the text unchanged.
+  app.post('/api/translate', (req, res) => {
+    const text = String(req.body?.text ?? '').slice(0, 2000);
+    const mode = req.body?.mode === 'translate' ? 'translate' : 'translit';
+    const to = String(req.body?.to ?? 'en');
+    if (mode === 'translit' && to === 'en' && hasIndic(text)) return res.json({ text: transliterate(text), engine: 'mahiti-translit' });
+    res.json({ text, engine: 'none' });
+  });
+
+  // Anonymous counts for the impact strip. No personal data is accepted.
+  app.post('/api/stat', (req, res) => {
+    const ok = recordStat(req.body ?? {});
+    res.status(ok ? 204 : 400).end();
+  });
+  app.get('/api/stats', (req, res) => res.json(stats()));
 
   app.get('/api/health', (req, res) => {
     res.json({ ok: true, llm: llmEnabled() });
@@ -79,6 +113,7 @@ export function createApp() {
     }
   });
 
+  app.use('/extension', express.static(join(rootDir, 'extension')));
   app.use(express.static(join(rootDir, 'public'), { extensions: ['html'] }));
   return app;
 }

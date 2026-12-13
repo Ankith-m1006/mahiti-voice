@@ -1,0 +1,22 @@
+// Rehearsal check in real Chrome: node scripts/check-extension.mjs <screenshot dir>  (server on :3000)
+import { chromium } from 'playwright-core';
+const out = process.argv[2];
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+const errors = [];
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+page.on('pageerror', (e) => errors.push(String(e)));
+await page.goto('http://localhost:3000/demo/ration-card-form.html');
+await page.waitForFunction(() => window.mahitiForm);
+await page.evaluate(() => window.mahitiForm.start());
+await page.waitForTimeout(400);
+const a = async (t) => { await page.evaluate((x) => window.mahitiForm.answer(x), t); await page.waitForTimeout(120); };
+for (const t of ['ತುಮಕೂರು', 'ಸರಿ', 'ಗುಬ್ಬಿ', 'ಸರಿ', 'ಸಿದ್ದಮ್ಮ']) await a(t);
+await page.screenshot({ path: `${out}/ext-name.png` });
+for (const t of ['ಸರಿ', 'ಹೆಣ್ಣು', 'ಸರಿ', '೧೨೩೪ ೫೬೭೮ ೯೦೧೨', 'ಸರಿ', '50000', 'ಸರಿ']) await a(t);
+await page.waitForTimeout(500);
+await page.screenshot({ path: `${out}/ext-done.png` });
+const v = await page.evaluate(() => { const f = document.getElementById('f'); return { district: f.district.value, taluk: f.taluk.value, name: f.name.value, gender: f.gender.value, aadhaar: f.aadhaar.value, income: f.income.value, captcha: f.captcha.value, sent: document.getElementById('sent').textContent, i: window.mahitiForm.state.i, n: window.mahitiForm.state.fields.length }; });
+console.log(JSON.stringify(v));
+console.log('errors:', errors.length ? errors : 'none');
+await browser.close();

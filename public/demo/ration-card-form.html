@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231f3c74'/%3E%3C/svg%3E">
+<title>DEMO · Ration Card Application (APL) · Seva Sindhu style</title>
+<style>
+  body { margin: 0; font: 13px Arial, "Noto Sans Kannada", sans-serif; color: #222; background: #fff; }
+  .gov { background: #1f3c74; color: #fff; padding: 10px 40px; display: flex; justify-content: space-between; align-items: center; }
+  .gov b { font-size: 16px; }
+  .demo { background: #fff4e5; color: #8a4508; padding: 6px 40px; font-size: 12px; }
+  main { padding: 22px 40px; max-width: 980px; }
+  h1 { background: #1f3c74; color: #fff; padding: 10px 14px; font-size: 15px; margin: 0; }
+  table { width: 100%; border-collapse: collapse; border: 1px solid #c9c9c9; border-top: 0; }
+  td { padding: 8px 12px; border-bottom: 1px solid #ddd; vertical-align: middle; }
+  td.l { width: 300px; background: #f2f2f2; }
+  input[type=text], input[type=date], select { width: 260px; padding: 5px 8px; border: 1px solid #9a9a9a; font: inherit; }
+  .cap { display: inline-block; padding: 4px 10px; background: repeating-linear-gradient(45deg,#ddd 0 4px,#eee 4px 8px); font-style: italic; letter-spacing: 3px; margin-right: 10px; }
+  .actions { margin-top: 14px; display: flex; gap: 10px; align-items: center; }
+  button { padding: 7px 18px; background: #1f3c74; color: #fff; font-weight: 700; border: 0; cursor: pointer; }
+  #sent { color: #8a4508; font-weight: 700; }
+</style>
+<!-- The Mahiti helper, loaded straight from this server so the demo works even without the extension. -->
+<script src="/extension/content.js" defer></script>
+</head>
+<body>
+  <div class="gov"><b>ಸೇವಾ ಸಿಂಧು · Seva Sindhu (style)</b><span>Government of Karnataka services</span></div>
+  <div class="demo">DEMO FORM for Mahiti Voice. Not a government website; nothing on this page is sent anywhere.</div>
+  <main>
+    <form id="f" autocomplete="off">
+      <h1>ಪಡಿತರ ಚೀಟಿ ಅರ್ಜಿ / Ration Card Application (APL) · DEMO</h1>
+      <table>
+        <tr><td class="l">ಜಿಲ್ಲೆ / District *</td><td>
+          <select name="district" required>
+            <option value="">-- Select --</option>
+            <option value="BLRU">Bengaluru Urban</option><option value="BLRR">Bengaluru Rural</option>
+            <option value="TMK">Tumakuru</option><option value="MYS">Mysuru</option>
+            <option value="DWD">Dharwad</option><option value="KLB">Kalaburagi</option>
+          </select></td></tr>
+        <tr><td class="l">ತಾಲ್ಲೂಕು / Taluk (in English) *</td><td><input type="text" name="taluk" required></td></tr>
+        <tr><td class="l">ಅರ್ಜಿದಾರರ ಹೆಸರು (ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ) / Applicant name in English *</td><td><input type="text" name="name" pattern="[A-Za-z .]+" required></td></tr>
+        <tr><td class="l">ಲಿಂಗ / Gender *</td><td>
+          <label><input type="radio" name="gender" value="M"> Male</label> &nbsp;
+          <label><input type="radio" name="gender" value="F"> Female</label> &nbsp;
+          <label><input type="radio" name="gender" value="O"> Other</label></td></tr>
+        <tr><td class="l">ಆಧಾರ್ ಸಂಖ್ಯೆ / Aadhaar No. *</td><td><input type="text" name="aadhaar" inputmode="numeric" maxlength="14" placeholder="XXXX XXXX XXXX"></td></tr>
+        <tr><td class="l">ವಾರ್ಷಿಕ ಆದಾಯ / Annual income (₹) *</td><td><input type="text" name="income" inputmode="numeric"></td></tr>
+        <tr><td class="l">Captcha *</td><td><span class="cap">x7Kq2</span><input type="text" name="captcha" style="width:110px"></td></tr>
+      </table>
+      <div class="actions"><button type="submit">Submit</button><span id="sent"></span></div>
+    </form>
+  </main>
+  <script>
+    document.getElementById('f').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('sent').textContent = 'Demo form: nothing was sent.';
+    });
+  </script>
+</body>
+</html>

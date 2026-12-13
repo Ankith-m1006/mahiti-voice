@@ -6,6 +6,7 @@ import { buildDraft } from '../public/shared/drafter.js';
 import { loadRules } from '../src/rules.js';
 
 delete process.env.GEMINI_API_KEY;
+process.env.MAHITI_STATS_FILE = '/nonexistent-dir/stats.json';
 
 async function withServer(fn) {
   const server = createApp().listen(0);
@@ -79,4 +80,26 @@ test('optional model: off without a key, used with a key, ignored when it misbeh
   }
   assert.match(buildPrompt(draft), /Do not mention fees, deadlines/);
   assert.equal(parseLlmJson('{"points":[{"en":"a"}]}', ['kn', 'en']), null, 'missing language rejected');
+});
+
+test('extension support: translit, anonymous stats, extension-only CORS, demo form and scripts are served', async () => {
+  await withServer(async (base) => {
+    const tr = await (await fetch(`${base}/api/translate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'ಸಿದ್ದಮ್ಮ', to: 'en' }) })).json();
+    assert.deepEqual(tr, { text: 'Siddamma', engine: 'mahiti-translit' });
+
+    assert.equal((await fetch(`${base}/api/stat`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ event: 'form_filled', fields: 7 }) })).status, 204);
+    assert.equal((await fetch(`${base}/api/stat`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ event: 'name', value: 'Siddamma' }) })).status, 400);
+    const st = await (await fetch(`${base}/api/stats`)).json();
+    assert.ok(st.forms >= 1);
+    assert.ok(!JSON.stringify(st).includes('Siddamma'));
+
+    const ext = await fetch(`${base}/api/health`, { headers: { origin: 'chrome-extension://abcdefghijklmnopabcdefghijklmnop' } });
+    assert.equal(ext.headers.get('access-control-allow-origin'), 'chrome-extension://abcdefghijklmnopabcdefghijklmnop');
+    const evil = await fetch(`${base}/api/health`, { headers: { origin: 'https://evil.example' } });
+    assert.equal(evil.headers.get('access-control-allow-origin'), null);
+
+    assert.equal((await fetch(`${base}/demo/ration-card-form.html`)).status, 200);
+    assert.equal((await fetch(`${base}/extension/content.js`)).status, 200);
+    assert.equal((await fetch(`${base}/extension/lib/formkit.js`)).status, 200);
+  });
 });

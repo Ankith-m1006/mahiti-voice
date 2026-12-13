@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Mahiti: fill government forms by voice",
+  "short_name": "Mahiti",
+  "version": "0.1.0",
+  "description": "A ಮಾಹಿತಿ button on any government form: it asks each field aloud in Kannada, fills it, reads it back, skips captcha and OTP, and never submits.",
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_idle" }
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "host_permissions": ["http://localhost:3000/*"],
+  "web_accessible_resources": [
+    { "resources": ["lib/*"], "matches": ["http://*/*", "https://*/*"] }
+  ],
+  "icons": { "128": "icon128.png" }
+}
