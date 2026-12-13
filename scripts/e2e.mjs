@@ -418,6 +418,40 @@ const shot = (p, name) => p.screenshot({ path: `${out}/e2e-${name}.png` });
   await ctx.close();
 }
 
+// M. Second listening layer (server mocked): differ -> choose, agree -> checked twice, off with ?ears=chrome.
+for (const mode of ['differ', 'agree', 'off']) {
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  p.errors = [];
+  p.on('pageerror', (e) => p.errors.push(String(e)));
+  let earsCalls = 0;
+  await p.route('**/api/health', (r) => r.fulfill({ contentType: 'application/json', body: '{"ok":true,"llm":false,"speech":false,"ears":true}' }));
+  await p.route('**/api/ears**', (r) => { earsCalls += 1; r.fulfill({ contentType: 'application/json', body: JSON.stringify({ text: mode === 'agree' ? 'Siddamma' : 'Siddappa', prompt: 'A person saying their own name in Kannada.' }) }); });
+  await p.addInitScript(FAKE);
+  await p.addInitScript(() => { window.__fakeEarsClip = true; });
+  await p.goto(`${BASE}/?browservoice${mode === 'off' ? '&ears=chrome' : ''}`);
+  await p.waitForTimeout(300);
+  await p.click('#rtiTile');
+  await p.waitForTimeout(200);
+  for (const t of ['ನನ್ನ ಪಿಂಚಣಿ ನಿಂತಿದೆ', 'ಗುಬ್ಬಿ ತಾಲ್ಲೂಕು']) await say(p, t, 400);
+  // place answer was checked too (mocked text differs from it): pick the one Chrome heard
+  if (mode !== 'off') { await p.waitForFunction(() => window.mahiti.app.earsChoice || window.mahiti.app.state.stage !== 'ask_place', null, { timeout: 5000 }); if (await p.evaluate(() => Boolean(window.mahiti.app.earsChoice))) await say(p, 'ಒಂದು', 400); }
+  for (const t of ['ಹೌದು', '2026', 'ಸಿದ್ದಮ್ಮ']) await say(p, t, 450);
+  await p.waitForTimeout(400);
+  if (mode === 'differ') {
+    const choice = await p.evaluate(() => window.mahiti.app.earsChoice);
+    ok(Array.isArray(choice) && choice[1] === 'Siddappa', `M differ: both names offered (${choice})`);
+    ok((await p.locator('#choices .btn').count()) === 2, 'M differ: two choice buttons, no guessing');
+    await say(p, 'ಎರಡು', 500);
+    ok((await p.evaluate(() => window.mahiti.app.state.data.name)) === 'Siddappa', 'M differ: the chosen one is used');
+  } else if (mode === 'agree') {
+    ok((await p.evaluate(() => window.mahiti.app.state.data.name)) === 'ಸಿದ್ದಮ್ಮ' && /checked twice/.test(await p.textContent('#heard')), 'M agree: accepted with ✓ checked twice');
+  } else {
+    ok(earsCalls === 0 && (await p.evaluate(() => window.mahiti.app.state.data.name)) === 'ಸಿದ್ದಮ್ಮ', 'M ?ears=chrome: no second-layer call, Chrome only');
+  }
+  ok(p.errors.length === 0, `M ${mode} no console errors ${p.errors.join(' | ')}`);
+  await p.close();
+}
+
 await browser.close();
 console.log(fails.length ? `\n${fails.length} FAILED` : '\nALL PASSED');
 process.exit(fails.length ? 1 : 0);

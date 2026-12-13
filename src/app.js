@@ -13,6 +13,7 @@ import { recordStat, stats } from './stats.js';
 import { verbxEnabled, stt, translate } from './verbx.js';
 import { voiceEnabled, speakLine } from './voice.js';
 import { readPage } from './pageread.js';
+import { earsEnabled, transcribe, earsPrompt } from './ears.js';
 
 function validDraft(d) {
   return d && typeof d === 'object' && Array.isArray(d.langs) && d.langs.length >= 1 && d.langs.length <= 2
@@ -27,7 +28,7 @@ function safeName(s) {
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
-  app.use((req, res, next) => (req.path === '/api/stt' ? next() : express.json({ limit: '200kb' })(req, res, next)));
+  app.use((req, res, next) => (req.path === '/api/stt' || req.path === '/api/ears' ? next() : express.json({ limit: '200kb' })(req, res, next)));
 
   // The extension runs on other sites; only extension pages and our own
   // origin may call the API across origins.
@@ -72,6 +73,13 @@ export function createApp() {
     res.set('x-mahiti-voice', out.engine);
     res.set('cache-control', 'private, max-age=3600');
     res.send(out.buf);
+  });
+
+  // Second listening layer: this turn's audio only, not stored or logged.
+  app.post('/api/ears', express.raw({ type: ['audio/*', 'application/octet-stream'], limit: '3mb' }), async (req, res) => {
+    const field = ['name', 'number', 'ifsc', 'address', 'any'].includes(req.query.field) ? req.query.field : 'any';
+    const text = await transcribe(req.body, req.get('content-type'), field);
+    res.json({ text, prompt: earsPrompt(field) });
   });
 
   app.post('/api/stt', express.json({ limit: '14mb' }), async (req, res) => {
@@ -136,7 +144,7 @@ export function createApp() {
   });
 
   app.get('/api/health', (req, res) => {
-    res.json({ ok: true, llm: llmEnabled(), speech: voiceEnabled() });
+    res.json({ ok: true, llm: llmEnabled(), speech: voiceEnabled(), ears: earsEnabled() });
   });
 
   app.get('/api/rules', (req, res) => {

@@ -35,7 +35,7 @@ Without Docker (Node 20 or later):
 ```
 npm ci
 npm start          # http://localhost:3000
-npm test           # 111 tests
+npm test           # 121 tests
 node scripts/e2e.mjs /tmp   # end-to-end voice run in Chrome (server running)
 ```
 
@@ -44,6 +44,7 @@ node scripts/e2e.mjs /tmp   # end-to-end voice run in Chrome (server running)
 - **Speech to text:** with no key, the browser's own Web Speech API (`kn-IN`, `hi-IN`, `en-IN`). It is free and works in Chrome and Edge on desktop and in Chrome on Android. Firefox does not support it, so the app shows a text box there. With `VERBX_API_KEY` set, the page records each answer (stopping at a short pause) and our server sends it to VerbX speech-to-text.
 - **Read-back:** with no key, the browser's `speechSynthesis` and the device's Kannada, Hindi or English voice. With `VERBX_API_KEY`, the server speaks through VerbX text-to-speech and caches each line. Any VerbX failure, an empty wallet (402) or a busy server after retries falls back to the browser voice without interrupting the user. The key never leaves the server.
 - **Conversation:** a small state machine (`public/shared/flow.js`). It understands short spoken commands in all three languages: ಹೌದು/ಇಲ್ಲ, ಸರಿ, ಬದಲಿಸಿ, ತೆಗೆದುಹಾಕಿ, ಸೇರಿಸಿ, ಮುಗಿಯಿತು (yes/no, OK, change, remove, add, done), plus the Hindi and English versions. You can say "go back", "start again" or "stop" at any step, or say "Kannada", "Hindi" or "English" to switch language.
+- **Second listening layer (OpenAI):** Chrome's recogniser stays the main listener and is used straight away. For names, numbers, IFSC codes and addresses (or when Chrome is unsure or hears nothing), the same turn is also recorded (echo cancellation and noise suppression on) and transcribed on our server by gpt-4o-transcribe in Kannada, with a 2.5-second cap. If both agree, Mahiti shows "✓ checked twice"; if they differ, it does not guess: it shows both and asks "ಒಂದು ಅಥವಾ ಎರಡು?" (for names, the second spelling joins the name cards). Text made only of the prompt's hint words is dropped. It is on when `OPENAI_API_KEY` is set; `?ears=chrome` turns it off (for slow Wi-Fi). **Privacy:** audio is sent only for that one turn, is not stored on the server, and is never logged.
 - **Mishearing:** the place you say is always read back for a yes/no. If the speech engine is unsure (low confidence), Mahiti reads back what it heard and asks if that is what you meant. If nothing is heard twice, it opens a text box without losing the conversation. Kannada and Devanagari digits become 0-9.
 - Typing is only a fallback for accessibility. Every step can be done by voice.
 

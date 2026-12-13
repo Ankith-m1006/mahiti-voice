@@ -210,6 +210,12 @@ export const SAY = {
   field_place: { en: 'place', kn: 'ಸ್ಥಳ', hi: 'स्थान' },
   field_bpl: { en: 'BPL status', kn: 'ಬಿಪಿಎಲ್ ವಿವರ', hi: 'बीपीएल स्थिति' },
   field_ward: { en: 'ward', kn: 'ವಾರ್ಡ್', hi: 'वार्ड' },
+  heardTwoWays: {
+    en: 'I heard this two ways. One: {a}. Two: {b}. Which is right, one or two?',
+    kn: 'ನಾನು ಎರಡು ರೀತಿ ಕೇಳಿದೆ. ಒಂದು: {a}. ಎರಡು: {b}. ಯಾವುದು ಸರಿ, ಒಂದು ಅಥವಾ ಎರಡು?',
+    hi: 'मैंने दो तरह सुना। एक: {a}। दो: {b}। कौन-सा सही है, एक या दो?',
+  },
+  pickOneOrTwo: { en: 'Please say one or two.', kn: 'ದಯವಿಟ್ಟು ಒಂದು ಅಥವಾ ಎರಡು ಎನ್ನಿ.', hi: 'कृपया एक या दो बोलिए।' },
   appealIntro: {
     en: 'Here is your First Appeal. It goes to the First Appellate Authority. You can file it until {date}.',
     kn: 'ಇದು ನಿಮ್ಮ ಪ್ರಥಮ ಮೇಲ್ಮನವಿ. ಇದು ಪ್ರಥಮ ಮೇಲ್ಮನವಿ ಪ್ರಾಧಿಕಾರಿಗೆ ಹೋಗುತ್ತದೆ; {date} ರವರೆಗೆ ಸಲ್ಲಿಸಬಹುದು.',
@@ -424,6 +430,7 @@ export const UI = {
   tapWhenReady: { en: 'Tap the orb when you are ready to speak.', kn: 'ಮಾತನಾಡಲು ಸಿದ್ಧವಾದಾಗ ಗುಂಡಿಯನ್ನು ಒತ್ತಿ.', hi: 'बोलने के लिए तैयार हों तो गोला दबाएँ।' },
   yesBtn: { en: 'Yes', kn: 'ಹೌದು', hi: 'हाँ' },
   noBtn: { en: 'No', kn: 'ಇಲ್ಲ', hi: 'नहीं' },
+  checking: { en: 'CHECKING TWICE…', kn: 'ಎರಡನೇ ಬಾರಿ ಪರಿಶೀಲಿಸುತ್ತಿದೆ…', hi: 'दोबारा जाँच रहा है…' },
   readyLabel: { en: 'READY', kn: 'READY · ಸಿದ್ಧ', hi: 'READY · तैयार' },
   pointOk: { en: 'Is point {n} right?', kn: 'ಅಂಶ {n} ಸರಿಯೇ?', hi: 'बिंदु {n} ठीक है?' },
   fullText: { en: 'Full text', kn: 'ಪೂರ್ಣ ಪಠ್ಯ', hi: 'पूरा पाठ' },

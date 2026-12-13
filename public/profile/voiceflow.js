@@ -7,6 +7,8 @@
 import { nameCandidates, pickNumber, spokenDigits, groupDigits, checkNumber, spokenIfsc, ifscValid, spokenDate, showDate } from '/profile/voicekit.js';
 import { mask, refuse, SENSITIVE } from '/profile/vault.js';
 import { transliterate, hasIndic } from '/extension/lib/formkit.js';
+import { shouldCheck, mergeHeard } from '/shared/ears.js';
+import { earsOn, startClip, askEars } from '/shared/earsclient.js';
 
 const $ = (id) => document.getElementById(id);
 const vault = () => window.mahitiProfile.vault;
@@ -42,7 +44,9 @@ function say(text) {
 }
 
 let pending = null; // resolves the current hear() with { text, alts }
-function hear() {
+// kind: 'name' | 'number' | 'ifsc' | 'address' | null. For those kinds the
+// same turn is also checked by the second listening layer.
+function hearChrome() {
   return new Promise((resolve) => {
     pending = resolve;
     $('vheard').textContent = '🎤 …';
@@ -55,17 +59,41 @@ function hear() {
     rec.onresult = (e) => {
       const r = e.results[e.results.length - 1];
       $('vheard').textContent = `ನೀವು · “${r[0].transcript}”`;
-      if (r.isFinal) got = { text: r[0].transcript.trim(), alts: Array.from(r).map((a) => a.transcript.trim()) };
+      if (r.isFinal) got = { text: r[0].transcript.trim(), alts: Array.from(r).map((a) => a.transcript.trim()), confidence: r[0].confidence };
     };
     rec.onend = () => { if (pending === resolve) { pending = null; resolve(got ?? { text: '', alts: [] }); } };
     rec.onerror = () => {};
     try { rec.start(); window.__mahitiRec = rec; } catch { /* typed box or buttons */ }
   });
 }
+
+async function hear(kind = null) {
+  const layer = kind && (await earsOn());
+  const clip = layer ? await startClip() : null;
+  const h = await hearChrome();
+  if (!clip) return h;
+  const blob = await clip.stop();
+  if (h.typed || !shouldCheck({ field: kind, confidence: h.confidence, chromeText: h.text })) return h;
+  const r = await askEars(blob, kind);
+  const m = mergeHeard({ chrome: h.text, ears: r?.text, field: kind, prompt: r?.prompt });
+  if (m.status === 'agree') { $('vheard').textContent = `ನೀವು · “${h.text}” ✓ checked twice`; return h; }
+  if (m.status === 'ears-only') return { text: m.use, alts: [m.use] };
+  if (m.status !== 'differ') return h;
+  // Names: the second spelling joins the spelling cards.
+  if (kind === 'name') return { ...h, alts: [...h.alts, m.choices[1]] };
+  // Anything else: do not guess; ask which one.
+  const box = $('vcards');
+  box.innerHTML = '';
+  m.choices.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'vcard'; b.innerHTML = `<span class="no">${i + 1}</span><span class="kn"></span>`; b.querySelector('.kn').textContent = c; b.addEventListener('click', () => answer(String(i + 1))); box.appendChild(b); });
+  await say(`ನಾನು ಎರಡು ರೀತಿ ಕೇಳಿದೆ. ಒಂದು: ${m.choices[0]}. ಎರಡು: ${m.choices[1]}. ಯಾವುದು ಸರಿ?`);
+  const n = pickNumber((await hearChrome()).text);
+  box.innerHTML = '';
+  return { text: m.choices[(n || 1) - 1] ?? m.choices[0], alts: [m.choices[(n || 1) - 1] ?? m.choices[0]] };
+}
 function answer(text) { // from a button or the typed box
   try { window.__mahitiRec?.abort(); } catch { /* ignore */ }
   const p = pending; pending = null;
-  p?.({ text, alts: [text] });
+  p?.({ text, alts: [text], typed: true });
 }
 
 function buttons(list) {
@@ -102,7 +130,7 @@ async function askName(field, question) {
   for (let round = 0; round < 3; round += 1) {
     clearStage(); SKIPONLY();
     await say(question);
-    const h = await hear();
+    const h = await hear('name');
     if (!h.text) continue;
     if (SKIP.test(h.text.trim())) return null;
     let model = [];
@@ -149,7 +177,7 @@ async function askNumber(field, kind, question) {
   for (let round = 0; round < 4; round += 1) {
     clearStage(); SKIPONLY();
     await say(question);
-    const h = await hear();
+    const h = await hear('number');
     if (SKIP.test(h.text.trim())) return null;
     digits += spokenDigits(h.text);
     const c = checkNumber(kind, digits);
@@ -189,7 +217,7 @@ async function askIfsc(field, question) {
   for (let round = 0; round < 3; round += 1) {
     clearStage(); SKIPONLY();
     await say(question);
-    const h = await hear();
+    const h = await hear('ifsc');
     if (SKIP.test(h.text.trim())) return null;
     const code = spokenIfsc(h.text);
     $('vread').textContent = code;
@@ -224,7 +252,7 @@ async function askText(field, question) {
   for (let round = 0; round < 3; round += 1) {
     clearStage(); SKIPONLY();
     await say(question);
-    const h = await hear();
+    const h = await hear('address');
     if (SKIP.test(h.text.trim()) || !h.text) { if (SKIP.test(h.text.trim())) return null; continue; }
     const v = h.text.trim();
     $('vread').textContent = v;

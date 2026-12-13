@@ -24,7 +24,7 @@ test('with no keys: page, health, rules, draft, pdf and appeal all work', async 
     assert.match(await page.text(), /Mahiti Voice/);
 
     const health = await (await fetch(`${base}/api/health`)).json();
-    assert.deepEqual(health, { ok: true, llm: false, speech: false });
+    assert.deepEqual(health, { ok: true, llm: false, speech: false, ears: false });
 
     const r = await (await fetch(`${base}/api/rules`)).json();
     assert.ok(r.sources.length > 20);

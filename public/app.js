@@ -11,6 +11,9 @@ import { wardNumber, isCommand, hasWardWord, turnLooksIncomplete } from './share
 import { guideStart, guideHandle, factText, docsOf } from './shared/guide.js';
 import { track, parseFiledOn, wantsAppeal, paperOrOnline, icsFor } from './shared/tracker.js';
 import { buildDraft, addDays } from './shared/drafter.js';
+import { shouldCheck, mergeHeard } from './shared/ears.js';
+import { earsOn, startClip, askEars } from './shared/earsclient.js';
+import { pickNumber } from './profile/voicekit.js';
 
 const $ = (id) => document.getElementById(id);
 const ui = (key, vars) => t(UI, key, app.lang, vars);
@@ -182,6 +185,15 @@ function submit(text, confidence, { silentUser = false } = {}) {
   if (app.mode === 'guide') { guideSubmit(text); return; }
   if (app.mode === 'requests') { requestsSubmit(text); return; }
   if (!app.state) return;
+  if (app.earsChoice) {
+    const n = pickNumber(text);
+    const pickedText = n && app.earsChoice[n - 1] ? app.earsChoice[n - 1] : (app.earsChoice.includes(text) ? text : null);
+    if (!pickedText) { reply([t(SAY, 'pickOneOrTwo', app.lang)]); return; }
+    app.earsChoice = null;
+    renderChoices();
+    text = pickedText;
+    silentUser = false;
+  }
   if (text && !app.startedAt) app.startedAt = Date.now();
   if (!silentUser && text) addMsg('user', text);
   const r = handle(app.state, { text, confidence }, { rules: app.rules });
@@ -206,6 +218,13 @@ function renderChoices() {
   const s = app.state;
   box.innerHTML = '';
   let opts = null;
+  if (app.earsChoice) {
+    box.innerHTML = '';
+    document.body.classList.add('choosing');
+    box.classList.remove('hidden');
+    app.earsChoice.forEach((c, i) => box.append(el('button', { type: 'button', class: 'btn', onclick: () => { abortListening(); stopSpeaking(); submit(String(i + 1), 1, { silentUser: true }); } }, `${i + 1} · ${c}`)));
+    return;
+  }
   if (app.mode === 'rti' && s && ['confirm_place', 'ask_bpl', 'confirm_heard'].includes(s.stage)) {
     opts = [['yes', ui('yesBtn'), 'yes'], ['no', ui('noBtn'), '']];
   } else if (app.mode === 'rti' && s?.stage === 'choose_office' && s.options) {
@@ -423,6 +442,11 @@ function startListening() {
   if (app.listening) return;
   if (app.serverListen && window.MediaRecorder && navigator.mediaDevices?.getUserMedia && !app.recordFailed) { startRecording(); return; }
   if (!SR) return;
+  // Second listening layer: for place, name and address answers, record the
+  // same turn so it can be checked by our server's transcription.
+  const EARS_KIND = { ask_place: 'address', ask_name: 'name', ask_address: 'address' };
+  const kind = app.mode === 'rti' && !app.earsChoice ? EARS_KIND[app.state?.stage] : null;
+  const clipP = kind ? earsOn().then((on) => (on ? startClip() : null)) : Promise.resolve(null);
   const rec = new SR();
   rec.lang = LANGS[app.lang].speech;
   rec.interimResults = true;
@@ -489,7 +513,20 @@ function startListening() {
     // Silence: stop quietly and wait for a tap, never nag in a loop.
     if (!finalText.trim()) { $('heard').textContent = ui('tapWhenReady'); return; }
     const chosen = segments === 1 ? pickHeard(finalText.trim(), alts) : finalText.trim();
-    submit(chosen, chosen === finalText.trim() ? confidence : 1);
+    clipP.then(async (clip) => {
+      const blob = clip ? await clip.stop() : null;
+      if (!blob || !shouldCheck({ field: kind, confidence, chromeText: chosen })) { submit(chosen, chosen === finalText.trim() ? confidence : 1); return; }
+      $('status').textContent = ui('checking');
+      const r = await askEars(blob, kind);
+      const m = mergeHeard({ chrome: chosen, ears: r?.text, field: kind, prompt: r?.prompt });
+      setStatus();
+      if (m.status === 'agree') { submit(chosen, 1); $('heard').textContent = `${ui('you')} · “${chosen}” ✓ checked twice`; return; }
+      if (m.status !== 'differ') { submit(m.use || chosen, 1); return; }
+      // The two listeners disagree: do not guess, ask which one.
+      app.earsChoice = m.choices;
+      renderChoices();
+      reply([t(SAY, 'heardTwoWays', app.lang, { a: m.choices[0], b: m.choices[1] })]);
+    });
   };
   try {
     rec.start();
