@@ -69,3 +69,21 @@ test('short Indic command words only match whole words', async () => {
   assert.ok(isCommand('ना', 'no'));
   assert.ok(!isCommand('ರಸ್ತೆ ಹಾಳಾಗಿದೆ', 'yes'));
 });
+
+test('natural spoken answers: ಇದೆ for having a BPL card, ಅಷ್ಟೇ for done, ಬದಲಾವಣೆ for change', async () => {
+  const { isCommand } = await import('../public/shared/lexicon.js');
+  const { start, handle } = await import('../public/shared/flow.js');
+  const { loadRules } = await import('../src/rules.js');
+  assert.ok(isCommand('ಅಷ್ಟೇ', 'done'));
+  assert.ok(isCommand('ಬದಲಾವಣೆ ಬೇಕು', 'change'));
+  assert.ok(isCommand('ಹಾಂ', 'yes'));
+  const ctx = { rules: loadRules(), today: '2026-12-13' };
+  const go = (bplAnswer) => {
+    let r = start('kn');
+    for (const t of ['ನನ್ನ ಪಿಂಚಣಿ ನಿಂತಿದೆ', 'ಗುಬ್ಬಿ ತಾಲ್ಲೂಕು', 'ಹೌದು', '2026', 'ಸಿದ್ದಮ್ಮ', 'ಗುಬ್ಬಿ', bplAnswer]) r = handle(r.state, { text: t }, ctx);
+    return r.state;
+  };
+  assert.equal(go('ಕಾರ್ಡ್ ಇದೆ').draft.bpl, true);
+  assert.equal(go('ಇಲ್ಲ').draft.bpl, false);
+  assert.equal(go('ಕಾರ್ಡ್ ಇಲ್ಲ').draft.bpl, false);
+});

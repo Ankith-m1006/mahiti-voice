@@ -224,8 +224,9 @@ function step(state, text, ctx) {
 
     case 'ask_bpl': {
       let bpl = null;
-      if (isCommand(text, 'yes')) bpl = true;
-      else if (isCommand(text, 'no')) bpl = false;
+      // "ಇದೆ" / "है" / "I have" answer "do you have a card?" as yes.
+      if (isCommand(text, 'no')) bpl = false;
+      else if (isCommand(text, 'yes') || (wordCount(text) <= 4 && /ಇದೆ|ಇದೆಯೆ|\bhai\b|है|\bhave\b/i.test(text))) bpl = true;
       if (bpl === null) return failed(state, 'yesOrNo');
       const data = { ...d, bpl };
       const draft = buildDraft({ ...data, lang: state.lang, today: ctx.today }, ctx.rules);
