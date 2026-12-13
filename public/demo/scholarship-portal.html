@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23174a3c'/%3E%3C/svg%3E">
+<title>DEMO · Scholarship Portal (made-up schemes for the Mahiti demo)</title>
+<style>
+  body { margin: 0; font: 14px/1.55 Arial, "Noto Sans Kannada", sans-serif; color: #222; background: #f6f7f5; }
+  .bar { background: #174a3c; color: #fff; padding: 12px 40px; display: flex; justify-content: space-between; align-items: center; }
+  .bar b { font-size: 17px; }
+  .demo { background: #fff4e5; color: #8a4508; padding: 6px 40px; font-size: 12px; }
+  main { padding: 20px 40px 60px; max-width: 980px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .intro { margin: 0 0 18px; color: #444; }
+  .schemes { display: grid; gap: 14px; }
+  section.scheme { background: #fff; border: 1px solid #d8dcd6; border-left: 5px solid #174a3c; padding: 12px 16px; }
+  section.scheme h2 { font-size: 17px; margin: 0 0 6px; color: #174a3c; }
+  section.scheme p { margin: 4px 0; }
+  section.scheme ul { margin: 2px 0 4px 20px; padding: 0; }
+  h2.form-title { margin: 28px 0 8px; font-size: 18px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #c9c9c9; }
+  td { padding: 8px 12px; border-bottom: 1px solid #ddd; vertical-align: middle; }
+  td.l { width: 300px; background: #f2f2f2; }
+  input[type=text], select { width: 260px; padding: 5px 8px; border: 1px solid #9a9a9a; font: inherit; }
+  .cap { display: inline-block; padding: 4px 10px; background: repeating-linear-gradient(45deg,#ddd 0 4px,#eee 4px 8px); font-style: italic; letter-spacing: 3px; margin-right: 10px; }
+  .actions { margin-top: 14px; display: flex; gap: 10px; align-items: center; }
+  button { padding: 7px 18px; background: #174a3c; color: #fff; font-weight: 700; border: 0; cursor: pointer; }
+  #sent { color: #8a4508; font-weight: 700; }
+</style>
+<!-- The Mahiti helper, loaded straight from this server so the demo works even without the extension. -->
+<script src="/extension/content.js" defer></script>
+</head>
+<body>
+  <div class="bar"><b>Demo Scholarship Portal</b><span>Student services · DEMO</span></div>
+  <div class="demo">DEMO PAGE for Mahiti Voice. These schemes are made up for the demo; this is not a government website and nothing here is sent anywhere.</div>
+  <main>
+    <h1>Demo Scholarship Portal</h1>
+    <p class="intro">Scholarships for school and college students for the academic year 2026-27. Read the eligibility for each scheme, keep the documents ready, then apply below.</p>
+
+    <div class="schemes">
+      <section class="scheme">
+        <h2>Pre-Matric Scholarship (Demo)</h2>
+        <p>Who can apply: Students in Class 9 or Class 10 from SC or ST families with annual family income below ₹2,50,000.</p>
+        <p>Amount: ₹3,500 per year</p>
+        <p>Last date to apply: 31 January 2027</p>
+        <p>Documents needed:</p>
+        <ul><li>Aadhaar card</li><li>Caste certificate</li><li>Income certificate</li><li>Previous year marks card</li><li>Bank passbook</li></ul>
+      </section>
+
+      <section class="scheme">
+        <h2>Post-Matric Scholarship (Demo)</h2>
+        <p>Who can apply: Students in PUC, degree or diploma courses from SC, ST or OBC families with annual family income below ₹2,50,000.</p>
+        <p>Amount: Up to ₹12,000 per year</p>
+        <p>Last date to apply: 15 February 2027</p>
+        <p>Documents needed:</p>
+        <ul><li>Aadhaar card</li><li>Caste certificate</li><li>Income certificate</li><li>College fee receipt</li><li>Previous year marks card</li><li>Bank passbook</li></ul>
+      </section>
+
+      <section class="scheme">
+        <h2>Merit Scholarship for Girls (Demo)</h2>
+        <p>Who can apply: Girl students in degree courses who scored at least 60% in PUC. Any category. Annual family income below ₹6 lakh.</p>
+        <p>Amount: ₹10,000 per year</p>
+        <p>Last date to apply: 28 February 2027</p>
+        <p>Documents needed:</p>
+        <ul><li>Aadhaar card</li><li>PUC marks card</li><li>Income certificate</li><li>Bank passbook</li></ul>
+      </section>
+    </div>
+
+    <h2 class="form-title">Apply online</h2>
+    <form id="f" autocomplete="off">
+      <table>
+        <tr><td class="l">Scheme *</td><td>
+          <select name="scheme" required>
+            <option value="">-- Select --</option>
+            <option value="PRE">Pre-Matric Scholarship (Demo)</option>
+            <option value="POST">Post-Matric Scholarship (Demo)</option>
+            <option value="GIRLS">Merit Scholarship for Girls (Demo)</option>
+          </select></td></tr>
+        <tr><td class="l">Student name (in English) *</td><td><input type="text" name="name" pattern="[A-Za-z .]+" required></td></tr>
+        <tr><td class="l">Gender *</td><td>
+          <label><input type="radio" name="gender" value="M"> Male</label> &nbsp;
+          <label><input type="radio" name="gender" value="F"> Female</label> &nbsp;
+          <label><input type="radio" name="gender" value="O"> Other</label></td></tr>
+        <tr><td class="l">Category *</td><td>
+          <select name="category"><option value="">-- Select --</option><option value="SC">SC</option><option value="ST">ST</option><option value="OBC">OBC</option><option value="GEN">General</option></select></td></tr>
+        <tr><td class="l">Course / Class *</td><td>
+          <select name="course"><option value="">-- Select --</option><option value="C9">Class 9</option><option value="C10">Class 10</option><option value="PUC">PUC</option><option value="DEG">Degree</option><option value="DIP">Diploma</option></select></td></tr>
+        <tr><td class="l">Annual family income (₹) *</td><td><input type="text" name="income" inputmode="numeric"></td></tr>
+        <tr><td class="l">District *</td><td><input type="text" name="district"></td></tr>
+        <tr><td class="l">Captcha *</td><td><span class="cap">p4Rk8</span><input type="text" name="captcha" style="width:110px"></td></tr>
+      </table>
+      <div class="actions"><button type="submit">Submit</button><span id="sent"></span></div>
+    </form>
+  </main>
+  <script>
+    document.getElementById('f').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('sent').textContent = 'Demo form: nothing was sent.';
+    });
+  </script>
+</body>
+</html>

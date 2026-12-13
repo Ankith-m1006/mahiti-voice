@@ -12,6 +12,7 @@ import { transliterate, hasIndic } from '../extension/lib/formkit.js';
 import { recordStat, stats } from './stats.js';
 import { verbxEnabled, stt, translate } from './verbx.js';
 import { voiceEnabled, speakLine } from './voice.js';
+import { readPage } from './pageread.js';
 
 function validDraft(d) {
   return d && typeof d === 'object' && Array.isArray(d.langs) && d.langs.length >= 1 && d.langs.length <= 2
@@ -92,6 +93,13 @@ export function createApp() {
   // Facts for "How do I apply", each with its source and verified flag.
   app.get('/api/services', (req, res) => {
     try { res.json(JSON.parse(readFileSync(join(rootDir, 'rules', 'services-karnataka.json'), 'utf8'))); } catch { res.status(500).json({ error: 'services unavailable' }); }
+  });
+
+  // The extension's page guide: visible page text in, grounded schemes out.
+  app.post('/api/page-read', async (req, res) => {
+    const blocks = req.body?.blocks;
+    if (!Array.isArray(blocks) || !blocks.length) return res.status(400).json({ error: 'blocks required' });
+    try { res.json(await readPage(blocks)); } catch { res.status(500).json({ error: 'could not read the page' }); }
   });
 
   app.get('/api/health', (req, res) => {

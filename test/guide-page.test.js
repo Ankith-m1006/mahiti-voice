@@ -76,3 +76,34 @@ test('plain reader finds schemes, deadlines and documents without a model', () =
   assert.equal(r.schemes[0].deadline, '28 February 2027');
   assert.deepEqual(r.schemes[0].documents, ['Aadhaar card', 'PUC marks card']);
 });
+
+test('page reader: model facts are grounded; a model inventing a scheme or a date is ignored', async () => {
+  const { readPage } = await import('../src/pageread.js');
+  const blocks = [
+    { id: 'b1', tag: 'h1', text: 'Demo Scholarship Portal' },
+    { id: 'b2', tag: 'h2', text: 'Post-Matric Scholarship (Demo)' },
+    { id: 'b3', tag: 'p', text: 'Who can apply: Students in PUC, degree or diploma courses from SC, ST or OBC families with annual family income below ₹2,50,000.' },
+    { id: 'b4', tag: 'p', text: 'Last date to apply: 15 February 2027' },
+    { id: 'b5', tag: 'p', text: 'Documents needed:' },
+    { id: 'b6', tag: 'li', text: 'Income certificate' },
+  ];
+  process.env.OPENAI_API_KEY = 'test';
+  const model = {
+    portal: { name: 'Demo Scholarship Portal', name_kn: 'ಡೆಮೊ ವಿದ್ಯಾರ್ಥಿ ವೇತನ ಪೋರ್ಟಲ್', source: ['b1'] },
+    schemes: [
+      { name: 'Post-Matric Scholarship (Demo)', name_kn: 'ಮೆಟ್ರಿಕ್ ನಂತರದ ವಿದ್ಯಾರ್ಥಿ ವೇತನ', who: 'Students in PUC, degree or diploma courses from SC, ST or OBC families with annual family income below ₹2,50,000.', who_kn: 'ಪಿಯುಸಿ...', deadline: '31 March 2027', documents: ['Income certificate'], documents_kn: ['ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ'], source: ['b2', 'b3', 'b4', 'b6'] },
+      { name: 'Free Laptop Scheme', source: ['b2'] },
+    ],
+  };
+  const fetchImpl = async () => new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(model) } }] }));
+  const r = await readPage(blocks, { fetchImpl });
+  delete process.env.OPENAI_API_KEY;
+  assert.equal(r.engine, 'model+grounded');
+  assert.equal(r.schemes.length, 1);
+  assert.equal(r.schemes[0].deadline, '15 February 2027'); // the model's wrong date is dropped; the page's own date is used
+  assert.deepEqual(r.schemes[0].documents_kn, ['ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ']);
+  assert.equal(r.schemes[0].rules.maxIncome, 250000);
+  const plain = await readPage(blocks);
+  assert.equal(plain.engine, 'plain');
+  assert.equal(plain.schemes[0].deadline, '15 February 2027');
+});
