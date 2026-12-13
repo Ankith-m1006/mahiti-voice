@@ -17,7 +17,7 @@
       notMatched: 'ಸರಿಯಾಗಿ ಸಿಗಲಿಲ್ಲ. ಮತ್ತೆ ಹೇಳಿ, ಅಥವಾ ಬಿಡಿ ಎನ್ನಿ.', captcha: 'ಇದು ಕ್ಯಾಪ್ಚಾ. ಇದನ್ನು ನೀವೇ ಟೈಪ್ ಮಾಡಿ.', otp: 'ಇದು ಒಟಿಪಿ. ಇದನ್ನು ನೀವೇ ಟೈಪ್ ಮಾಡಿ.',
       file: 'ಈ ಫೈಲ್ ಅನ್ನು ನೀವೇ ಲಗತ್ತಿಸಿ.', done: 'ಎಲ್ಲಾ ತುಂಬಿದೆ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ, ಸಲ್ಲಿಸುವ ಬಟನ್ ನೀವೇ ಒತ್ತಿ.', stopped: 'ನಿಲ್ಲಿಸಿದೆ.', none: 'ಈ ಪುಟದಲ್ಲಿ ತುಂಬಬೇಕಾದ ಜಾಗ ಸಿಗಲಿಲ್ಲ.',
       ok: 'ಸರಿ · ಮುಂದೆ', redo: 'ಬದಲಿಸಿ', skip: 'ಬಿಡಿ', stop: 'ನಿಲ್ಲಿಸಿ', type: 'ಟೈಪ್ ಮಾಡಿ…', send: 'ಕಳುಹಿಸಿ',
-      foot: 'Skips captcha and OTP · never submits', badgeFilled: '✓ filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
+      foot: 'Skips captcha and OTP · never submits', badgeFilled: 'filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
       forget: 'ನನ್ನ ಮಾಹಿತಿ ಮರೆತುಬಿಡಿ', askPin: 'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ {what} ಉಳಿಸಿದ್ದೀರಿ. ಬಳಸಲು PIN ಟೈಪ್ ಮಾಡಿ, ಅಥವಾ ಬಿಡಿ ಎನ್ನಿ.', badPin: 'PIN ಸರಿ ಇಲ್ಲ. ಮತ್ತೆ ಟೈಪ್ ಮಾಡಿ, ಅಥವಾ ಬಿಡಿ ಎನ್ನಿ.', offerLast4: '{what} ಕೊನೆಯ 4 ಅಂಕೆ {last4}. ಹಾಕಲೇ?', aadhaarWord: 'ಆಧಾರ್', accountWord: 'ಖಾತೆ', rationWord: 'ಪಡಿತರ ಚೀಟಿ', openPdf: 'PDF ಅನ್ನು ಮಾಹಿತಿಯಲ್ಲಿ ತೆರೆಯಿರಿ', reading: 'ಈ ಪುಟವನ್ನು ಓದುತ್ತಿದ್ದೇನೆ…',
       portalIs: 'ಇದು {name}.', nSchemes: 'ಇಲ್ಲಿ {n} ಯೋಜನೆಗಳಿವೆ.', schemeLine: '{name}. ಕೊನೆಯ ದಿನಾಂಕ {date}.', schemeNoDate: '{name}.',
       askCheck: 'ನಿಮಗೆ ಯಾವುದು ಸಿಗಬಹುದು ಎಂದು ನೋಡೋಣವೇ? ಕೆಲವು ಸಣ್ಣ ಪ್ರಶ್ನೆ ಕೇಳುತ್ತೇನೆ.', checkBtn: 'ಅರ್ಹತೆ ನೋಡಿ', fillBtn: 'ಅರ್ಜಿ ತುಂಬಿಸಿ',
@@ -43,7 +43,7 @@
       notMatched: 'I could not match that. Say it again, or say skip.', captcha: 'This is a captcha. Please type it yourself.', otp: 'This is an OTP. Please type it yourself.',
       file: 'Please attach this file yourself.', done: 'All filled. Please check and press Submit yourself.', stopped: 'Stopped.', none: 'I found no fields to fill on this page.',
       ok: 'OK · next', redo: 'Change', skip: 'Skip', stop: 'Stop', type: 'Type…', send: 'Send',
-      foot: 'Skips captcha and OTP · never submits', badgeFilled: '✓ filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
+      foot: 'Skips captcha and OTP · never submits', badgeFilled: 'filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
       forget: 'Forget my answers', askPin: 'Your profile has your {what}. Type your PIN to use it, or say skip.', badPin: 'That PIN is not right. Type it again, or say skip.', offerLast4: '{what} ending {last4}. Fill it?', aadhaarWord: 'Aadhaar', accountWord: 'account number', rationWord: 'ration card', openPdf: 'Open PDF in Mahiti', reading: 'Reading this page…',
       portalIs: 'This is {name}.', nSchemes: 'It lists {n} schemes.', schemeLine: '{name}. Last date {date}.', schemeNoDate: '{name}.',
       askCheck: 'Shall we see which ones may suit you? A few quick questions.', checkBtn: 'Check eligibility', fillBtn: 'Fill the form',
@@ -68,6 +68,7 @@
   const lang = new URLSearchParams(location.search).get('mahitilang') === 'en' ? 'en' : 'kn';
   const tr = (k, v = {}) => Object.entries(v).reduce((s, [a, b]) => s.split(`{${a}}`).join(b), T[lang][k] ?? T.en[k] ?? k);
 
+  const CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   let kit = null;
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const st = { fields: [], i: 0, phase: 'idle', pending: null, rec: null, running: false };
@@ -173,7 +174,8 @@
     const b = document.createElement('span');
     b.setAttribute('data-mahiti-badge', '');
     b.setAttribute('data-mahiti-ui', '');
-    b.textContent = text;
+    b.innerHTML = color === '#2f5bff' ? `${CHECK_SVG} ` : '';
+    b.append(text);
     b.style.cssText = `margin-left:10px;font:700 11px Manrope,system-ui,sans-serif;color:${color};`;
     const anchor = field.group ? field.group[field.group.length - 1].closest('label') ?? field.group[field.group.length - 1] : field.el;
     anchor.insertAdjacentElement('afterend', b);
@@ -504,7 +506,7 @@
     st.running = false;
     st.fields.forEach((x) => highlight(x, false));
     $('#count').textContent = '';
-    $('#question').textContent = '✓';
+    $('#question').innerHTML = CHECK_SVG;
     const sub = kit.findSubmit(document);
     if (sub) {
       sub.style.outline = '2px dashed #2f5bff';
@@ -902,7 +904,7 @@
       const r = results?.get(sc.name);
       const card = document.createElement('div');
       card.className = 'scheme';
-      const tag = r ? (r.status === 'maybe' ? `<span class="tag maybe">✓ ${lang === 'kn' ? 'ಅರ್ಹರಾಗಿರಬಹುದು' : 'may qualify'}</span>` : `<span class="tag no">${r.reasons.map((x) => T[lang][`why_${x}`]).join(', ')}</span>`) : '';
+      const tag = r ? (r.status === 'maybe' ? `<span class="tag maybe">${CHECK_SVG} ${lang === 'kn' ? 'ಅರ್ಹರಾಗಿರಬಹುದು' : 'may qualify'}</span>` : `<span class="tag no">${r.reasons.map((x) => T[lang][`why_${x}`]).join(', ')}</span>`) : '';
       const check = r?.unchecked?.length ? `<span class="tag check">${r.unchecked.join('; ')}</span>` : '';
       card.innerHTML = `<b></b><span class="meta"></span>${tag}${check ? `<br>${check}` : ''}`;
       card.querySelector('b').textContent = schemeName(sc);

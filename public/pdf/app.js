@@ -4,6 +4,7 @@
 
 import * as pdfjsLib from '/vendor/pdfjs/pdf.min.mjs';
 import { findSpots, SAY_KN, STAMP_KN } from '/pdf/spots.js';
+import { withIcon } from '/shared/icons.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
 const $ = (id) => document.getElementById(id);
@@ -43,9 +44,9 @@ function listenOnce() {
   const rec = new SR();
   rec.lang = 'kn-IN';
   rec.maxAlternatives = 3;
-  $('talk').textContent = '🎤 ಕೇಳುತ್ತಿದೆ…';
+  withIcon($('talk'), 'mic', 'ಕೇಳುತ್ತಿದೆ…');
   rec.onresult = (e) => { command(Array.from(e.results[0]).map((a) => a.transcript).join(' ')); };
-  rec.onend = () => { $('talk').textContent = '🎤 ಮಾತನಾಡಿ'; };
+  rec.onend = () => { withIcon($('talk'), 'mic', 'ಮಾತನಾಡಿ'); };
   try { rec.start(); } catch { /* ignore */ }
 }
 function command(t) {

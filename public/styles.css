@@ -39,6 +39,7 @@ html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: v
 body { min-height: 100dvh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; cursor: pointer; }
 .hidden { display: none !important; }
+.ic { vertical-align: -0.18em; flex: none; }
 :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
 
 /* ---------- header ---------- */
@@ -189,7 +190,7 @@ body.final #screen-talk { padding-bottom: 200px; }
 .fee-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: .82rem/1.4 var(--body); color: var(--ink-2); }
 .badge { font: 700 .66rem var(--sans); letter-spacing: .08em; color: var(--cobalt); flex: none; }
 .badge.warn { color: var(--unverified); }
-.btn { min-height: 48px; border: 0; border-radius: 14px; padding: 0 14px; font: 600 .88rem var(--body); background: var(--surface); box-shadow: var(--hair-2); color: var(--ink); text-decoration: none; display: inline-grid; place-items: center; text-align: center; }
+.btn { min-height: 48px; border: 0; border-radius: 14px; padding: 0 14px; font: 600 .88rem var(--body); background: var(--surface); box-shadow: var(--hair-2); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: .45em; text-align: center; }
 .btn.primary { min-height: 56px; border-radius: 16px; background: var(--cobalt); color: #fff; font-size: 1rem; box-shadow: 0 16px 28px -14px rgba(47,91,255,.75); }
 .btn.primary.small { min-height: 48px; font-size: .9rem; }
 .btn.dark { background: #2a2a2d; color: var(--slab-ink); box-shadow: none; }

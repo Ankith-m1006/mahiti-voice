@@ -9,6 +9,7 @@ import { mask, refuse, SENSITIVE } from '/profile/vault.js';
 import { transliterate, hasIndic } from '/extension/lib/formkit.js';
 import { shouldCheck, mergeHeard } from '/shared/ears.js';
 import { turnLooksIncomplete } from '/shared/lexicon.js';
+import { icon, withIcon } from '/shared/icons.js';
 import { earsOn, startClip, askEars } from '/shared/earsclient.js';
 
 const $ = (id) => document.getElementById(id);
@@ -54,7 +55,7 @@ let pending = null; // resolves the current hear() with { text, alts }
 function hearChrome({ expectDigits = 0, number = false } = {}) {
   return new Promise((resolve) => {
     pending = resolve;
-    $('vheard').textContent = '🎤 …';
+    withIcon($('vheard'), 'mic', '…');
     if (!SR) return;
     const rec = new SR();
     rec.lang = 'kn-IN';
@@ -108,7 +109,7 @@ async function hear(kind = null, opts = {}) {
   if (h.typed || !shouldCheck({ field: kind, confidence: h.confidence, chromeText: h.text })) return h;
   const r = await askEars(blob, kind);
   const m = mergeHeard({ chrome: h.text, ears: r?.text, field: kind, prompt: r?.prompt });
-  if (m.status === 'agree') { $('vheard').textContent = `ನೀವು · “${h.text}” ✓ checked twice`; return h; }
+  if (m.status === 'agree') { $('vheard').replaceChildren(`ನೀವು · “${h.text}” `, icon('check'), ' checked twice'); return h; }
   if (m.status === 'ears-only') return { text: m.use, alts: [m.use] };
   if (m.status !== 'differ') return h;
   // Names: the second spelling joins the spelling cards.
@@ -418,7 +419,7 @@ async function showSummary() {
     row.innerHTML = '<span><span class="k"></span><span class="v"></span></span>';
     row.querySelector('.k').textContent = label;
     row.querySelector('.v').textContent = shown;
-    const speakB = document.createElement('button'); speakB.type = 'button'; speakB.className = 'btn'; speakB.textContent = '🔊'; speakB.setAttribute('aria-label', `${label} ಕೇಳಿ`);
+    const speakB = document.createElement('button'); speakB.type = 'button'; speakB.className = 'btn'; speakB.append(icon('speaker')); speakB.setAttribute('aria-label', `${label} ಕೇಳಿ`);
     speakB.addEventListener('click', () => say(`${label}: ${v ? (SENSITIVE.has(field) ? `ಕೊನೆಯ 4 ಅಂಕೆ ${digitWords(String(v).replace(/\D/g, '').slice(-4))}` : shown) : 'ಇಲ್ಲ'}`));
     const editB = document.createElement('button'); editB.type = 'button'; editB.className = 'btn'; editB.textContent = 'ಬದಲಿಸಿ';
     editB.addEventListener('click', () => editField(fn));

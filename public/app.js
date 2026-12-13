@@ -14,6 +14,7 @@ import { buildDraft, addDays } from './shared/drafter.js';
 import { shouldCheck, mergeHeard } from './shared/ears.js';
 import { earsOn, startClip, askEars } from './shared/earsclient.js';
 import { pickNumber } from './profile/voicekit.js';
+import { icon } from './shared/icons.js';
 
 const $ = (id) => document.getElementById(id);
 const ui = (key, vars) => t(UI, key, app.lang, vars);
@@ -520,7 +521,7 @@ function startListening() {
       const r = await askEars(blob, kind);
       const m = mergeHeard({ chrome: chosen, ears: r?.text, field: kind, prompt: r?.prompt });
       setStatus();
-      if (m.status === 'agree') { submit(chosen, 1); $('heard').textContent = `${ui('you')} · “${chosen}” ✓ checked twice`; return; }
+      if (m.status === 'agree') { submit(chosen, 1); $('heard').replaceChildren(`${ui('you')} · “${chosen}” `, icon('check'), ' checked twice'); return; }
       if (m.status !== 'differ') { submit(m.use || chosen, 1); return; }
       // The two listeners disagree: do not guess, ask which one.
       app.earsChoice = m.choices;
