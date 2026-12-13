@@ -1,11 +1,13 @@
 {
   "name": "mahiti-voice",
   "version": "0.1.0",
-  "description": "File a Right to Information request by speaking, Kannada first.",
+  "description": "Mahiti: a Kannada-first voice helper for Karnataka government services. Ask for any service, get the department, documents and fee, fill forms by voice, file RTIs, follow up. Unofficial; never submits, never asks for an OTP.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "e2e": "node scripts/e2e.mjs .cache/e2e",
+    "check:live": "node scripts/checklist-live.mjs"
   },
   "license": "MIT",
   "type": "module",

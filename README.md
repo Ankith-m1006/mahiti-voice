@@ -1,5 +1,81 @@
 # Mahiti Voice (ಮಾಹಿತಿ)
 
+**Say what you need from the government in Kannada, Hindi or English; Mahiti tells you which department, what to bring and what it costs, fills the form with you by voice, and follows up until you get it.** Unofficial helper. Never submits for you, never asks for an OTP. Works for Karnataka today; the same approach works for any state.
+
+**Phone line:** call **080 6539 3623** (no smartphone needed).
+
+## What we built ourselves vs what the APIs do
+
+| We built (this repo) | We use an API for |
+|---|---|
+| The conversation: every question, read-back, correction by voice ("ward 12 not 14"), yes/no handling, end-of-turn detection ([`public/shared/flow.js`](public/shared/flow.js), [`public/shared/lexicon.js`](public/shared/lexicon.js)) | Speech to text: Chrome Web Speech (main); OpenAI `gpt-4o-transcribe` as a second check on names and numbers |
+| Kannada number, date, name and IFSC understanding; Aadhaar Verhoeff check ([`public/profile/voicekit.js`](public/profile/voicekit.js)) | Text to speech: Sarvam `bulbul:v3` → VerbX → the browser's voice |
+| Service knowledge: matching any need to 26 sourced services and 2,055 Seva Sindhu services; facts used as the files give them ([`src/knowledge.js`](src/knowledge.js)) | Wording only: `gpt-4o` phrases the answer in the person's language and picks among our candidates; it never supplies a fee or deadline |
+| Village → Grama Panchayat → taluk → district over 30,775 LGD villages, matched by sound ([`src/villages.js`](src/villages.js)) | Firecrawl reads official pages in the background (cached) |
+| RTI drafting to the Karnataka Form-A rules, PDF in two languages, first appeal ([`public/shared/drafter.js`](public/shared/drafter.js), [`src/pdf.js`](src/pdf.js)) | |
+| Sakala working days, delay and compensation; claim and RTI letters ([`extension/lib/formkit.js`](extension/lib/formkit.js), [`extension/content.js`](extension/content.js)) | |
+| Form filling helper, page guide and Watch (browser extension) ([`extension/`](extension/)) | |
+| PDF Help: finds signature / photo / date spots and explains them ([`public/pdf/`](public/pdf/)) | pdf.js and pdf-lib (bundled) |
+| Encrypted on-device profile (AES-GCM, PBKDF2 PIN) ([`public/profile/vault.js`](public/profile/vault.js)) | WebCrypto, IndexedDB |
+| Gapless sentence-by-sentence voice playback ([`public/app.js`](public/app.js), [`src/voice.js`](src/voice.js)) | |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U((Person<br/>voice / tap)) --> APP[Mahiti web app<br/>public/app.js]
+  U -. phone .-> PH[Phone line<br/>VerbX voice agent]
+  APP -- Chrome Web Speech --> STT[(Speech to text)]
+  APP -- names, numbers --> EARS[/api/ears<br/>gpt-4o-transcribe/]
+  APP --> NEED[/api/need<br/>src/knowledge.js/]
+  NEED --> KF[(knowledge/<br/>26 services, 2,055 Seva Sindhu,<br/>FAQ)]
+  NEED -. background .-> FC[Firecrawl<br/>official pages, cached]
+  NEED --> LLM[gpt-4o<br/>wording only]
+  APP --> VIL[/api/village<br/>src/villages.js/] --> LGD[(LGD villages<br/>30,775)]
+  APP --> TTS[/api/tts/] --> SAR[Sarvam] -. fails .-> VX[VerbX] -. fails .-> BR[Browser voice]
+  APP --> RTI[RTI drafter + PDF<br/>rules/*.json]
+  APP --> PROF[Profile vault<br/>on device, encrypted]
+  APP -- intent --> EXT[Extension on the form<br/>fill, never submit]
+  EXT --> WATCH[Watch: Sakala delay<br/>claim + RTI]
+  EXT --> PDF[PDF Help]
+```
+
+## Features and where they live
+
+| Feature | Files |
+|---|---|
+| Any need by voice, never asks the department | `src/knowledge.js`, `public/shared/need.js`, `public/app.js` |
+| Village lookup (GP, taluk, district) | `src/villages.js`, `knowledge/karnataka-villages.json.gz` |
+| RTI by voice, live draft, PDF, first appeal | `public/shared/flow.js`, `public/shared/drafter.js`, `src/pdf.js`, `rules/` |
+| Voice-first profile, demo profile, sign-up card | `public/profile/`, `public/app.js` |
+| Form helper + intent from "Open website" | `extension/content.js`, `extension/lib/formkit.js` |
+| Mahiti Watch (Sakala delay, compensation) | `extension/content.js`, `rules/sakala.json` |
+| PDF Help | `public/pdf/` |
+| Recent and resume; tick tracker for the demo | `public/shared/need.js`, `public/shared/ticks.js` |
+| "The centre told me X, is it true?" | `src/knowledge.js` (`checkClaim`), `knowledge/karnataka-faq.json` |
+| Second listening layer | `src/ears.js`, `public/shared/ears.js` |
+
+## Run and test
+
+```bash
+npm install
+npm start            # http://localhost:3000 (works with no keys; keys in .env add voice and AI)
+npm test             # 124 unit tests
+npm run e2e          # scripted-voice run in real Chrome: every demo, incl. the full journey
+npm run check:live   # real model + knowledge files: e-Khata in hi/kn/en, traps, claims
+```
+
+Fallback chain: Sarvam → VerbX → browser voice; knowledge files → official page → model (marked "please confirm") → file-only answer with no model; second listener off → Chrome only. Keys live only in `.env` (see `.env.example`, names only).
+
+**Privacy and safety.** Profile details stay on the device, encrypted with your PIN. Mahiti never submits a form, never signs, never asks for or stores an OTP, PIN, CVV or card number. Speech goes to Chrome's speech service; names and numbers may go to OpenAI for a second check; the text of a need goes to OpenAI for wording.
+
+**Data sources.** [LGD village directory](https://lgdirectory.gov.in/) (Ministry of Panchayati Raj, Government Open Data License, snapshot 8 Dec 2026); [Seva Sindhu](https://sevasindhu.karnataka.gov.in/) services list; [Sakala](https://sakala.kar.nic.in/) time limits; the RTI Act 2005 and Karnataka RTI Rules (`rules/`), each fact with its source URL.
+
+**What we don't know (limitations).** Pension amounts, the Bengaluru e-Khata fee, and whether new Gruha Lakshmi or Shakti applications are open now: Mahiti says "please confirm". Income/caste certificate fees conflict between sources (₹40 + ₹35 vs ₹25). The extension was tested on our demo forms, not on live government sites. Speech accuracy on rural dialects is not measured. See the full list below.
+
+---
+
+
 File a Right to Information (RTI) request by speaking, Kannada first. Hindi and English also work.
 
 You say what you want to know from the government in your own words. Mahiti asks a few short questions back by voice (where, since when, your name and address, whether you have a BPL card). It then drafts the application in the Karnataka Form-A order, reads every point back aloud, and lets you keep, change or remove each point by voice. You can also change any field at any time just by saying it ("ವಾರ್ಡ್ 12 ಅಲ್ಲ, ವಾರ್ಡ್ 14", "change the place to Gubbi"): the draft updates in place, with no restart. Before the PDF it checks the Karnataka format rules (one subject, about 150 words, no "why" questions, no central office). At the end you download a ready-to-file PDF (your language and English side by side) or copy the text.
