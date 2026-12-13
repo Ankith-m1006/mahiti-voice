@@ -27,6 +27,14 @@
       why_category: 'ವರ್ಗ ಹೊಂದುತ್ತಿಲ್ಲ', why_level: 'ಕೋರ್ಸ್ ಹೊಂದುತ್ತಿಲ್ಲ', why_gender: 'ವಿದ್ಯಾರ್ಥಿನಿಯರಿಗೆ ಮಾತ್ರ', why_income: 'ಆದಾಯ ಮಿತಿ ಮೀರಿದೆ', why_tax: 'ಆದಾಯ ತೆರಿಗೆ ಕಟ್ಟುವವರಿಗೆ ಇಲ್ಲ', checkYourself: 'ಇದನ್ನು ನೀವೇ ಪರಿಶೀಲಿಸಿ: {c}',
       docsFirst: 'ಮೊದಲು ಇವು ಸಿದ್ಧ ಇಡಿ: {docs}.', docsTitle: 'ಮೊದಲು ಸಿದ್ಧ ಇಡಿ', askSave: 'ನಿಮ್ಮ ಉತ್ತರಗಳನ್ನು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಸಲೇ? ಮುಂದಿನ ಅರ್ಜಿಯಲ್ಲಿ ತಾನಾಗಿ ತುಂಬುತ್ತೇನೆ.', saveYes: 'ಹೌದು, ಉಳಿಸಿ', saveNo: 'ಬೇಡ',
       askFill: 'ಈಗ ಅರ್ಜಿ ತುಂಬಿಸಲೇ?', readFail: 'ಈ ಪುಟವನ್ನು ಓದಲು ಆಗಲಿಲ್ಲ. ಅರ್ಜಿ ತುಂಬಿಸಬಹುದು.', remembered: 'ಹಿಂದೆ ಹೇಳಿದ್ದು: “{v}”. ತುಂಬಿದೆ. ಸರಿಯೇ?', forgotten: 'ನಿಮ್ಮ ಉಳಿಸಿದ ಮಾಹಿತಿಯನ್ನು ಅಳಿಸಿದೆ.', notUnderstood: 'ಅರ್ಥವಾಗಲಿಲ್ಲ. ಬಟನ್ ಒತ್ತಿ ಅಥವಾ ಮತ್ತೆ ಹೇಳಿ.',
+      watchReading: 'ಅರ್ಜಿಯ ಸ್ಥಿತಿ ಓದುತ್ತಿದ್ದೇನೆ…', watchLate: 'ನಿಮ್ಮ {service} ಅರ್ಜಿ {late} ಕೆಲಸದ ದಿನ ತಡವಾಗಿದೆ. ಸಕಾಲ ಕಾಲಮಿತಿ {days} ಕೆಲಸದ ದಿನ; {due} ರೊಳಗೆ ಆಗಬೇಕಿತ್ತು.',
+      watchMoney: 'ಕಾನೂನಿನಂತೆ ಸಂಬಂಧಿತ ಅಧಿಕಾರಿ ಸುಮಾರು ₹{amount} ಪರಿಹಾರ ಕೊಡಬೇಕು. ಈ ಮೊತ್ತ ಸುದ್ದಿ ವರದಿಯ ದರ, ದಯವಿಟ್ಟು ದೃಢೀಕರಿಸಿ.', watchAsk: 'ಪರಿಹಾರಕ್ಕೆ ಅರ್ಜಿ ಮತ್ತು ವಿಳಂಬದ ಕಾರಣ ಕೇಳುವ ಮಾಹಿತಿ ಹಕ್ಕು ಅರ್ಜಿ ಬರೆಯಲೇ?',
+      watchOnTime: 'ನಿಮ್ಮ {service} ಅರ್ಜಿಗೆ ಇನ್ನೂ ಸಮಯವಿದೆ: {due} ರೊಳಗೆ ಆಗಬೇಕು. ಆಗದಿದ್ದರೆ ನಾನು ನೆನಪಿಸುತ್ತೇನೆ.', watchDone: 'ನಿಮ್ಮ ಅರ್ಜಿ ಪೂರ್ಣಗೊಂಡಿದೆ.',
+      watchRejected: 'ನಿಮ್ಮ {service} ಅರ್ಜಿ ತಿರಸ್ಕೃತವಾಗಿದೆ. ಕಾರಣ ಸರಿಯಿಲ್ಲದಿದ್ದರೆ ಮೇಲ್ಮನವಿ ಹಾಕಬಹುದು; ಅನ್ಯಾಯದ ತಿರಸ್ಕಾರಕ್ಕೆ ₹1,500 ವರೆಗೆ ಪರಿಹಾರ ಇದೆ, ದಯವಿಟ್ಟು ದೃಢೀಕರಿಸಿ. ಮೇಲ್ಮನವಿ ಬರೆಯಲೇ?',
+      watchUnknown: 'ಈ ಸೇವೆಯ ಕಾಲಮಿತಿ ನನಗೆ ಗೊತ್ತಿಲ್ಲ. ಸ್ವೀಕೃತಿ ಚೀಟಿಯಲ್ಲಿ ನೋಡಿ.', writeBtn: 'ಅರ್ಜಿ ಬರೆಯಿರಿ', noThanks: 'ಬೇಡ',
+      watchWarn: 'ಗಮನಿಸಿ: ಸುಳ್ಳು ದೂರಿಗೆ ₹1,500 ವರೆಗೆ ದಂಡ ಇರಬಹುದು. ತಡ ನಿಜವಾಗಿದ್ದಾಗ ಮಾತ್ರ ಸಲ್ಲಿಸಿ. ಮಾಹಿತಿ ಏನನ್ನೂ ಸಲ್ಲಿಸುವುದಿಲ್ಲ.', lettersReady: 'ಅರ್ಜಿಗಳು ಸಿದ್ಧ. ಓದಿ, ಸಹಿ ಮಾಡಿ, ನೀವೇ ಸಲ್ಲಿಸಿ.',
+      copy: 'ನಕಲಿಸಿ', copied: 'ನಕಲಾಯಿತು', download: 'ಡೌನ್‌ಲೋಡ್', claimTitle: 'ಸಕಾಲ ಪರಿಹಾರ ಅರ್ಜಿ', rtiTitle: 'ಮಾಹಿತಿ ಹಕ್ಕು ಅರ್ಜಿ', appealTitle: 'ಮೇಲ್ಮನವಿ',
+      wService: 'ಸೇವೆ', wApplied: 'ಸಲ್ಲಿಸಿದ ದಿನ', wDue: 'ಆಗಬೇಕಿದ್ದ ದಿನ', wLate: 'ತಡ', wOwed: 'ಪರಿಹಾರ (ಅಂದಾಜು)', wDays: 'ಕೆಲಸದ ದಿನ',
       listening: 'ಕೇಳುತ್ತಿದೆ… ಮಾತನಾಡಿ', speak: 'ಒತ್ತಿ ಮಾತನಾಡಿ', noMic: 'ಮೈಕ್ ಅನುಮತಿ ಸಿಗಲಿಲ್ಲ. ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ.',
     },
     en: {
@@ -45,6 +53,14 @@
       why_category: 'category does not match', why_level: 'course does not match', why_gender: 'for girls only', why_income: 'income is above the limit', why_tax: 'not for income-tax payers', checkYourself: 'Check this yourself: {c}',
       docsFirst: 'Keep these ready first: {docs}.', docsTitle: 'KEEP READY FIRST', askSave: 'Save your answers in this browser only, so the next form fills itself?', saveYes: 'Yes, save', saveNo: 'No',
       askFill: 'Shall I fill the form now?', readFail: 'I could not read this page. I can still fill the form.', remembered: 'You told me before: “{v}”. Filled. Is that right?', forgotten: 'Your saved answers are deleted.', notUnderstood: 'I did not get that. Tap a button or say it again.',
+      watchReading: 'Reading the application status…', watchLate: 'Your {service} application is {late} working days late. The Sakala time limit is {days} working days; it was due by {due}.',
+      watchMoney: 'By law the responsible official owes you about ₹{amount} in compensation. This rate is from a news report; please confirm.', watchAsk: 'Shall I write the compensation claim and an RTI asking the reason for the delay?',
+      watchOnTime: 'Your {service} application still has time: it is due by {due}.', watchDone: 'Your application is complete.',
+      watchRejected: 'Your {service} application was rejected. If the reason is wrong you can appeal; an unjustified rejection can carry up to ₹1,500 compensation, please confirm. Shall I write the appeal?',
+      watchUnknown: 'I do not know the time limit for this service. Check your acknowledgement slip.', writeBtn: 'Write it', noThanks: 'No',
+      watchWarn: 'Note: a false complaint can be fined up to ₹1,500. File only if the delay is real. Mahiti never submits anything.', lettersReady: 'Your letters are ready. Read, sign and submit them yourself.',
+      copy: 'Copy', copied: 'Copied', download: 'Download', claimTitle: 'Sakala compensation claim', rtiTitle: 'RTI application', appealTitle: 'Appeal',
+      wService: 'Service', wApplied: 'Applied on', wDue: 'Due by', wLate: 'Late', wOwed: 'Compensation (approx.)', wDays: 'working days',
       listening: 'Listening… speak now', speak: 'Tap to speak', noMic: 'No microphone permission. Type below.',
     },
   };
@@ -111,6 +127,13 @@
     .scheme .tag.maybe { color: #2f5bff; } .scheme .tag.no { color: #6e6b66; } .scheme .tag.check { color: #b45309; }
     .docs { background: #141414; color: #f5f3ee; border-radius: 14px; padding: 10px 12px; font-size: 13px; line-height: 1.5; }
     .docs b { display: block; color: #8ea6ff; font-size: 11px; letter-spacing: .14em; margin-bottom: 4px; }
+    .watch { background: #141414; color: #f5f3ee; border-radius: 16px; padding: 12px 14px; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; }
+    .watch .k { color: #a9a6a0; } .watch .late { color: #ff9b6b; font-weight: 700; } .watch .owed { color: #8ea6ff; font-weight: 700; }
+    .letter { background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px rgba(20,20,20,.08); padding: 10px 12px; font-size: 12.5px; }
+    .letter b { display: block; margin-bottom: 4px; font-size: 13.5px; }
+    .letter pre { white-space: pre-wrap; font: 12px/1.5 "Noto Sans Kannada", system-ui, sans-serif; margin: 0 0 8px; max-height: 160px; overflow: auto; background: #f5f3ee; border-radius: 8px; padding: 8px; }
+    .letter .row2 { display: flex; gap: 8px; } .letter .row2 button { flex: 1; min-height: 40px; border: 0; border-radius: 10px; background: #f5f3ee; box-shadow: 0 0 0 1px rgba(20,20,20,.1); font-weight: 600; cursor: pointer; }
+    .warn { background: #fff4e5; color: #8a4508; border-radius: 12px; padding: 8px 10px; font-size: 12px; line-height: 1.45; }
     .forget { background: none; border: 0; padding: 0; color: #6e6b66; text-decoration: underline; font-size: 11px; cursor: pointer; min-height: 24px; }
     .foot { margin: 0; font-size: 11px; color: #6e6b66; text-align: center; }
     .close { background: none; border: 0; font-size: 20px; cursor: pointer; color: #6e6b66; min-width: 44px; min-height: 44px; }
@@ -319,6 +342,7 @@
     panel.classList.remove('hidden');
     $('.fab').classList.add('hidden');
     st.profile = await loadProfile();
+    if (looksLikeStatusPage() && !st.guided) { st.guided = true; return startWatch(); }
     if (looksLikeSchemePage() && !st.guided) { st.guided = true; return startGuide(); }
     startForm();
   }
@@ -509,6 +533,160 @@
     } catch { /* stats are optional */ }
   }
 
+
+
+  // ---------- Mahiti Watch: follow up after the person has applied ----------
+
+  function looksLikeStatusPage() {
+    const t = document.body.innerText.slice(0, 20000);
+    return /application status|status of (your )?application|track (your )?application|ಅರ್ಜಿಯ ಸ್ಥಿತಿ/i.test(t) && /gsc|application (no|number|id)|acknowledg|ಅರ್ಜಿ ಸಂಖ್ಯೆ/i.test(t);
+  }
+
+  function statusLines() {
+    const out = [];
+    for (const el of document.querySelectorAll('tr, p, li, dd, dt, div')) {
+      if (el.closest('[data-mahiti-ui]')) continue;
+      if (el.tagName === 'DIV' && el.querySelector('div, p, table, tr, li')) continue;
+      const line = (el.innerText || '').replace(/\n+/g, '\t').trim();
+      if (line && line.length < 200) out.push({ el, line });
+    }
+    return out;
+  }
+
+  async function sakalaRules() {
+    if (inExtension) return chrome.runtime.sendMessage({ type: 'sakala' });
+    return (await fetch('/api/sakala')).json();
+  }
+
+  function todayIso() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+
+  function lightLines(ls, keys) {
+    for (const el of lit) { el.style.background = ''; el.style.outline = ''; }
+    lit = [];
+    for (const k of keys) {
+      const hit = ls.find((x) => x.line.replace(/[  ]+/g, ' ').trim() === st.watch.s.labels[k]);
+      if (!hit) continue;
+      hit.el.style.background = 'rgba(47,91,255,.12)';
+      hit.el.style.outline = '2px solid rgba(47,91,255,.55)';
+      lit.push(hit.el);
+    }
+    lit[0]?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  async function startWatch() {
+    st.guiding = true;
+    panel.classList.add('guiding');
+    $('#question').textContent = T[lang].watchReading;
+    $('#count').textContent = '';
+    $('#bar').innerHTML = '';
+    const ls = statusLines();
+    const s = kit.readStatus(ls.map((x) => x.line));
+    let rules = null;
+    try { rules = await sakalaRules(); } catch { rules = null; }
+    const factId = kit.sakalaService(s.service ?? document.body.innerText.slice(0, 3000));
+    const fact = factId ? rules?.facts?.[factId] : null;
+    const days = s.timeLimit ?? (fact ? Number(fact.value) : null);
+    const today = todayIso();
+    const due = s.appliedOn && days ? kit.addWorkingDays(s.appliedOn, days) : null;
+    const late = due ? kit.workingDaysLate(due, today) : 0;
+    const owed = late ? kit.sakalaCompensation(late, rules?.facts?.sakala_compensation_scale?.value) : 0;
+    const SERVICE_KN = { sakala_income_certificate_days: 'ಆದಾಯ ಪ್ರಮಾಣ ಪತ್ರ', sakala_caste_certificate_days: 'ಜಾತಿ ಪ್ರಮಾಣ ಪತ್ರ', sakala_ration_modification_days: 'ಪಡಿತರ ಚೀಟಿ ತಿದ್ದುಪಡಿ', sakala_pension_days: 'ಪಿಂಚಣಿ' };
+    const service = (lang === 'kn' && SERVICE_KN[factId]) || s.service || (lang === 'kn' ? 'ಸೇವೆ' : 'service');
+    st.watch = { s, days, due, late, owed, service, today };
+    const fmt = (iso) => khDate(iso);
+
+    const g = $('#guide');
+    g.innerHTML = '';
+    g.classList.remove('hidden');
+    const box = document.createElement('div');
+    box.className = 'watch';
+    const row = (k, v, cls = '') => { const a = document.createElement('span'); a.className = 'k'; a.textContent = k; const b = document.createElement('span'); b.className = cls; b.textContent = v; box.append(a, b); };
+    row(T[lang].wService, service);
+    if (s.appliedOn) row(T[lang].wApplied, fmt(s.appliedOn));
+    if (due) row(T[lang].wDue, `${fmt(due)} (${days} ${T[lang].wDays})`);
+    if (s.status === 'pending' && late) { row(T[lang].wLate, `${late} ${T[lang].wDays}`, 'late'); row(T[lang].wOwed, `₹${owed}`, 'owed'); }
+    if (s.gsc) row('GSC', s.gsc);
+    g.appendChild(box);
+
+    const items = [];
+    if (s.status === 'rejected') {
+      items.push({ text: tr('watchRejected', { service }), keys: ['status', 'reason'] });
+    } else if (s.status === 'done') {
+      items.push({ text: tr('watchDone'), keys: ['status'] });
+    } else if (!due) {
+      items.push({ text: tr('watchUnknown'), keys: ['status'] });
+    } else if (late > 0) {
+      items.push({ text: tr('watchLate', { service, late, days, due: fmt(due) }), keys: ['status', 'appliedOn'] });
+      items.push({ text: tr('watchMoney', { amount: owed }), keys: ['timeLimit', 'gsc'] });
+    } else {
+      items.push({ text: tr('watchOnTime', { service, due: fmt(due) }), keys: ['appliedOn'] });
+    }
+    const go = (i) => {
+      if (i >= items.length) {
+        const canWrite = (s.status === 'pending' && late > 0) || s.status === 'rejected';
+        if (!canWrite) { lightLines(ls, []); return; }
+        const q = s.status === 'rejected' ? '' : tr('watchAsk');
+        if (q) $('#question').textContent = q;
+        showChoices([
+          { key: 'write', label: T[lang].writeBtn, words: ['ಹೌದು', 'ಸರಿ', 'ಬರೆ', 'yes', 'ok', 'write', 'हाँ'] },
+          { key: 'no', label: T[lang].noThanks, words: ['ಬೇಡ', 'ಇಲ್ಲ', 'no', 'नहीं'] },
+        ], (c) => { lightLines(ls, []); if (c.key === 'write') writeLetters(); else stop(); });
+        if (q) sayThenListen(q); else listen();
+        return;
+      }
+      lightLines(ls, items[i].keys);
+      $('#question').textContent = items[i].text;
+      speak(items[i].text, () => go(i + 1));
+    };
+    go(0);
+  }
+
+  function letterTexts() {
+    const w = st.watch;
+    const s = w.s;
+    const gsc = s.gsc ?? '________________';
+    const applied = s.appliedOn ? khDate(s.appliedOn) : '________';
+    const dueTxt = w.due ? khDate(w.due) : '________';
+    const office = (document.body.innerText.match(/Office[\t:]\s*([^\n]+)/i) ?? [])[1]?.trim() ?? '________';
+    const name = (document.body.innerText.match(/Applicant(?: name)?[\t:]\s*([^\n]+)/i) ?? [])[1]?.trim() ?? '________';
+    const today = khDate(w.today);
+    if (s.status === 'rejected') {
+      return [{ title: T[lang].appealTitle, file: 'sakala-appeal', text: lang === 'kn'
+        ? `ಇವರಿಗೆ: ಸಕಾಲ ಮೇಲ್ಮನವಿ ಪ್ರಾಧಿಕಾರಿ, ${office}\n\nವಿಷಯ: ${w.service} ಅರ್ಜಿ ತಿರಸ್ಕಾರದ ವಿರುದ್ಧ ಮೇಲ್ಮನವಿ (ಕರ್ನಾಟಕ ಸಕಾಲ ಸೇವೆಗಳ ಅಧಿನಿಯಮ, 2011)\nಜಿಎಸ್‌ಸಿ ಸಂಖ್ಯೆ: ${gsc}\n\nನಾನು ${applied} ರಂದು ${w.service} ಗಾಗಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿದ್ದೆ. ಅದನ್ನು ತಿರಸ್ಕರಿಸಲಾಗಿದೆ. ತಿರಸ್ಕಾರದ ಕಾರಣ ಸರಿಯಿಲ್ಲ ಎಂದು ನಾನು ನಂಬುತ್ತೇನೆ. ಅರ್ಜಿಯನ್ನು ಮರುಪರಿಶೀಲಿಸಿ, ಸೇವೆ ನೀಡಲು ಮತ್ತು ಅಧಿನಿಯಮದಂತೆ ಪರಿಹಾರ ನೀಡಲು ಕೋರುತ್ತೇನೆ.\n\nಹೆಸರು: ${name}\nದಿನಾಂಕ: ${today}\nಸಹಿ: ________`
+        : `To: The Sakala Appellate Authority, ${office}\n\nSubject: Appeal against rejection of my ${w.service} application (Karnataka Sakala Services Act, 2011)\nGSC number: ${gsc}\n\nI applied for ${w.service} on ${applied}. It has been rejected. I believe the reason for rejection is not correct. I request that the application be reviewed, the service be provided, and compensation be paid as per the Act.\n\nName: ${name}\nDate: ${today}\nSignature: ________` }];
+    }
+    const claim = lang === 'kn'
+      ? `ಇವರಿಗೆ: ಸಕ್ಷಮ ಅಧಿಕಾರಿ (ಸಕಾಲ), ${office}\n\nವಿಷಯ: ಸೇವೆ ವಿಳಂಬಕ್ಕೆ ಪರಿಹಾರ ಕೋರಿ ಅರ್ಜಿ (ಕರ್ನಾಟಕ ಸಕಾಲ ಸೇವೆಗಳ ಅಧಿನಿಯಮ, 2011)\nಜಿಎಸ್‌ಸಿ ಸಂಖ್ಯೆ: ${gsc}\n\nನಾನು ${applied} ರಂದು ${w.service} ಗಾಗಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿದ್ದೆ. ಸಕಾಲ ಕಾಲಮಿತಿ ${w.days} ಕೆಲಸದ ದಿನ; ಸೇವೆ ${dueTxt} ರೊಳಗೆ ಸಿಗಬೇಕಿತ್ತು. ${today} ರಂದು ಅದು ${w.late} ಕೆಲಸದ ದಿನ ತಡವಾಗಿದೆ. ಅಧಿನಿಯಮದಂತೆ ವಿಳಂಬಕ್ಕೆ ಪರಿಹಾರ ಮತ್ತು ಶೀಘ್ರ ಸೇವೆ ನೀಡಲು ಕೋರುತ್ತೇನೆ.\n\nಹೆಸರು: ${name}\nದಿನಾಂಕ: ${today}\nಸಹಿ: ________`
+      : `To: The Competent Officer (Sakala), ${office}\n\nSubject: Claim for compensation for delay in service (Karnataka Sakala Services Act, 2011)\nGSC number: ${gsc}\n\nI applied for ${w.service} on ${applied}. The Sakala time limit is ${w.days} working days, so the service was due by ${dueTxt}. As of ${today} it is ${w.late} working days late. I request compensation for the delay as per the Act, and the service at the earliest.\n\nName: ${name}\nDate: ${today}\nSignature: ________`;
+    const rti = lang === 'kn'
+      ? `ಇವರಿಗೆ: ಸಾರ್ವಜನಿಕ ಮಾಹಿತಿ ಅಧಿಕಾರಿ, ${office}\n\nವಿಷಯ: ಮಾಹಿತಿ ಹಕ್ಕು ಅಧಿನಿಯಮ, 2005 ರ ಪ್ರಕರಣ 6(1) ರ ಅಡಿಯಲ್ಲಿ ಅರ್ಜಿ\n\nಜಿಎಸ್‌ಸಿ ಸಂಖ್ಯೆ ${gsc} ಇರುವ ನನ್ನ ${w.service} ಅರ್ಜಿಗೆ ಸಂಬಂಧಿಸಿದಂತೆ:\n1) ಅರ್ಜಿಯ ಈಗಿನ ಸ್ಥಿತಿ ಮತ್ತು ಕಡತ ಟಿಪ್ಪಣಿಗಳ ಪ್ರತಿ.\n2) ಸಕಾಲ ಕಾಲಮಿತಿ ಮೀರಿದ ವಿಳಂಬಕ್ಕೆ ದಾಖಲಿಸಿರುವ ಕಾರಣಗಳು.\n3) ಅರ್ಜಿ ಈಗ ಬಾಕಿ ಇರುವ ಅಧಿಕಾರಿಯ ಹೆಸರು ಮತ್ತು ಹುದ್ದೆ.\n4) ವಿಳಂಬಕ್ಕೆ ಸಕಾಲ ಅಧಿನಿಯಮದಡಿ ಕೈಗೊಂಡ ಕ್ರಮ.\n\nಹೆಸರು: ${name}\nದಿನಾಂಕ: ${today}\nಸಹಿ: ________`
+      : `To: The Public Information Officer, ${office}\n\nSubject: Application under Section 6(1) of the Right to Information Act, 2005\n\nAbout my ${w.service} application, GSC number ${gsc}:\n1) The present status of the application and copies of the file notings.\n2) The reasons recorded for the delay beyond the Sakala time limit.\n3) The name and designation of the officer with whom it is now pending.\n4) The action taken under the Sakala Act for the delay.\n\nName: ${name}\nDate: ${today}\nSignature: ________`;
+    return [{ title: T[lang].claimTitle, file: 'sakala-compensation-claim', text: claim }, { title: T[lang].rtiTitle, file: 'rti-delay', text: rti }];
+  }
+
+  function writeLetters() {
+    const g = $('#guide');
+    const warn = document.createElement('p');
+    warn.className = 'warn';
+    warn.textContent = T[lang].watchWarn;
+    g.appendChild(warn);
+    for (const L of letterTexts()) {
+      const card = document.createElement('div');
+      card.className = 'letter';
+      const b = document.createElement('b'); b.textContent = L.title;
+      const pre = document.createElement('pre'); pre.textContent = L.text;
+      const row = document.createElement('div'); row.className = 'row2';
+      const copyB = document.createElement('button'); copyB.type = 'button'; copyB.textContent = T[lang].copy;
+      copyB.addEventListener('click', async () => { try { await navigator.clipboard.writeText(L.text); copyB.textContent = T[lang].copied; } catch { /* ignore */ } });
+      const dl = document.createElement('button'); dl.type = 'button'; dl.textContent = T[lang].download;
+      dl.addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.text], { type: 'text/plain;charset=utf-8' })); a.download = `${L.file}.txt`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); });
+      row.append(copyB, dl);
+      card.append(b, pre, row);
+      g.appendChild(card);
+    }
+    $('#question').textContent = T[lang].lettersReady;
+    speak(`${tr('lettersReady')} ${tr('watchWarn')}`);
+  }
 
   // ---------- page-aware guide ----------
   // On a page that lists schemes, Mahiti first explains the page (pointing

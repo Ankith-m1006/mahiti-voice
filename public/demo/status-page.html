@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232b4a6f'/%3E%3C/svg%3E">
+<title>DEMO · Application status (made-up record for the Mahiti demo)</title>
+<style>
+  body { margin: 0; font: 14px/1.55 Arial, "Noto Sans Kannada", sans-serif; color: #222; background: #f4f6f8; }
+  .bar { background: #2b4a6f; color: #fff; padding: 12px 40px; display: flex; justify-content: space-between; align-items: center; }
+  .bar b { font-size: 17px; }
+  .demo { background: #fff4e5; color: #8a4508; padding: 6px 40px; font-size: 12px; }
+  main { padding: 20px 40px 60px; max-width: 860px; }
+  h1 { font-size: 21px; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #c9d1da; }
+  td { padding: 9px 12px; border-bottom: 1px solid #e1e6eb; }
+  td.l { width: 260px; background: #eef2f6; font-weight: 700; }
+  .pending { color: #b45309; font-weight: 700; }
+  .note { margin-top: 14px; color: #555; font-size: 13px; }
+</style>
+<!-- The Mahiti helper, loaded straight from this server so the demo works even without the extension. -->
+<script src="/extension/content.js" defer></script>
+</head>
+<body>
+  <div class="bar"><b>Track your application</b><span>DEMO page</span></div>
+  <div class="demo">DEMO PAGE for Mahiti Voice. A made-up application record; this is not a government website and nothing here is sent anywhere.</div>
+  <main>
+    <h1>Application status</h1>
+    <table>
+      <tr><td class="l">Service</td><td>Income Certificate</td></tr>
+      <tr><td class="l">GSC number</td><td>2611 0204 1234 567</td></tr>
+      <tr><td class="l">Applicant name</td><td>Siddamma</td></tr>
+      <tr><td class="l">Office</td><td>Nadakacheri, Gubbi taluk, Tumakuru district</td></tr>
+      <tr><td class="l">Date of application</td><td>02/11/2026</td></tr>
+      <tr><td class="l">Application status</td><td class="pending">Pending at Revenue Inspector</td></tr>
+      <tr><td class="l">Sakala time limit</td><td>21 working days</td></tr>
+    </table>
+    <p class="note">Status is updated by the office handling your application.</p>
+  </main>
+</body>
+</html>

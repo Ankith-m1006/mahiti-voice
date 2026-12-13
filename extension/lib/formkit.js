@@ -522,3 +522,77 @@ export function matchLevel(text) {
   if (/\b10\b|ಹತ್ತನೇ|ಹತ್ತು|sslc|ಎಸ್ಎಸ್ಎಲ್ಸಿ/.test(t)) return 'class10';
   return findKeys(text, LEVELS)[0] ?? null;
 }
+
+// ---------- Mahiti Watch: is a service late, and what is owed ----------
+
+function isoDate(d) { return d.toISOString().slice(0, 10); }
+function utc(iso) { const [y, m, dd] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, dd)); }
+
+// Karnataka government offices close on Sundays and on the 2nd and 4th
+// Saturdays. Public holidays are not known here (the app says so).
+export function isWorkingDay(iso) {
+  const d = utc(iso);
+  const wd = d.getUTCDay();
+  if (wd === 0) return false;
+  if (wd === 6) { const nth = Math.ceil(d.getUTCDate() / 7); if (nth === 2 || nth === 4) return false; }
+  return true;
+}
+
+export function addWorkingDays(iso, n) {
+  let d = utc(iso);
+  let left = n;
+  while (left > 0) { d = new Date(d.getTime() + 86400000); if (isWorkingDay(isoDate(d))) left -= 1; }
+  return isoDate(d);
+}
+
+// Working days after `due`, up to and including `today`.
+export function workingDaysLate(due, today) {
+  if (today <= due) return 0;
+  let n = 0;
+  let d = utc(due);
+  while (isoDate(d) < today) { d = new Date(d.getTime() + 86400000); if (isWorkingDay(isoDate(d))) n += 1; }
+  return n;
+}
+
+// Graded compensation: each late day is paid at its band's rate; the total
+// never exceeds the last band's cap.
+export function sakalaCompensation(daysLate, scale) {
+  if (!daysLate || !Array.isArray(scale) || !scale.length) return 0;
+  let total = 0;
+  for (let day = 1; day <= daysLate; day += 1) {
+    const band = scale.find((b) => day >= b.from && day <= b.to) ?? scale[scale.length - 1];
+    if (day > scale[scale.length - 1].to) break;
+    total += band.per_day;
+  }
+  return Math.min(total, scale[scale.length - 1].max_total);
+}
+
+// Which Sakala service a status page is about (the rules file's fact id).
+export function sakalaService(text) {
+  const t = norm(text);
+  if (/income certificate|ಆದಾಯ ಪ್ರಮಾಣ/.test(t)) return 'sakala_income_certificate_days';
+  if (/caste certificate|ಜಾತಿ ಪ್ರಮಾಣ/.test(t)) return 'sakala_caste_certificate_days';
+  if (/ration card.*(modif|change|correction)|ಪಡಿತರ.*(ತಿದ್ದುಪಡಿ|ಬದಲಾವಣೆ)/.test(t)) return 'sakala_ration_modification_days';
+  if (/pension|ಪಿಂಚಣಿ/.test(t)) return 'sakala_pension_days';
+  return null;
+}
+
+// Read "Label: value" lines and two-cell table rows from a status page.
+// Returns { service, status, appliedOn (ISO), gsc, timeLimit, labels }.
+export function readStatus(lines) {
+  const out = { service: null, status: null, appliedOn: null, gsc: null, timeLimit: null, labels: {} };
+  for (const raw of lines) {
+    const line = String(raw).replace(/[ \u00a0]+/g, ' ').trim();
+    const m = line.match(/^([^:|\t]{2,60}?) ?(?::|\t|\|)\s*(.+)$/);
+    if (!m) continue;
+    const [, label, value] = m;
+    const l = label.toLowerCase();
+    if (/gsc|application (no|number|id)|acknowledg|ಅರ್ಜಿ ಸಂಖ್ಯೆ/.test(l)) { const g = asciiDigits(value).replace(/\s/g, '').match(/[A-Z0-9]{6,20}/i); if (g) { out.gsc = g[0]; out.labels.gsc = line; } }
+    else if (/^(application )?status|ಸ್ಥಿತಿ/.test(l)) { out.status = /reject|ತಿರಸ್ಕ/i.test(value) ? 'rejected' : /pending|under process|in progress|ಬಾಕಿ/i.test(value) ? 'pending' : /approved|issued|delivered|ಮಂಜೂರು/i.test(value) ? 'done' : value.trim(); out.labels.status = line; }
+    else if (/applied|submitted|date of application|application date|ಸಲ್ಲಿಸಿದ/.test(l)) { out.appliedOn = parseDate(value); out.labels.appliedOn = line; }
+    else if (/^service|ಸೇವೆ/.test(l)) { out.service = value.trim(); out.labels.service = line; }
+    else if (/time limit|due (in|within)|sakala days|ಕಾಲಮಿತಿ/.test(l)) { const d = asciiDigits(value).match(/\d+/); if (d) { out.timeLimit = Number(d[0]); out.labels.timeLimit = line; } }
+    else if (/reason/.test(l) && out.status === 'rejected') out.labels.reason = line;
+  }
+  return out;
+}

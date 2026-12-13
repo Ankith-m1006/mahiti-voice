@@ -102,6 +102,10 @@ export function createApp() {
     try { res.json(await readPage(blocks)); } catch { res.status(500).json({ error: 'could not read the page' }); }
   });
 
+  // Sakala time limits and compensation, each with its source, for the
+  // extension's follow-up ("Mahiti Watch").
+  app.get('/api/sakala', (req, res) => res.json(loadRules().sakala));
+
   app.get('/api/health', (req, res) => {
     res.json({ ok: true, llm: llmEnabled(), speech: voiceEnabled() });
   });

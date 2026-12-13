@@ -11,6 +11,7 @@ const FILES = {
   central: 'rules/central-rti.json',
   karnataka: 'rules/karnataka-rti.json',
   authorities: 'rules/authorities-karnataka.json',
+  sakala: 'rules/sakala.json',
 };
 
 let cache = null;

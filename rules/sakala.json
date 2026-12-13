@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "title": "Karnataka Sakala service time limits and compensation for delay",
+    "checked_on": "2026-12-13",
+    "disclaimer": "Guidance for following up on a delayed service. Time limits are per service as notified under the Karnataka Sakala Services Act, 2011; the compensation rates are from a news report of the October 2026 revision and are not yet checked against the official notification, so the app shows them with 'please confirm'. Working days skip Sundays and the 2nd and 4th Saturdays; public holidays are not known to the app."
+  },
+  "facts": {
+    "sakala_act": {
+      "value": "Karnataka Sakala Services Act, 2011",
+      "text_en": "The Karnataka Sakala Services Act, 2011 gives citizens a right to notified services within a fixed number of working days, and compensation from the responsible official for each day of delay.",
+      "law": "Karnataka Sakala Services Act, 2011",
+      "source_url": "https://sakala.kar.nic.in/",
+      "verified": false,
+      "note": "Official Sakala site named in the research doc; not fetched on the check date."
+    },
+    "sakala_income_certificate_days": {
+      "value": 21,
+      "text_en": "Income certificate: 21 working days.",
+      "law": "Seva Sindhu service page (Revenue Department)",
+      "source_url": "https://sevasindhu.karnataka.gov.in/category/Income%20Certificate.html",
+      "verified": true,
+      "checked_on": "2026-12-12"
+    },
+    "sakala_caste_certificate_days": {
+      "value": 21,
+      "text_en": "Caste certificate: 21 working days.",
+      "law": "Seva Sindhu service page (Revenue Department)",
+      "source_url": "https://sevasindhu.karnataka.gov.in/category/Caste%20Certificate.html",
+      "verified": true,
+      "checked_on": "2026-12-12"
+    },
+    "sakala_ration_modification_days": {
+      "value": 7,
+      "text_en": "Ration card modification: 7 working days.",
+      "law": "Sakala notified services list (Food, Civil Supplies and Consumer Affairs)",
+      "source_url": "https://sakala.kar.nic.in/",
+      "verified": false,
+      "note": "From the approved build brief; not checked against the Sakala services list."
+    },
+    "sakala_pension_days": {
+      "value": 45,
+      "text_en": "Social security pension (old age, widow, disability): 45 days.",
+      "law": "Seva Sindhu service page (Revenue Department)",
+      "source_url": "https://sevasindhu.karnataka.gov.in/Category/Indira%20Gandhi%20National%20Old%20Age%20Pension.html",
+      "verified": true,
+      "checked_on": "2026-12-12"
+    },
+    "sakala_compensation_scale": {
+      "value": [
+        { "from": 1, "to": 5, "per_day": 20, "max_total": 100 },
+        { "from": 6, "to": 10, "per_day": 40, "max_total": 300 },
+        { "from": 11, "to": 15, "per_day": 60, "max_total": 600 },
+        { "from": 16, "to": 20, "per_day": 80, "max_total": 1000 },
+        { "from": 21, "to": 25, "per_day": 100, "max_total": 1500 }
+      ],
+      "text_en": "Compensation for delay, revised October 2026: Rs 20 a day for days 1-5 (up to Rs 100), Rs 40 a day for days 6-10 (up to Rs 300), Rs 60 for days 11-15 (up to Rs 600), Rs 80 for days 16-20 (up to Rs 1,000) and Rs 100 for days 21-25 (up to Rs 1,500). It is paid by the responsible official and must be claimed from the competent officer, quoting the 15-digit GSC number.",
+      "law": "Karnataka Sakala Services Act, 2011, as revised in October 2026 (news report)",
+      "source_url": "https://www.thehansindia.com/news/cities/bengaluru/karnataka-revises-sakala-penalties-1133716",
+      "verified": false,
+      "checked_on": "2026-12-13"
+    },
+    "sakala_rejection_compensation": {
+      "value": 1500,
+      "text_en": "An unjustified rejection can attract compensation of up to Rs 1,500.",
+      "law": "Karnataka Sakala Services Act, 2011, as revised in October 2026 (news report)",
+      "source_url": "https://www.thehansindia.com/news/cities/bengaluru/karnataka-revises-sakala-penalties-1133716",
+      "verified": false
+    },
+    "sakala_false_complaint_fine": {
+      "value": 1500,
+      "text_en": "A false or frivolous complaint can be fined up to Rs 1,500.",
+      "law": "Karnataka Sakala Services Act, 2011, as revised in October 2026 (news report)",
+      "source_url": "https://www.thehansindia.com/news/cities/bengaluru/karnataka-revises-sakala-penalties-1133716",
+      "verified": false
+    }
+  }
+}

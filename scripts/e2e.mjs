@@ -262,6 +262,28 @@ const shot = (p, name) => p.screenshot({ path: `${out}/e2e-${name}.png` });
   await ctx.close();
 }
 
+// H. Mahiti Watch on a status page: late days, compensation, letters.
+{
+  const p = await page(`${BASE}/demo/status-page.html?browservoice`, 1280);
+  await p.waitForFunction(() => window.mahitiForm);
+  await p.evaluate(() => window.mahitiForm.start());
+  const root = () => p.evaluateHandle(() => [...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot).shadowRoot);
+  await p.waitForFunction(() => Boolean([...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot).shadowRoot.querySelector('.watch')), null, { timeout: 20000 });
+  await p.waitForTimeout(500);
+  const w = await p.evaluate(() => window.mahitiForm.state.watch);
+  ok(w && w.s.status === 'pending' && w.s.gsc === '261102041234567' && w.days === 21 && w.due === '2026-11-27', `H status read: pending, GSC, 21 days, due 27 Nov (${JSON.stringify(w && { st: w.s.status, gsc: w.s.gsc, days: w.days, due: w.due })})`);
+  ok(w.late > 0 && w.owed > 0, `H late ${w.late} working days, about ₹${w.owed} owed`);
+  await p.screenshot({ path: `${out}/e2e-H1-watch.png` });
+  await say(p, 'ಹೌದು', 600);
+  const letters = await (await root()).evaluate((r) => [...r.querySelectorAll('.letter pre')].map((x) => x.textContent));
+  ok(letters.length === 2 && letters.every((t) => t.includes('261102041234567')), 'H claim + RTI letters drafted with the GSC number');
+  ok(await (await root()).evaluate((r) => Boolean(r.querySelector('.warn'))), 'H false-complaint warning shown');
+  ok(await p.evaluate(() => !document.querySelector('form')), 'H nothing submitted (no form on the page)');
+  await p.screenshot({ path: `${out}/e2e-H2-letters.png` });
+  ok(p.errors.length === 0, `H no console errors ${p.errors.join(' | ')}`);
+  await p.close();
+}
+
 await browser.close();
 console.log(fails.length ? `\n${fails.length} FAILED` : '\nALL PASSED');
 process.exit(fails.length ? 1 : 0);
