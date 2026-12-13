@@ -22,6 +22,22 @@ Mahiti prepares. The citizen checks, signs and submits through the existing gove
 
 Built for "India Runs on Voice / Build for Bharat" (Scaler x Wispr Flow), theme: public infrastructure and civic services. Round 2 build, extended for the 13 Dec 2026 finale.
 
+**Unofficial helper.** Mahiti is not a government service and uses no government logos. "Mahiti Kanaja", Seva Sindhu, DigiLocker and the department portals belong to the Government; Mahiti only points to them.
+
+**Works for Karnataka today; the same approach works for any state.** Swap the knowledge files (services, Seva Sindhu-style list, village directory, FAQ) and the rules files for another state.
+
+## Ask for anything (13 Dec finale)
+
+- **Never asks "which department?".** Say any need ("ಇ-ಖಾತಾ ಮಾಡಿಸಬೇಕು", "ई-खाता बनवाना है", "Gruha Lakshmi") in Kannada, Hindi or English. Mahiti says "please wait, I'll check" in your language, then tells you the service, the department, whether you can apply online yourself or only at a Grama One / Bapuji Seva Kendra / Karnataka One centre, the documents, the fee, the time limit and the official site. Sources, in order: `knowledge/karnataka-services.json` (26 sourced services, each with a confidence), `knowledge/seva-sindhu-services-list.json` (2,055 Seva Sindhu services, 140 departments), the official page (read in the background through Firecrawl, cached, never inside a voice turn), then gpt-4o. Anything not from a verified file or page is marked "please confirm", with the source shown; a missing fee is said as "not found", never guessed.
+- **Village lookup.** Say your village; Mahiti matches it by sound against 30,775 villages (LGD snapshot of 8 Dec 2026, Ministry of Panchayati Raj, Govt Open Data License), shows the top three with Grama Panchayat, taluk and district, asks "ಸರಿನಾ?" and sends the RTI to that Grama Panchayat.
+- **Recent and resume.** Every service you start is kept on the device with its step and the documents still missing. Coming back: "you stopped here, did you get the documents?"
+- **Open the website.** Opens the official site in a new tab and tells the Mahiti extension why you came ("You came to apply for Gruha Lakshmi"), so it helps create the account and fills from your profile. You press Submit yourself.
+- **"The centre told me X, is it true?"** Yes / no / not sure, from a sourced FAQ (`knowledge/karnataka-faq.json`); low-confidence answers say "please confirm". Never share an OTP.
+- **Demo profile.** `/profile/` → "Fill with demo data" makes a complete sample profile (marked DEMO, sample Aadhaar 9999 8018 7777) in one tap.
+- **Voice.** Sarvam (bulbul:v3) first, VerbX next, the browser voice last. Each sentence is requested at once and played back to back on one audio clock, so the voice does not stop between sentences. Chrome is the listener; gpt-4o-transcribe checks names and numbers a second time.
+
+**Privacy.** Profile details stay on the device, encrypted with your PIN. What you say is sent to Chrome's speech service and, for names and numbers, to OpenAI for a second check; the text of a need goes to OpenAI to find the service. Nothing is stored on Mahiti's server except anonymous counts.
+
 ## Start it (one command)
 
 ```
@@ -94,6 +110,7 @@ test/                  node:test suites
 ## Limits (honest list)
 
 - **Not legal advice.** Mahiti drafts; the citizen checks, signs and files. It never files anything.
+- **AI facts.** When neither a knowledge file nor an official page has a fact, gpt-4o's answer is shown and spoken with "please confirm". Known gaps: pension amounts, the Bengaluru e-Khata fee, and whether new Gruha Lakshmi or Shakti applications are open now.
 - **The office table is unverified.** Point 5 (the PIO's designation and address) is Mahiti's best guess for each case and must be confirmed. The ward or village becomes part of the office line, but Mahiti does not look up the actual division office.
 - **Speech recognition depends on the browser** and on Google's servers behind Chrome's Web Speech API. Quality on rural dialects and noisy places has not been measured. A Kannada voice for read-back depends on the device.
 - **Words you speak are not translated in no-key mode.** A point you change by voice, your name, the place and the period stay in your words in both columns, and English points you change are marked "(in the applicant's words)".
@@ -105,4 +122,4 @@ test/                  node:test suites
 
 ## Licence
 
-Code: MIT. Fonts in `public/fonts`: Noto Sans, Noto Serif Kannada, Manrope and Instrument Serif, all under the SIL Open Font License 1.1 (`public/fonts/OFL.txt`).
+Code: MIT. Village data: LGD (Ministry of Panchayati Raj), Government Open Data License - India. Fonts in `public/fonts`: Noto Sans, Noto Serif Kannada, Manrope and Instrument Serif, all under the SIL Open Font License 1.1 (`public/fonts/OFL.txt`).
