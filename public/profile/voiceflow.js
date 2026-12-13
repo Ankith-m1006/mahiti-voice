@@ -8,6 +8,7 @@ import { nameCandidates, pickNumber, spokenDigits, groupDigits, checkNumber, spo
 import { mask, refuse, SENSITIVE } from '/profile/vault.js';
 import { transliterate, hasIndic } from '/extension/lib/formkit.js';
 import { shouldCheck, mergeHeard } from '/shared/ears.js';
+import { turnLooksIncomplete } from '/shared/lexicon.js';
 import { earsOn, startClip, askEars } from '/shared/earsclient.js';
 
 const $ = (id) => document.getElementById(id);
@@ -46,7 +47,11 @@ function say(text) {
 let pending = null; // resolves the current hear() with { text, alts }
 // kind: 'name' | 'number' | 'ifsc' | 'address' | null. For those kinds the
 // same turn is also checked by the second listening layer.
-function hearChrome() {
+// Mahiti, not Chrome, decides when the person has finished: Chrome keeps
+// listening through pauses, and the turn ends after a quiet moment. For
+// numbers it waits until the expected digits are in (or 4 s of quiet), so
+// a gap in the middle of an Aadhaar number does not cut it off.
+function hearChrome({ expectDigits = 0, number = false } = {}) {
   return new Promise((resolve) => {
     pending = resolve;
     $('vheard').textContent = '🎤 …';
@@ -55,22 +60,49 @@ function hearChrome() {
     rec.lang = 'kn-IN';
     rec.maxAlternatives = 4;
     rec.interimResults = true;
-    let got = null;
-    rec.onresult = (e) => {
-      const r = e.results[e.results.length - 1];
-      $('vheard').textContent = `ನೀವು · “${r[0].transcript}”`;
-      if (r.isFinal) got = { text: r[0].transcript.trim(), alts: Array.from(r).map((a) => a.transcript.trim()), confidence: r[0].confidence };
+    rec.continuous = true;
+    let finals = '';
+    let alts = [];
+    let segs = 0;
+    let conf = 1;
+    let timer = 0;
+    const started = Date.now();
+    const finish = () => { clearTimeout(timer); try { rec.stop(); } catch { /* ended */ } };
+    const plan = (heard) => {
+      clearTimeout(timer);
+      let wait;
+      if (!heard) wait = 8000;
+      else if (expectDigits) wait = spokenDigits(heard).length >= expectDigits ? 700 : 4000;
+      else if (number) wait = 3000;
+      else wait = turnLooksIncomplete(heard) ? 2800 : 1500;
+      timer = setTimeout(finish, Date.now() - started > 30000 ? 0 : wait);
     };
-    rec.onend = () => { if (pending === resolve) { pending = null; resolve(got ?? { text: '', alts: [] }); } };
+    rec.onresult = (e) => {
+      let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i += 1) {
+        const r = e.results[i];
+        if (r.isFinal) { finals = `${finals} ${r[0].transcript}`.trim(); alts = Array.from(r).map((a) => a.transcript.trim()); conf = r[0].confidence; segs += 1; } else interim += r[0].transcript;
+      }
+      const heard = `${finals} ${interim}`.trim();
+      $('vheard').textContent = `ನೀವು · “${heard}”`;
+      plan(heard);
+    };
+    rec.onend = () => {
+      clearTimeout(timer);
+      if (pending !== resolve) return;
+      pending = null;
+      resolve({ text: finals, alts: segs <= 1 && alts.length ? alts : [finals], confidence: conf });
+    };
     rec.onerror = () => {};
+    plan('');
     try { rec.start(); window.__mahitiRec = rec; } catch { /* typed box or buttons */ }
   });
 }
 
-async function hear(kind = null) {
+async function hear(kind = null, opts = {}) {
   const layer = kind && (await earsOn());
   const clip = layer ? await startClip() : null;
-  const h = await hearChrome();
+  const h = await hearChrome({ number: kind === 'number', ...opts });
   if (!clip) return h;
   const blob = await clip.stop();
   if (h.typed || !shouldCheck({ field: kind, confidence: h.confidence, chromeText: h.text })) return h;
@@ -172,24 +204,32 @@ async function askName(field, question) {
   return null;
 }
 
+const NEED = { aadhaar: 12, mobile: 10 };
 async function askNumber(field, kind, question) {
   let digits = '';
-  for (let round = 0; round < 4; round += 1) {
+  for (let round = 0; round < 6; round += 1) {
     clearStage(); SKIPONLY();
+    if (digits) $('vread').textContent = groupDigits(digits, kind).join(' ');
     await say(question);
-    const h = await hear('number');
+    const need = NEED[kind] ? NEED[kind] - digits.length : 0;
+    const h = await hear('number', { expectDigits: need });
     if (SKIP.test(h.text.trim())) return null;
+    if (/ತಪ್ಪು|ಮತ್ತೆ|wrong|again|restart/i.test(h.text) && !spokenDigits(h.text)) { digits = ''; question = 'ಸರಿ, ಮೊದಲಿನಿಂದ ಹೇಳಿ. ನಾಲ್ಕು ನಾಲ್ಕು ಅಂಕೆಯಾಗಿ, ನಿಧಾನವಾಗಿ.'; continue; }
     digits += spokenDigits(h.text);
     const c = checkNumber(kind, digits);
-    if (!c.ok && c.reason === 'short') { question = `ಇನ್ನೂ ${c.missing} ಅಂಕೆ ಬೇಕು. ಉಳಿದ ${c.missing} ಅಂಕೆ ಹೇಳಿ.`; $('vread').textContent = groupDigits(digits, kind).join(' '); continue; }
-    if (!c.ok) { digits = ''; question = c.reason === 'checksum' ? 'ಈ ಆಧಾರ್ ಸಂಖ್ಯೆ ಸರಿ ಕಾಣುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಹೇಳಿ.' : 'ಈ ಸಂಖ್ಯೆ ಸರಿ ಕಾಣುತ್ತಿಲ್ಲ. ಮತ್ತೆ ಹೇಳಿ.'; continue; }
+    if (!c.ok && c.reason === 'short') {
+      $('vread').textContent = groupDigits(digits, kind).join(' ');
+      question = `ಇದುವರೆಗೆ ಕೇಳಿದ್ದು: ${groupDigits(digits, kind).map(digitWords).join('; ')}. ಇನ್ನೂ ${c.missing} ಅಂಕೆ ಹೇಳಿ. ತಪ್ಪಾಗಿದ್ದರೆ ಮತ್ತೆ ಎನ್ನಿ.`;
+      continue;
+    }
+    if (!c.ok) { digits = ''; question = c.reason === 'long' ? 'ಹೆಚ್ಚು ಅಂಕೆ ಕೇಳಿಸಿತು. ದಯವಿಟ್ಟು ಮೊದಲಿನಿಂದ, ನಾಲ್ಕು ನಾಲ್ಕು ಅಂಕೆಯಾಗಿ ಹೇಳಿ.' : c.reason === 'checksum' ? 'ಈ ಆಧಾರ್ ಸಂಖ್ಯೆ ಸರಿ ಕಾಣುತ್ತಿಲ್ಲ; ಒಂದು ಅಂಕೆ ತಪ್ಪಿರಬಹುದು. ದಯವಿಟ್ಟು ಮೊದಲಿನಿಂದ ನಿಧಾನವಾಗಿ ಹೇಳಿ.' : 'ಈ ಸಂಖ್ಯೆ ಸರಿ ಕಾಣುತ್ತಿಲ್ಲ. ಮತ್ತೆ ಹೇಳಿ.'; continue; }
     if (refuse(field, digits) === 'looks-like-card') { digits = ''; question = 'ಇದು ಕಾರ್ಡ್ ಸಂಖ್ಯೆಯಂತೆ ಇದೆ. ಕಾರ್ಡ್ ಸಂಖ್ಯೆ ಉಳಿಸುವುದಿಲ್ಲ. ಖಾತೆ ಸಂಖ್ಯೆ ಹೇಳಿ.'; continue; }
     const groups = groupDigits(digits, kind);
     $('vread').textContent = groups.join(' ');
     const yes = await askYes(`${groups.map(digitWords).join('; ')}. ಸರಿಯೇ?`);
     if (yes === 'yes') { await save(field, digits); return digits; }
     if (yes === 'skip') return null;
-    digits = ''; question = 'ಸರಿ, ಮತ್ತೆ ಹೇಳಿ.';
+    digits = ''; question = 'ಸರಿ, ಮೊದಲಿನಿಂದ ಹೇಳಿ. ನಾಲ್ಕು ನಾಲ್ಕು ಅಂಕೆಯಾಗಿ, ನಿಧಾನವಾಗಿ.';
   }
   return null;
 }
@@ -285,13 +325,13 @@ export const STEPS = [
   ['dob', 'ಜನ್ಮ ದಿನಾಂಕ', () => askDate('dob', 'ನಿಮ್ಮ ಜನ್ಮ ದಿನಾಂಕ ಹೇಳಿ. ಉದಾ: ಹದಿನೈದು ಆಗಸ್ಟ್ ಸಾವಿರದ ಒಂಬೈನೂರ ಐವತ್ತು.')],
   ['gender', 'ಲಿಂಗ', () => askGender('gender')],
   ['address', 'ವಿಳಾಸ', () => askText('address', 'ನಿಮ್ಮ ವಿಳಾಸ ಹೇಳಿ: ಮನೆ, ಊರು, ತಾಲ್ಲೂಕು, ಜಿಲ್ಲೆ.')],
-  ['aadhaar', 'ಆಧಾರ್', () => askNumber('aadhaar', 'aadhaar', 'ನಿಮ್ಮ ಹನ್ನೆರಡು ಅಂಕಿಯ ಆಧಾರ್ ಸಂಖ್ಯೆ ಹೇಳಿ. ಬೇಡವಾದರೆ ಬೇಡ ಎನ್ನಿ.')],
+  ['aadhaar', 'ಆಧಾರ್', () => askNumber('aadhaar', 'aadhaar', 'ಆಧಾರ್ ಸಂಖ್ಯೆಯನ್ನು ನಾಲ್ಕು ನಾಲ್ಕು ಅಂಕೆಯಾಗಿ, ನಿಧಾನವಾಗಿ ಹೇಳಿ. ಒಂದೇ ಅಂಕೆ ಎರಡು ಸಲ ಬಂದರೆ ಡಬಲ್ ಎನ್ನಬಹುದು. ಬೇಡವಾದರೆ ಬೇಡ ಎನ್ನಿ.')],
   ['ration_card', 'ಪಡಿತರ ಚೀಟಿ', () => askCode('ration_card', 'ಪಡಿತರ ಚೀಟಿ ಸಂಖ್ಯೆ ಹೇಳಿ.')],
   ['caste_certificate', 'ಜಾತಿ ಪ್ರಮಾಣ ಪತ್ರ', () => askCode('caste_certificate', 'ಜಾತಿ ಪ್ರಮಾಣ ಪತ್ರದ ಸಂಖ್ಯೆ ಹೇಳಿ.')],
   ['income_certificate', 'ಆದಾಯ ಪ್ರಮಾಣ ಪತ್ರ', () => askCode('income_certificate', 'ಆದಾಯ ಪ್ರಮಾಣ ಪತ್ರದ ಸಂಖ್ಯೆ ಹೇಳಿ.')],
   ['bank_account', 'ಬ್ಯಾಂಕ್ ಖಾತೆ', () => askNumber('bank_account', 'bank_account', 'ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಹೇಳಿ. ಕಾರ್ಡ್ ಸಂಖ್ಯೆ ಅಲ್ಲ.')],
   ['ifsc', 'IFSC', () => askIfsc('ifsc', 'ಬ್ಯಾಂಕಿನ IFSC ಕೋಡ್ ಅಕ್ಷರ ಅಕ್ಷರವಾಗಿ ಹೇಳಿ.')],
-  ['mobile', 'ಮೊಬೈಲ್', () => askNumber('mobile', 'mobile', 'ನಿಮ್ಮ ಹತ್ತು ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಹೇಳಿ.')],
+  ['mobile', 'ಮೊಬೈಲ್', () => askNumber('mobile', 'mobile', 'ನಿಮ್ಮ ಹತ್ತು ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಿಧಾನವಾಗಿ ಹೇಳಿ.')],
 ];
 
 // ---------- PIN by voice ----------

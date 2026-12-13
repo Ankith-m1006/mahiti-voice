@@ -399,7 +399,7 @@ const shot = (p, name) => p.screenshot({ path: `${out}/e2e-${name}.png` });
   await say(p, 'ನಾಲ್ಕು ಎಂಟು ಎರಡು ಒಂದು', 300);
   await say(p, 'ಹೌದು', 1500);
   for (const t of ['ಬೇಡ', 'ಹದಿನೈದು ಆಗಸ್ಟ್ ಸಾವಿರದ ಒಂಬೈನೂರ ಐವತ್ತು', 'ಹೌದು', 'ಪುರುಷ', 'ಗುಬ್ಬಿ ತುಮಕೂರು', 'ಹೌದು', 'ಒಂಬತ್ತು ಒಂಬತ್ತು ಒಂಬತ್ತು ಒಂಬತ್ತು ಎಂಟು ಸೊನ್ನೆ']) await say(p, t, 350);
-  ok(/ಇನ್ನೂ 6 ಅಂಕೆ/.test(await p.textContent('#vq')), 'L Aadhaar: asks only for the 6 missing digits');
+  ok(/ಇನ್ನೂ 6 ಅಂಕೆ/.test(await p.textContent('#vq')) && /9999 80/.test(await p.textContent('#vread')), 'L Aadhaar: shows what it has so far and asks only for the 6 missing digits');
   for (const t of ['ಒಂದು ಎಂಟು ಏಳು ಏಳು ಏಳು ಏಳು', 'ಹೌದು', 'ಬೇಡ', 'ಬೇಡ', 'ಬೇಡ', 'ಒಂದು ಎರಡು ಮೂರು ನಾಲ್ಕು ಐದು ಆರು ಏಳು ಎಂಟು ನಾಲ್ಕು ಐದು ಎರಡು ಒಂದು', 'ಹೌದು', 'ಎಸ್ ಬಿ ಐ ಎನ್ ಸೊನ್ನೆ ಸೊನ್ನೆ ಒಂದು ಎರಡು ಮೂರು ನಾಲ್ಕು ಐದು']) await say(p, t, 350);
   ok(/State Bank of India/.test(await p.textContent('#vq')), 'L IFSC: bank named offline');
   for (const t of ['ಹೌದು', 'ಒಂಬತ್ತು ಎಂಟು ನಾಲ್ಕು ಐದು ಸೊನ್ನೆ ಒಂದು ಎರಡು ಮೂರು ನಾಲ್ಕು ಐದು', 'ಹೌದು']) await say(p, t, 400);
