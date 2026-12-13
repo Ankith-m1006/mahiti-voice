@@ -179,7 +179,8 @@ function step(state, text, ctx) {
       if (route?.needs?.length) say.push(s(state, 'routeNeeds', { list: route.needs.join('; ') }));
       if (dept || route?.needs?.length) say.push(s(state, 'routeRti'));
       // Mahiti finds the office itself; it asks only when it could not.
-      const next = advance(state, { data, stage: caseId === 'generic' && !dept ? 'ask_office' : 'ask_place' });
+      // Mahiti never asks which department; it works it out from the place.
+      const next = advance(state, { data, stage: 'ask_place' });
       return { state: next, say: [...say, ...promptFor(next)], effects: [] };
     }
 

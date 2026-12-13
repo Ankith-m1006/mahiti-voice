@@ -169,6 +169,7 @@ function translateStatic() {
   const setText = (id, text) => { const el = $(id); if (!el) return; const ic = el.querySelector('svg'); el.textContent = text; if (ic) el.prepend(ic, ' '); };
   setText('welcomeTitle', w.title);
   const wl = document.querySelector('.welcome-line'); if (wl) wl.innerHTML = `${w.line}<br><small>${w.sub}</small>`;
+  setText('welcomeAccent', app.lang === 'en' ? 'Any government work, in your own words' : app.lang === 'hi' ? 'सरकार का कोई भी काम, अपने शब्दों में' : 'Welcome to Mahiti · ಸರ್ಕಾರದ ಯಾವುದೇ ಕೆಲಸ, ನಿಮ್ಮ ಮಾತಿನಲ್ಲಿ');
   setText('wNew', w.nw); setText('wLogin', w.login); setText('wHear', w.hear); setText('wSkip', w.skip);
   const pn = $('profileName'); if (pn && !pn.dataset.named) pn.textContent = w.prof;
   const cc = document.querySelector('.call-card span:last-child');
@@ -227,7 +228,7 @@ function renderRecent() {
       : el('button', { type: 'button', class: 'recent-item', onclick: () => resumeRecent(r) },
         el('span', {}, r.title, el('small', {}, `${needUi(r.step, r.lang)}${r.missing?.length ? ` · ${r.missing.slice(0, 3).join(', ')}` : ''}`)),
         icon('mic')))),
-    el('p', { class: 'call-later' }, 'Questions later? Call ', el('a', { href: 'tel:+918065393623' }, '080 6539 3623'), ' · ಪ್ರಶ್ನೆ ಇದ್ದರೆ ಕರೆ ಮಾಡಿ'));
+    el('p', { class: 'call-later' }, app.lang === 'kn' ? 'ಪ್ರಶ್ನೆ ಇದ್ದರೆ ಕರೆ ಮಾಡಿ: ' : 'Questions later? Call ', el('a', { href: 'tel:+918065393623' }, '080 6539 3623')));
 }
 
 // DEMO: jump past the Sakala time limit and let Watch read the application.
@@ -241,6 +242,20 @@ function jumpAhead(r) {
 }
 
 // ---------- needs: any service, by voice --------------------------------
+
+// Say something and resolve when it has been said (at most a few seconds),
+// so the next screen does not cut it off.
+function sayThen(lines) {
+  return new Promise((resolve) => {
+    renderChoices();
+    for (const l of lines) addMsg('app', l);
+    showReply(lines);
+    let done = false;
+    const fin = () => { if (!done) { done = true; resolve(); } };
+    speak(lines, fin);
+    setTimeout(fin, 4500);
+  });
+}
 
 function scriptLang(text) {
   if (/[\u0900-\u097F]/.test(text)) return 'hi';
@@ -455,10 +470,12 @@ function submit(text, confidence, { silentUser = false } = {}) {
       && (['generic', 'e_khata'].includes(classify(fixDomainWords(normalise(text)))) || /ಅರ್ಜಿ|ಹಾಕ|ಬೇಕು|apply|आवेदन|चाहिए|बनवा|योजना|ಯೋಜನೆ|ಗೃಹ|ಲಕ್ಷ್ಮಿ|scheme/i.test(text) && !/ಆಗಿಲ್ಲ|ಬಂದಿಲ್ಲ|ಸಿಕ್ಕಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ರಿಪೇರಿ|not |नहीं|records|ದಾಖಲೆಗಳು ಬೇಕು/i.test(text))) {
     app.routing = true;
     const lang = scriptLang(text) ?? app.lang;
-    reply([needSay('wait', lang)]);
-    askNeed(text, lang).then(async (need) => {
+    const spoken = sayThen([needSay('wait', lang)]);
+    askNeed(text, lang).then((n1) => n1 ?? askNeed(text, lang)).then(async (need) => {
+      await spoken;
       app.routing = false;
       if (need?.kind === 'service') { openNeed(need); return; }
+      if (!need) { reply([needSay('offline', lang)]); app.state = { ...app.state, stage: 'ask_question' }; return; }
       // Something stuck: carry on to the RTI, with the department found.
       const route = need ? { caseId: classify(fixDomainWords(normalise(text))), department: { kn: need.department?.text, en: need.department?.en }, needs: [] }
         : await fetch('/api/route', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, alts: app.lastAlts ?? [] }), signal: AbortSignal.timeout(7000) }).then((res) => (res.ok ? res.json() : null)).catch(() => null);
@@ -1288,8 +1305,8 @@ function guideSubmit(text) {
   if (n && /ಆಮೇಲೆ|ನಂತರ|later|बाद में|ದಾಖಲೆ ಇಲ್ಲ/i.test(text)) { needLater(n); return; }
   if (!findServiceLocal(text) && !isCommand(text, 'yes') && !isCommand(text, 'ok') && !isCommand(text, 'back') && String(text).trim().split(/\s+/).length >= 2) {
     const lang = scriptLang(text) ?? app.lang;
-    reply([needSay('wait', lang)]);
-    askNeed(text, lang).then((need) => (need ? openNeed(need) : reply([needSay('offline', lang)])));
+    const spoken = sayThen([needSay('wait', lang)]);
+    askNeed(text, lang).then((n1) => n1 ?? askNeed(text, lang)).then(async (need) => { await spoken; if (need) openNeed(need); else reply([needSay('offline', lang)]); });
     return;
   }
   if (app.guide.askReady && n) { reply([needSay('yesOrNo', n.lang)]); return; }

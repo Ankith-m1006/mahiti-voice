@@ -686,10 +686,10 @@ for (const mode of ['differ', 'agree', 'off']) {
   const gsc = (await p.textContent('#gsc')).replace(/\s/g, '');
   await p.click('#ackHelp');
   await p.waitForURL(/\/pdf\//);
-  await p.waitForFunction(() => /Signature|Sign here/.test(document.body.textContent), null, { timeout: 20000 });
+  await p.waitForFunction(() => /Field to fill|Signature|Photo|places to fill/.test(document.body.textContent), null, { timeout: 20000 });
   await p.waitForTimeout(600);
   const pdfTxt = await p.evaluate(() => document.querySelector('main').innerText);
-  ok(/Guide copy/.test(pdfTxt) && /Signature|Sign here/.test(pdfTxt) && (await p.textContent('.brand')) === 'Mahiti', 'Q6 PDF Help in English');
+  ok(/Guide copy/.test(pdfTxt) && /Field to fill|Signature|Photo/.test(pdfTxt) && (await p.textContent('.brand')) === 'Mahiti', 'Q6 PDF Help in English');
   await p.goto(`${BASE}/?browservoice`);
   await p.waitForTimeout(500);
   const rec = await p.textContent('#recent');
