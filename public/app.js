@@ -309,6 +309,28 @@ function submit(text, confidence, { silentUser = false } = {}) {
   }
   if (text && !app.startedAt) app.startedAt = Date.now();
   if (!silentUser && text) addMsg('user', text);
+  if (app.state.stage !== 'ask_place') app.villageAsked = false;
+  // A village name: find its Grama Panchayat, taluk and district (LGD) and
+  // let the person pick, so the right office is chosen.
+  if (app.state.stage === 'ask_place' && !app.villageAsked && text && !hasWardWord(text) && !/\d|ವಾರ್ಡ್|ward|बेंगलुरु|ಬೆಂಗಳೂರು|bengaluru|bangalore/i.test(text)) {
+    app.villageAsked = true;
+    let v = {};
+    try { v = JSON.parse(localStorage.getItem('mahiti.profile.v1') || '{}').values ?? {}; } catch { /* none */ }
+    fetch(`/api/village?q=${encodeURIComponent(text)}&taluk=${encodeURIComponent(v.taluk ?? '')}&district=${encodeURIComponent(v.district ?? '')}`, { signal: AbortSignal.timeout(4000) })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      .then((r) => {
+        const m = r?.matches ?? [];
+        if (!m.length) { finishSubmit(text, confidence, null); return; }
+        const gp = { kn: 'ಗ್ರಾಮ ಪಂಚಾಯಿತಿ', hi: 'ग्राम पंचायत', en: 'Grama Panchayat' }[app.lang];
+        const tk = { kn: 'ತಾಲ್ಲೂಕು', hi: 'तालुका', en: 'taluk' }[app.lang];
+        const ds = { kn: 'ಜಿಲ್ಲೆ', hi: 'ज़िला', en: 'district' }[app.lang];
+        app.earsChoice = m.map((x) => `${x.village}, ${x.gp} ${gp}, ${x.taluk} ${tk}, ${x.district} ${ds}`);
+        app.choiceKind = 'village';
+        renderChoices();
+        reply([t(SAY, 'villagePick', app.lang)]);
+      });
+    return;
+  }
   // A request Mahiti does not recognise: say "please wait", ask the model
   // which department it is, then carry on without asking the person.
   if (app.state.stage === 'ask_question' && !app.routing && String(text).trim().split(/\s+/).length >= 2

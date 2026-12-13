@@ -495,6 +495,29 @@ for (const mode of ['differ', 'agree', 'off']) {
   await p.close();
 }
 
+// O. Village lookup: a spoken village -> 3 cards (GP, taluk, district) -> pick -> the Grama Panchayat office.
+{
+  const p = await page(`${BASE}/?browservoice`);
+  await p.click('#rtiTile');
+  await p.waitForTimeout(200);
+  await say(p, 'ನಮ್ಮ ಊರಿನ ರಸ್ತೆ ದುರಸ್ತಿಯ ದಾಖಲೆಗಳು ಬೇಕು');
+  ok((await st(p)).stage === 'ask_place', 'O road question -> asks place');
+  await say(p, 'ನಿಟ್ಟೂರು ಗುಬ್ಬಿ', 1200);
+  const cards = await p.$$eval('#choices .btn', (b) => b.map((x) => x.textContent));
+  ok(cards.length >= 2 && /Nittur, Nittur ಗ್ರಾಮ ಪಂಚಾಯಿತಿ, Gubbi ತಾಲ್ಲೂಕು, Tumakuru ಜಿಲ್ಲೆ/.test(cards[0]), `O village cards with GP/taluk/district (${cards[0]})`);
+  await shot(p, 'O-village');
+  await say(p, 'ಒಂದು', 600);
+  ok((await st(p)).stage === 'confirm_place' && /Nittur/.test((await st(p)).place), 'O picked village read back for ಸರಿನಾ');
+  await say(p, 'ಹೌದು', 600);
+  for (const t of ['ಮಾರ್ಚ್ 2026 ರಿಂದ', 'ಸಿದ್ದಮ್ಮ', 'ನಿಟ್ಟೂರು ಗುಬ್ಬಿ']) await say(p, t);
+  await p.click('#choices .btn:nth-child(2)').catch(() => {});
+  await p.waitForTimeout(400);
+  const s = await st(p);
+  ok(s.office === 'gram_panchayat', `O office from the village: Grama Panchayat (${s.office})`);
+  ok(p.errors.length === 0, `O no console errors ${p.errors.join(' | ')}`);
+  await p.close();
+}
+
 await browser.close();
 console.log(fails.length ? `\n${fails.length} FAILED` : '\nALL PASSED');
 process.exit(fails.length ? 1 : 0);

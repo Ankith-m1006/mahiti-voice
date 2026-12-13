@@ -23,6 +23,11 @@ export const SAY = {
     kn: 'ನಿಮಗೆ ಈ ವಿಷಯದ ಬಗ್ಗೆ ಮಾಹಿತಿ ಬೇಕು: {q}.',
     hi: 'आपको इस बारे में जानकारी चाहिए: {q}।',
   },
+  villagePick: {
+    en: 'Which of these is your village? Say one, two or three. If none, say the name again.',
+    kn: 'ನಿಮ್ಮ ಊರು ಇವುಗಳಲ್ಲಿ ಯಾವುದು? ಒಂದು, ಎರಡು ಅಥವಾ ಮೂರು ಎನ್ನಿ. ಯಾವುದೂ ಅಲ್ಲದಿದ್ದರೆ ಹೆಸರನ್ನು ಮತ್ತೆ ಹೇಳಿ.',
+    hi: 'इनमें से आपका गाँव कौन सा है? एक, दो या तीन बोलिए। कोई नहीं, तो नाम फिर से बोलिए।',
+  },
   routeWait: {
     en: 'Please wait a moment, I am finding which department handles this.',
     kn: 'ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಕಾಯಿರಿ, ಇದು ಯಾವ ಇಲಾಖೆಗೆ ಸೇರಿದ್ದು ಎಂದು ನೋಡುತ್ತಿದ್ದೇನೆ.',

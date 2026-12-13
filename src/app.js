@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { applicationPdf, appealPdf } from './pdf.js';
 import { improveDraft, llmEnabled, routeQuestion } from './llm.js';
 import { answerNeed, checkClaim, langOf } from './knowledge.js';
+import { findVillage } from './villages.js';
 import { buildDraft, buildAppeal, renderText, renderAppealText } from '../public/shared/drafter.js';
 import { transliterate, hasIndic } from '../extension/lib/formkit.js';
 import { recordStat, stats } from './stats.js';
@@ -56,6 +57,12 @@ export function createApp() {
     if (!out) return res.status(503).json({ error: 'knowledge unavailable' });
     res.json(out);
   });
+  // Village -> GP, taluk, district (LGD data; see villages.js).
+  app.get('/api/village', (req, res) => {
+    const q = String(req.query.q ?? '').slice(0, 120);
+    res.json({ matches: findVillage(q, { taluk: String(req.query.taluk ?? '').slice(0, 60), district: String(req.query.district ?? '').slice(0, 60) }), source: 'LGD, 8 Dec 2026 (Ministry of Panchayati Raj, Govt Open Data License)' });
+  });
+
   app.post('/api/claim', async (req, res) => {
     const out = await checkClaim(String(req.body?.text ?? '').slice(0, 500), { lang: req.body?.lang });
     if (!out) return res.status(503).json({ error: 'unavailable' });

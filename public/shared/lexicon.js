@@ -130,6 +130,8 @@ export const PLACE_HINTS = {
 // Wards and city corporation towns go to the city; villages to the gram
 // panchayat. Returns 'urban', 'rural' or null (ask the user).
 export function placeKind(place) {
+  // A village picked from the LGD list names its Grama Panchayat.
+  if (/ಗ್ರಾಮ ಪಂಚಾಯಿತಿ|gram(a)? panchayat/i.test(String(place ?? ''))) return 'rural';
   const m = matchForm(place);
   const urban = PLACE_HINTS.urban.some((k) => hasKeyword(m, k)) || Boolean(townOf(place));
   const rural = PLACE_HINTS.rural.some((k) => hasKeyword(m, k)) || /halli\b|ಹಳ್ಳಿ/.test(m);

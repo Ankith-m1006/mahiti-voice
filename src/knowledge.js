@@ -196,7 +196,7 @@ ${seva.length ? `SEVA SINDHU SERVICES THAT MAY MATCH (official list; department,
 Reply in JSON only. Write every *_text field in simple ${L} that a villager understands.
 {"chosen_id": id of the knowledge entry you used, or "",
  "seva_sindhu_id": the Seva Sindhu service id you used, or null,
- "kind": "service" if they want to apply for / get / change something, "grievance" if something already applied for is stuck, not given, not repaired or not paid,
+ "kind": "service" if they want to apply for / get / change a document, card, licence or scheme benefit, "grievance" if something already applied for is stuck, not given, not repaired or not paid, "information" if they want records, numbers or facts from the government (how much was spent, how many trees were cut, who approved),
  "service_en": short English service name, "service_text": service name,
  "department_en": department that handles it, "department_text": same,
  "apply_alone": "yes" if a person can apply online themselves, "no" if only at an operator centre (Grama One / Bapuji Seva Kendra / Karnataka One / cyber centre), "unsure",
@@ -240,7 +240,7 @@ export function shapeService(j, known, lang, pageUrl) {
   const docs = Array.isArray(j?.documents_text) ? j.documents_text.slice(0, 6).map((d) => clip(d, 160)).filter(Boolean) : [];
   return {
     id: known?.id || `need_${clip(j?.service_en, 40).toLowerCase().replace(/[^a-z0-9]+/g, '_')}`,
-    kind: j?.kind === 'grievance' ? 'grievance' : 'service',
+    kind: ['grievance', 'information'].includes(j?.kind) ? j.kind : 'service',
     lang,
     name_en: clip(j?.service_en, 80) || known?.name_en || 'Service',
     name_kn: lang === 'kn' ? clip(j?.service_text, 80) : (known?.name_kn || clip(j?.service_en, 80)),
