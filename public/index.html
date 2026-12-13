@@ -3,73 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Mahiti Voice: file a Right to Information request by speaking, in Kannada, Hindi or English.">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Mahiti Voice: prepare a Right to Information request by speaking, in Kannada, Hindi or English.">
   <title>Mahiti Voice</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b4411b'/%3E%3Crect x='25' y='12' width='14' height='26' rx='7' fill='white'/%3E%3Cpath d='M18 32a14 14 0 0 0 28 0' stroke='white' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M32 46v7' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.34' cy='.28' r='.8'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.22' stop-color='%23c7d4ff'/%3E%3Cstop offset='.55' stop-color='%234d74ff'/%3E%3Cstop offset='1' stop-color='%2313297a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="top">
-    <button class="brand" id="homeBtn" type="button" aria-label="Mahiti Voice, start">
-      <span class="brand-kn">ಮಾಹಿತಿ</span><span class="brand-en">Mahiti Voice</span>
-    </button>
+    <button class="brand" id="homeBtn" type="button" aria-label="Mahiti Voice, home">ಮಾಹಿತಿ</button>
     <nav class="top-actions">
-      <button type="button" class="link" id="requestsBtn" data-ui="myRequests">My requests</button>
-      <button type="button" class="pill" id="langBtn" aria-label="Change language">ಕನ್ನಡ</button>
+      <button type="button" class="top-link" id="requestsBtn" data-ui="myRequests">My requests</button>
+      <div class="seg" id="langBtn" role="group" aria-label="Language">
+        <button type="button" data-setlang="kn" lang="kn">ಕನ್ನಡ</button>
+        <button type="button" data-setlang="hi" lang="hi">हिं</button>
+        <button type="button" data-setlang="en" lang="en">EN</button>
+      </div>
     </nav>
   </header>
 
   <main>
-    <!-- 1. Language -->
-    <section id="screen-lang" class="screen active" aria-labelledby="langTitle">
-      <div class="hero">
-        <p class="eyebrow">ಮಾಹಿತಿ ಹಕ್ಕು · सूचना का अधिकार · Right to Information</p>
-        <h1 id="langTitle">ಮಾತನಾಡಿ ಮಾಹಿತಿ ಹಕ್ಕು ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.</h1>
-        <p class="sub">बोलकर आरटीआई आवेदन बनाइए. File an RTI request by speaking.</p>
+    <!-- Home -->
+    <section id="screen-lang" class="screen active" aria-labelledby="homeTitle">
+      <p class="accent-line" data-ui="heroLine">Your voice. Your right to know.</p>
+      <h1 id="homeTitle" class="hero-kn"><span data-ui="heroA">ಕೇಳಿ.</span><br><span data-ui="heroB">ಸರ್ಕಾರ</span><br><span class="cobalt" data-ui="heroC">ಉತ್ತರಿಸಬೇಕು.</span></h1>
+
+      <div class="home-orb">
+        <div class="orb-wrap small">
+          <span class="ring r1"></span><span class="ring r2"></span>
+          <button type="button" class="orb" id="homeOrb" aria-label="Start speaking"></button>
+        </div>
+        <div class="home-orb-text">
+          <span class="home-orb-label" data-ui="tapToSpeak">Tap to speak</span>
+          <span class="home-orb-eg" data-ui="homeExample">“I need the records for the road in our ward”</span>
+        </div>
       </div>
-      <div class="lang-grid" role="group" aria-label="Choose your language">
-        <button type="button" class="lang-btn" data-lang="kn"><span class="big">ಕನ್ನಡ</span><span class="small">Kannada</span></button>
-        <button type="button" class="lang-btn" data-lang="hi"><span class="big">हिन्दी</span><span class="small">Hindi</span></button>
-        <button type="button" class="lang-btn" data-lang="en"><span class="big">English</span><span class="small">English</span></button>
+
+      <div class="tiles">
+        <button type="button" class="tile slab" id="rtiTile">
+          <span class="tile-big">RTI</span>
+          <span class="tile-foot"><span class="tile-title" data-ui="rtiTile">Right to Information request</span><span class="tile-sub" data-ui="rtiTileSub">Ask any office for records, by voice</span></span>
+        </button>
+        <button type="button" class="tile" id="guideTile">
+          <span class="tile-title" data-ui="otherServices">Other services</span>
+          <span class="tile-sub" data-ui="otherServicesSub">Ration · Aadhaar · Passport</span>
+        </button>
+        <button type="button" class="tile" id="reqTile">
+          <span class="tile-row"><span class="tile-title" data-ui="myRequests">My requests</span><span class="dot hidden" id="lateDot"></span></span>
+          <span class="tile-sub" id="reqTileSub"></span>
+        </button>
       </div>
-      <ol class="how">
-        <li><b>1</b><span data-ui="how1">Say your question in your own words.</span></li>
-        <li><b>2</b><span data-ui="how2">Answer two or three short questions.</span></li>
-        <li><b>3</b><span data-ui="how3">Hear the draft, fix it by voice, download the PDF.</span></li>
-      </ol>
-      <p class="mode-note" id="modeNote"></p>
+      <p class="fine" id="modeNote"></p>
+      <p class="fine" data-ui="prepareNote">Mahiti prepares. You submit. Nothing stored.</p>
     </section>
 
-    <!-- 2. Conversation + draft -->
+    <!-- Talk + draft + ready -->
     <section id="screen-talk" class="screen" aria-live="polite">
-      <div class="talk-layout">
-        <div class="log" id="log"></div>
-        <article class="draft hidden" id="draft" aria-label="Draft application"></article>
+      <div class="label-row"><span class="label" id="talkLabel">RTI · LIVE DRAFT</span></div>
+      <div class="stage">
+        <div class="orb-wrap big">
+          <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+          <button type="button" class="orb" id="micBtn" aria-label="Tap to speak"><span id="ring" class="level"></span></button>
+        </div>
+        <span class="label" id="status" data-ui="tapToSpeak">Tap to speak</span>
+        <p class="heard" id="heard"></p>
+        <p class="reply" id="caption" aria-live="polite"></p>
       </div>
+      <article class="draft hidden" id="draft" aria-label="Draft application"></article>
+      <details class="history">
+        <summary data-ui="conversation">Conversation</summary>
+        <div class="log" id="log"></div>
+      </details>
     </section>
 
-    <!-- 3. My requests -->
+    <!-- My requests -->
     <section id="screen-requests" class="screen">
-      <h2 data-ui="myRequests">My requests</h2>
+      <div class="label-row"><span class="label" data-ui="watchLabel">30-DAY WATCH</span></div>
+      <p class="accent-line" data-ui="watchLine">We keep count, so you don't have to.</p>
+      <h1 class="h1-kn" data-ui="myRequests">My requests</h1>
       <div id="requestList" class="req-list"></div>
-      <article class="draft hidden" id="appealView" aria-label="First Appeal"></article>
+      <article class="sheet hidden" id="appealView" aria-label="First Appeal"></article>
     </section>
   </main>
 
   <footer class="dock hidden" id="dock">
-    <p class="caption" id="caption" aria-live="polite"></p>
     <div class="dock-row">
       <button type="button" class="ghost" id="textToggle" data-ui="typeInstead">Type instead</button>
-      <button type="button" class="mic" id="micBtn" aria-label="Tap to speak">
-        <span class="ring" id="ring"></span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
-      </button>
-      <span class="status" id="status" data-ui="tapToSpeak">Tap to speak</span>
+      <button type="button" class="orb mini" id="dockMic" aria-label="Tap to speak"></button>
     </div>
     <form class="text-row hidden" id="textForm" autocomplete="off">
       <input id="textInput" type="text" enterkeyhint="send" aria-label="Type your answer">
-      <button type="submit" class="solid" data-ui="send">Send</button>
+      <button type="submit" class="btn primary small" data-ui="send">Send</button>
     </form>
   </footer>
 
