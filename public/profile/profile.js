@@ -3,7 +3,7 @@
 // hear each one read back, and keep them encrypted on this device.
 
 import { createVault, indexedStore, mask, refuse, SENSITIVE } from '/profile/vault.js';
-import { startDemo, tick, mountTicks } from '/shared/ticks.js';
+import { startDemo, tick, mountTicks, resetDemo } from '/shared/ticks.js';
 import { transliterate, hasIndic, parseAmount, parseDate } from '/extension/lib/formkit.js';
 
 const $ = (id) => document.getElementById(id);
@@ -180,6 +180,8 @@ export const DEMO_PROFILE = {
 };
 export const DEMO_PIN = '1234';
 $('demoFill').addEventListener('click', async () => {
+  // A fresh demo every time: clears the last run (ticks, Recent, requests).
+  resetDemo();
   const ids = (await vault.people()).filter((p) => p.label === 'ಸಿದ್ದಮ್ಮ (ಡೆಮೊ)').map((p) => p.id);
   for (const id of ids) await vault.forget(id).catch(() => {});
   await vault.create('ಸಿದ್ದಮ್ಮ (ಡೆಮೊ)', DEMO_PIN);
@@ -192,3 +194,11 @@ $('demoFill').addEventListener('click', async () => {
   $('msg').textContent = 'ಡೆಮೊ ಪ್ರೊಫೈಲ್ ಸಿದ್ಧ (PIN 1234). ಮಾಹಿತಿಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ…';
   setTimeout(() => { location.href = `/?from=profile${quiet ? '&browservoice' : ''}`; }, 700);
 });
+
+// Arrived from the sign-up card on the home screen.
+{
+  const start = new URLSearchParams(location.search).get('start');
+  if (start === 'demo') setTimeout(() => $('demoFill').click(), 300);
+  // Voice needs a tap on this page (browser rule), so the button is pointed out.
+  if (start === 'voice') { $('voiceStart').focus(); $('voiceStart').style.outline = '4px solid #2f5bff'; $('voiceStart').style.outlineOffset = '4px'; }
+}

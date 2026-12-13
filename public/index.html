@@ -14,6 +14,7 @@
     <button class="brand" id="homeBtn" type="button" aria-label="Mahiti Voice, home">ಮಾಹಿತಿ</button>
     <nav class="top-actions">
       <button type="button" class="top-link" id="requestsBtn" data-ui="myRequests">My requests</button>
+      <a class="top-link profile-link" id="profileBtn" href="/profile/" aria-label="Your profile"><svg class="ic" viewBox="0 0 24 24" width="1.3em" height="1.3em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="profileName">ನನ್ನ ಪ್ರೊಫೈಲ್</span></a>
       <div class="seg" id="langBtn" role="group" aria-label="Language">
         <button type="button" data-setlang="kn" lang="kn">ಕನ್ನಡ</button>
         <button type="button" data-setlang="hi" lang="hi">हिं</button>
@@ -25,6 +26,16 @@
   <main>
     <!-- Home -->
     <section id="screen-lang" class="screen active" aria-labelledby="homeTitle">
+      <div class="onboard hidden" id="onboard">
+        <span class="label">ಸ್ವಾಗತ · WELCOME</span>
+        <h2>ಮೊದಲು ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಮಾಡೋಣ</h2>
+        <p>Create your profile once; Mahiti fills every form from it. Stored only on this phone, locked with your PIN.</p>
+        <div class="onboard-row">
+          <a class="btn primary" href="/profile/?start=voice"><svg class="ic" viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> ಪ್ರೊಫೈಲ್ ಮಾಡಿ · Sign up</a>
+          <a class="btn" href="/profile/?start=demo">ಡೆಮೊ ವಿವರಗಳಿಂದ · Use demo data</a>
+          <button type="button" class="linkish" id="onboardSkip">ಆಮೇಲೆ · Later</button>
+        </div>
+      </div>
       <p class="accent-line" data-ui="heroLine">Your voice. Your right to know.</p>
       <h1 id="homeTitle" class="hero-kn"><span data-ui="heroA">ಕೇಳಿ.</span><br><span data-ui="heroB">ಸರ್ಕಾರ</span><br><span class="cobalt" data-ui="heroC">ಉತ್ತರಿಸಬೇಕು.</span></h1>
 

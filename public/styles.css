@@ -314,3 +314,10 @@ body.choosing .text-row, body.choosing #textToggle { display: none !important; }
 
 .unofficial { text-align: center; font: 500 .72rem var(--body, system-ui); color: #8a877f; padding: 18px 16px 28px; }
 .recent-item.done { cursor: default; flex-wrap: wrap; border-left: 4px solid #16a34a; }
+
+.profile-link { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: inherit; }
+.onboard { background: var(--surface); box-shadow: var(--hair), var(--drop); border-radius: 22px; padding: 18px 18px 16px; margin: 6px 0 18px; border-left: 5px solid var(--cobalt, #2f5bff); }
+.onboard h2 { margin: 6px 0 6px; font: 700 1.35rem var(--body); }
+.onboard p { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
+.onboard-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.onboard .linkish { background: none; border: 0; color: var(--muted); font: 600 .85rem var(--body); text-decoration: underline; cursor: pointer; min-height: 44px; }

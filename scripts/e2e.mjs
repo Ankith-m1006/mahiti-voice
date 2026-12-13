@@ -531,13 +531,16 @@ for (const mode of ['differ', 'agree', 'off']) {
   const p = watchErr(await ctx.newPage());
   const ticks = async (pg) => pg.evaluate(() => JSON.parse(localStorage.getItem('mahiti.demo.ticks.v1') || '{}'));
   const t0 = Date.now();
-  await p.goto(`${BASE}/?reset=demo&browservoice`);
+  // One address only: localhost:3000. A new visitor sees the sign-up card.
+  await p.goto(`${BASE}/?browservoice`);
+  await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+  await p.reload();
   await p.waitForTimeout(400);
-  await p.goto(`${BASE}/profile/?browservoice`);
-  await p.click('#demoFill');
-  await p.waitForURL(/from=profile/, { timeout: 8000 });
+  ok(await p.isVisible('#onboard') && await p.isVisible('#profileBtn'), 'P0 first visit: sign-up card and the profile icon');
+  await p.click('#onboard a:has-text("demo")');
+  await p.waitForURL(/from=profile/, { timeout: 10000 });
   await p.waitForTimeout(600);
-  ok((await ticks(p)).profile && await p.isVisible('#mticks'), 'P1 demo profile -> home, Profile ticked, tick bar visible');
+  ok((await ticks(p)).profile && await p.isVisible('#mticks') && !(await p.isVisible('#onboard')) && /Siddamma/.test(await p.textContent('#profileBtn')), 'P1 demo profile -> home, Profile ticked, tick bar, icon shows Siddamma');
   await p.click('#rtiTile');
   await p.waitForTimeout(600);
   await say(p, 'ನನಗೆ ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ ಬೇಕು', 200);
@@ -607,6 +610,14 @@ for (const mode of ['differ', 'agree', 'off']) {
   const onBar = await p.$$eval('#mticks .t.on', (x) => x.length);
   ok(['profile', 'found', 'filled', 'submitted', 'pdf', 'followup'].every((k) => all[k]) && onBar === 6, `P9 all six ticks on the app's bar (${onBar}/6), run took ${((Date.now() - t0) / 1000).toFixed(0)} s scripted`);
   await p.screenshot({ path: `${out}/e2e-P6-ticks.png` });
+  // Run it again without any reset URL: profile icon -> demo data -> fresh ticks.
+  await p.click('#profileBtn');
+  await p.waitForURL(/\/profile\//);
+  await p.click('#demoFill');
+  await p.waitForURL(/from=profile/, { timeout: 10000 });
+  await p.waitForTimeout(500);
+  const again = await ticks(p);
+  ok(again.profile && !again.found && !again.followup && !/GSC/.test(await p.textContent('#recent')), 'P10 rerun from the profile icon: ticks and Recent start fresh');
   ok(errs.length === 0, `P no console errors ${errs.join(' | ')}`);
   await ctx.close();
 }

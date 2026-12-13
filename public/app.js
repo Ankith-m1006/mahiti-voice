@@ -18,9 +18,22 @@ import { icon } from './shared/icons.js';
 import { needLines, say as needSay, ui as needUi, loadRecent, saveRecent } from './shared/need.js';
 import { mountTicks, tick, demoOn, resetDemo } from './shared/ticks.js';
 
-// Hidden: ?reset=demo clears the demo journey so it can be run again.
+// Hidden: ?reset=demo clears the demo journey (the demo-data button does the same).
 if (new URLSearchParams(location.search).get('reset') === 'demo') { resetDemo(); location.replace('/'); }
 mountTicks();
+
+// First visit: no profile yet -> the sign-up card; the profile icon shows the name.
+function renderOnboard() {
+  let prof = null;
+  try { prof = JSON.parse(localStorage.getItem('mahiti.profile.v1') || 'null'); } catch { /* none */ }
+  const skipped = sessionStorage.getItem('mahiti.onboard.skip');
+  document.getElementById('onboard')?.classList.toggle('hidden', Boolean(prof?.values?.name) || Boolean(skipped));
+  const nm = prof?.values?.name;
+  if (nm && document.getElementById('profileName')) document.getElementById('profileName').textContent = nm.replace(/\s*\(DEMO\)/, '');
+}
+if (location.search.includes('browservoice')) for (const a of document.querySelectorAll('#onboard a, #profileBtn')) a.href += (a.href.includes('?') ? '&' : '?') + 'browservoice';
+document.getElementById('onboardSkip')?.addEventListener('click', () => { sessionStorage.setItem('mahiti.onboard.skip', '1'); renderOnboard(); });
+renderOnboard();
 
 const $ = (id) => document.getElementById(id);
 const ui = (key, vars) => t(UI, key, app.lang, vars);

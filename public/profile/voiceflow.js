@@ -456,6 +456,16 @@ $('voiceStart').addEventListener('click', start);
 $('typeToggle').addEventListener('click', () => { $('newPerson').hidden = !$('newPerson').hidden; });
 $('vtype').addEventListener('submit', (e) => { e.preventDefault(); const v = $('vtypeIn').value.trim(); if (v) { $('vtypeIn').value = ''; answer(v); } });
 $('sumListen').addEventListener('click', listenForChange);
-$('sumDone').addEventListener('click', () => { $('summary').hidden = true; $('open').hidden = false; window.mahitiProfile.renderList?.(); say('ಎಲ್ಲಾ ಉಳಿಸಿದೆ. ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ, ಬೀಗ ಹಾಕಿ.'); });
+$('sumDone').addEventListener('click', async () => {
+  $('summary').hidden = true; $('open').hidden = false; window.mahitiProfile.renderList?.();
+  // Signed up: the non-sensitive fields go to the forms helper, then back to Mahiti.
+  try {
+    const a = await window.mahitiProfile.vault.all();
+    const values = { name: a.name, district: a.district, taluk: a.taluk, gender: /female|ಮಹಿಳೆ/i.test(a.gender ?? '') ? 'female' : a.gender ? 'male' : undefined, income: a.annual_income ? Number(a.annual_income) : undefined };
+    localStorage.setItem('mahiti.profile.v1', JSON.stringify({ consent: true, values }));
+  } catch { /* the vault is locked */ }
+  say('ಎಲ್ಲಾ ಉಳಿಸಿದೆ. ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ. ಈಗ ಮಾಹಿತಿಗೆ ಹೋಗೋಣ.');
+  setTimeout(() => { location.href = `/${location.search.includes('browservoice') ? '?browservoice' : ''}`; }, 2500);
+});
 
 window.mahitiVoiceProfile = { start, answer, showSummary, fieldFromSpeech };
