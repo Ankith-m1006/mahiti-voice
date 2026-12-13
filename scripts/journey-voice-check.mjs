@@ -33,5 +33,10 @@ for (const x of s) { if (prev !== null) worst = Math.max(worst, x.when - prev); 
 const total = s.length ? (s.at(-1).when + s.at(-1).dur - s[0].when) : 0;
 console.log(s.map((x) => x.dur.toFixed(1)).join(" "));
 console.log(`card on screen ${tCard} ms; ${s.length} sentences, ${total.toFixed(1)} s of speech, largest gap ${worst.toFixed(2)} s, late starts ${late - 1 < 0 ? 0 : late - 1}`);
+// Documents ready -> the application page must open (real voice, real timing).
+const tYes = Date.now();
+await p.evaluate(() => window.__queue.push('ಹೌದು'));
+const opened = await p.waitForURL(/income-certificate\.html/, { timeout: 20000 }).then(() => true).catch(() => false);
+console.log(`ಹೌದು -> application page ${opened ? `opened after ${Date.now() - tYes} ms` : 'DID NOT OPEN'}`);
 console.log('ticks', await p.evaluate(() => localStorage.getItem('mahiti.demo.ticks.v1')), 'errors', errs);
 await b.close();

@@ -279,7 +279,12 @@ function readyAnswer(yes) {
     const lines = [needSay('readyYes', n.lang)];
     for (const l of lines) addMsg('app', l);
     showReply(lines);
-    speak(lines, () => openSite(n, { sameTab: true }));
+    // Open the page when Mahiti finishes saying so, and in any case within a
+    // few seconds: an interrupted voice must never leave the person waiting.
+    let opened = false;
+    const go = () => { if (opened) return; opened = true; openSite(n, { sameTab: true }); };
+    speak(lines, go);
+    setTimeout(go, 5000);
     return;
   }
   saveRecent({ id: n.id, title: n.name_text || n.name_en, lang: n.lang, step: 'stepDocs', missing: n.documents?.value_list ?? [], need: n });
@@ -291,7 +296,7 @@ function readyAnswer(yes) {
 // In the demo journey, the service's site is our DEMO form (no live site).
 const DEMO_SITES = { income_certificate: '/demo/income-certificate.html' };
 function openSite(n, { sameTab = false } = {}) {
-  const demoUrl = demoOn() && DEMO_SITES[n.id] ? `${location.origin}${DEMO_SITES[n.id]}${location.search.includes('browservoice') ? '?browservoice' : ''}` : null;
+  const demoUrl = (demoOn() || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) && DEMO_SITES[n.id] ? `${location.origin}${DEMO_SITES[n.id]}${location.search.includes('browservoice') ? '?browservoice' : ''}` : null;
   const url = demoUrl ?? n.portal?.official_url;
   if (!url) return;
   let values = {};
