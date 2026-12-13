@@ -8,6 +8,7 @@ import {
   formatDate, todayISO, daysBetween, buildAppeal, renderText, renderAppealText, labels, officeShort,
 } from './shared/drafter.js';
 import { wardNumber } from './shared/lexicon.js';
+import { guideStart, guideHandle, factText, docsOf } from './shared/guide.js';
 
 const $ = (id) => document.getElementById(id);
 const ui = (key, vars) => t(UI, key, app.lang, vars);
@@ -54,7 +55,7 @@ async function boot() {
   $('reqTile').addEventListener('click', openRequests);
   $('rtiTile').addEventListener('click', () => begin(app.lang));
   $('homeOrb').addEventListener('click', () => begin(app.lang));
-  $('guideTile').addEventListener('click', () => document.dispatchEvent(new CustomEvent('mahiti:guide')));
+  $('guideTile').addEventListener('click', openGuide);
   document.querySelectorAll('[data-setlang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setlang)));
   $('micBtn').addEventListener('click', onMic);
   $('dockMic').addEventListener('click', onMic);
@@ -75,7 +76,7 @@ async function boot() {
 
 function show(name) {
   for (const s of document.querySelectorAll('.screen')) s.classList.toggle('active', s.id === `screen-${name}`);
-  $('dock').classList.toggle('hidden', name !== 'talk');
+  $('dock').classList.toggle('hidden', name !== 'talk' && name !== 'guide');
   document.body.dataset.screen = name;
   if (name !== 'talk') { abortListening(); stopSpeaking(); }
   window.scrollTo({ top: 0 });
@@ -132,6 +133,7 @@ function renderHome() {
 // ---------- conversation -------------------------------------------------
 
 function begin(lang) {
+  app.mode = 'rti';
   app.lang = lang;
   translateStatic();
   $('log').innerHTML = '';
@@ -149,6 +151,7 @@ function begin(lang) {
 }
 
 function submit(text, confidence, { silentUser = false } = {}) {
+  if (app.mode === 'guide') { guideSubmit(text); return; }
   if (!app.state) return;
   if (!silentUser && text) addMsg('user', text);
   const r = handle(app.state, { text, confidence }, { rules: app.rules });
@@ -171,7 +174,9 @@ function reply(lines) {
   for (const l of lines) addMsg('app', l);
   showReply(lines);
   speak(lines, () => {
-    if (app.autoListen && canListen() && app.state && app.state.stage !== 'final' && $('screen-talk').classList.contains('active')) startListening();
+    const talking = app.mode === 'rti' && app.state && app.state.stage !== 'final' && $('screen-talk').classList.contains('active');
+    const guiding = app.mode === 'guide' && $('screen-guide').classList.contains('active') && !app.guide?.done;
+    if (app.autoListen && canListen() && (talking || guiding)) startListening();
   });
 }
 
@@ -752,6 +757,75 @@ async function maybeImprove() {
       renderDraft();
     }
   } catch { /* keep the rules-only draft */ }
+}
+
+// ---------- How do I apply ----------------------------------------------
+
+async function openGuide() {
+  app.mode = 'guide';
+  if (!app.services) {
+    try { app.services = (await (await fetch('/api/services')).json()).services; } catch { app.services = []; }
+  }
+  const r = guideStart(app.lang);
+  app.guide = r.state;
+  $('gHeard').textContent = '';
+  show('guide');
+  renderGuide();
+  if (!canListen()) toggleText(true);
+  reply(r.say);
+}
+
+function guideSubmit(text) {
+  if (!app.guide || !text) { reply([t(SAY, 'notHeard', app.lang)]); return; }
+  $('gHeard').textContent = `${ui('you')} · “${text}”`;
+  addMsg('user', text);
+  const r = guideHandle(app.guide, text, app.services ?? []);
+  app.guide = { ...r.state, done: r.effects.includes('docsDone') };
+  renderGuide();
+  reply(r.say);
+}
+
+function renderGuide() {
+  const g = app.guide;
+  const l = app.lang;
+  const box = $('gBody');
+  box.innerHTML = '';
+  if (!g?.service) {
+    $('gTitle').textContent = ui('guideAsk');
+    $('gLine').textContent = ui('guideAskLine');
+    box.append(el('div', { class: 'chips' }, (app.services ?? []).map((s) => el('button', { type: 'button', class: 'chip', onclick: () => { abortListening(); stopSpeaking(); guideSubmit(s.keywords[0]); } }, l === 'en' ? s.name_en : s.name_kn))));
+    return;
+  }
+  const s = g.service;
+  $('gTitle').textContent = l === 'en' ? s.name_en : s.name_kn;
+  $('gLine').textContent = ui('guideLine', { name: s.name_en });
+  const card = (label, fact, text) => el('div', { class: 'g-card' },
+    el('span', { class: 'label' }, label),
+    el('b', {}, text),
+    fact && fact.verified === false ? el('span', { class: 'confirm' }, ui('pleaseConfirmSmall')) : '');
+  const docs = docsOf(s, l);
+  const tick = () => { const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('class', 'tick'); sv.innerHTML = '<path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'; return sv; };
+  const official = s.portal?.official_url;
+  box.append(
+    s.status ? el('div', { class: 'g-now' },
+      el('span', { class: 'label' }, ui('rightNowLabel')),
+      el('p', {}, factText(s.status, l)),
+      el('span', { class: 'src' }, `${ui('sourceWord')} · ${new URL(s.status.source).hostname}${s.status.verified ? '' : ` · ${ui('pleaseConfirmSmall')}`}`)) : '',
+    el('div', { class: 'g-cards' },
+      card(ui('whereLabel'), s.portal, l === 'kn' && s.portal?.where_kn ? s.portal.where_kn : (s.offline?.value?.[0] ?? '-')),
+      card(ui('feeLabel'), s.fee, factText(s.fee, l)),
+      card(ui('daysLabel'), s.time, factText(s.time, l))),
+    docs.length ? el('div', { class: 'g-docs' },
+      el('div', { class: 'row' }, el('span', { class: 'label' }, `${ui('docsLabel')} · ${Math.min(g.doc + 1, docs.length)} / ${docs.length}`), el('span', { class: 'heard', style: 'margin:0' }, ui('sayNext'))),
+      docs.map((d, i) => el('div', { class: `g-doc${i === g.doc ? ' now' : ''}`, onclick: () => { app.guide = { ...app.guide, doc: i }; renderGuide(); } },
+        i < g.doc ? tick() : i === g.doc ? el('span', { class: 'dotorb' }) : el('span', { class: 'ring0' }),
+        d)),
+      s.documents?.verified === false ? el('p', { class: 'note unverified' }, ui('docsConfirm')) : '') : '',
+    el('div', { class: 'g-actions' },
+      s.form_url ? el('a', { class: 'btn primary', href: s.form_url, target: '_blank', rel: 'noopener' }, ui('fillWithMahiti')) : el('p', { class: 'note plain' }, ui('fillHint')),
+      official ? el('a', { class: 'btn', style: 'background:var(--slab);color:var(--slab-ink);box-shadow:none', href: official, target: '_blank', rel: 'noopener' }, ui('openOfficial')) : ''),
+    el('p', { class: 'fine' }, ui('guideNote')),
+  );
 }
 
 // ---------- My requests --------------------------------------------------

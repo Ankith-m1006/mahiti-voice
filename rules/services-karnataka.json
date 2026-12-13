@@ -1,0 +1,387 @@
+{
+ "checked": "2026-12-12",
+ "note": "Facts for the 'How do I apply' voice guide. verified=true only if read on an official page. Unverified facts must be spoken as 'please confirm'. Kannada names are Mahiti's own wording, not portal labels. Updated 12 Dec 2026 from docs/RESEARCH-GOV-DATA.md. value_kn / value_hi are Mahiti's own wording.",
+ "services": [
+  {
+   "id": "ration_card",
+   "name_en": "New ration card",
+   "name_kn": "ಹೊಸ ಪಡಿತರ ಚೀಟಿ",
+   "keywords": [
+    "ration",
+    "ಪಡಿತರ",
+    "ರೇಷನ್",
+    "राशन",
+    "bpl",
+    "apl"
+   ],
+   "status": {
+    "value": "New ration cards are suspended. Only three special windows are open from 8 May 2026 to 31 March 2027: e-Shram workers, PVTG tribal families and medical emergencies. The department is only clearing applications made before March 2023; reports of new BPL cards are called fake news. Helpline 1967.",
+    "value_kn": "ಹೊಸ ಪಡಿತರ ಚೀಟಿ ಅರ್ಜಿಗಳು ಈಗ ನಿಂತಿವೆ. 31 ಮಾರ್ಚ್ 2027 ರವರೆಗೆ ಮೂರು ವಿಶೇಷ ವರ್ಗಗಳಿಗೆ ಮಾತ್ರ ಅವಕಾಶ: ಇ-ಶ್ರಮ್ ಕಾರ್ಮಿಕರು, ಪಿವಿಟಿಜಿ ಬುಡಕಟ್ಟು ಕುಟುಂಬಗಳು, ಮತ್ತು ವೈದ್ಯಕೀಯ ತುರ್ತು. ಹೊಸ ಬಿಪಿಎಲ್ ಕಾರ್ಡ್ ಕೊಡಿಸುತ್ತೇವೆ ಎನ್ನುವವರನ್ನು ನಂಬಬೇಡಿ. ಸಹಾಯವಾಣಿ 1967.",
+    "value_hi": "नए राशन कार्ड अभी बंद हैं। 31 मार्च 2027 तक सिर्फ़ तीन विशेष वर्ग: ई-श्रम मज़दूर, पीवीटीजी आदिवासी परिवार, और मेडिकल इमरजेंसी। नया बीपीएल कार्ड दिलाने का दावा करने वालों पर भरोसा न करें। हेल्पलाइन 1967।",
+    "source": "https://ahara.karnataka.gov.in/nrc/",
+    "verified": true,
+    "checked": "2026-12-12"
+   },
+   "portal": {
+    "value": "APL: https://sevasindhuservices.karnataka.gov.in/directApply.do?serviceId=1097 ; BPL (pending only): https://ahara.karnataka.gov.in/nrc/",
+    "source": "https://sevasindhu.karnataka.gov.in/Sevasindhu/English",
+    "verified": true,
+    "where_kn": "ಸೇವಾ ಸಿಂಧು / ಗ್ರಾಮ ಒನ್",
+    "official_url": "https://ahara.karnataka.gov.in/nrc/"
+   },
+   "documents": {
+    "value": [
+     "Aadhaar of every family member",
+     "Mobile number linked to Aadhaar (OTP)",
+     "Photo of each member",
+     "Address proof or rent agreement",
+     "Income proof"
+    ],
+    "source": "https://www.bankbazaar.com/ration-card/karnataka-ration-card.html",
+    "verified": false,
+    "value_kn": [
+     "ಕುಟುಂಬದ ಎಲ್ಲರ ಆಧಾರ್",
+     "ಆಧಾರ್‌ಗೆ ಜೋಡಿಸಿದ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (ಒಟಿಪಿ)",
+     "ಪ್ರತಿಯೊಬ್ಬರ ಫೋಟೋ",
+     "ವಿಳಾಸ ಪುರಾವೆ ಅಥವಾ ಬಾಡಿಗೆ ಕರಾರು",
+     "ಆದಾಯ ಪುರಾವೆ"
+    ]
+   },
+   "fee": {
+    "value": "Not found on an official page; reported as Rs 100 online / Rs 70 offline",
+    "source": "https://www.bankbazaar.com/ration-card/karnataka-ration-card.html",
+    "verified": false,
+    "value_kn": "ಅಧಿಕೃತವಾಗಿ ಸಿಗಲಿಲ್ಲ"
+   },
+   "time": {
+    "value": "About 15-40 working days after the Food Inspector's visit",
+    "source": "https://www.bankbazaar.com/ration-card/karnataka-ration-card.html",
+    "verified": false,
+    "value_kn": "ಆಹಾರ ನಿರೀಕ್ಷಕರ ಭೇಟಿಯ ನಂತರ"
+   },
+   "offline": {
+    "value": [
+     "Grama One / Karnataka One / Bangalore One / CSC centre",
+     "Taluk Food and Civil Supplies office",
+     "Helpline 1967"
+    ],
+    "source": "https://ahara.karnataka.gov.in/",
+    "verified": false
+   },
+   "form_fields": [
+    "Name in English",
+    "Relationship",
+    "Income amount",
+    "Physically challenged"
+   ],
+   "form_url": "/demo/ration-card-form.html"
+  },
+  {
+   "id": "income_caste",
+   "name_en": "Income or caste certificate",
+   "name_kn": "ಆದಾಯ / ಜಾತಿ ಪ್ರಮಾಣ ಪತ್ರ",
+   "keywords": [
+    "income",
+    "caste",
+    "ಆದಾಯ",
+    "ಜಾತಿ",
+    "certificate",
+    "ಪ್ರಮಾಣ ಪತ್ರ",
+    "nadakacheri",
+    "ನಾಡಕಚೇರಿ"
+   ],
+   "portal": {
+    "value": "https://ajsk.karnataka.gov.in/nk5_online/Login/Login_Public (status: https://ajsk.karnataka.gov.in/NK_Status)",
+    "source": "https://nadakacheri.karnataka.gov.in/",
+    "verified": true,
+    "where_kn": "ನಾಡಕಚೇರಿ / ಸೇವಾ ಸಿಂಧು",
+    "official_url": "https://ajsk.karnataka.gov.in/nk5_online/Login/Login_Public"
+   },
+   "fee": {
+    "value": "Rs 25 per certificate at a Nadakacheri / Atalji Janasnehi Kendra",
+    "source": "https://nadakacheri.karnataka.gov.in/AJSK/Home/Procedure",
+    "verified": true,
+    "value_kn": "₹25 ಪ್ರತಿ ಪ್ರಮಾಣ ಪತ್ರ"
+   },
+   "how": {
+    "value": "At the Nadakacheri the operator fills the form from what you say; no written application is needed",
+    "source": "https://nadakacheri.karnataka.gov.in/AJSK/Home/Procedure",
+    "verified": true,
+    "value_kn": "ನಾಡಕಚೇರಿಯಲ್ಲಿ ನೀವು ಹೇಳಿದಂತೆ ಆಪರೇಟರ್ ಅರ್ಜಿ ತುಂಬುತ್ತಾರೆ; ಬರೆದ ಅರ್ಜಿ ಬೇಕಿಲ್ಲ."
+   },
+   "documents": {
+    "value": [
+     "Photo ID with address",
+     "Aadhaar",
+     "Ration card or voter ID",
+     "Income proof and self-declaration (income)",
+     "Caste proof if any (caste)",
+     "Passport photo"
+    ],
+    "source": "https://tumkur.nic.in/?p=25892",
+    "verified": false,
+    "value_kn": [
+     "ವಿಳಾಸ ಇರುವ ಗುರುತಿನ ಚೀಟಿ",
+     "ಆಧಾರ್",
+     "ಪಡಿತರ ಚೀಟಿ ಅಥವಾ ಮತದಾರರ ಚೀಟಿ",
+     "ಆದಾಯ ಪುರಾವೆ ಮತ್ತು ಸ್ವಯಂ ಘೋಷಣೆ (ಆದಾಯ)",
+     "ಜಾತಿ ಪುರಾವೆ ಇದ್ದರೆ (ಜಾತಿ)",
+     "ಪಾಸ್‌ಪೋರ್ಟ್ ಫೋಟೋ"
+    ]
+   },
+   "time": {
+    "value": "21 days for income and caste certificates (Seva Sindhu service page). Service charge Rs 25 (income) / Rs 30 (caste) at Grama One, Bangalore One or Karnataka One.",
+    "value_kn": "21 ದಿನ",
+    "source": "https://sevasindhu.karnataka.gov.in/category/Income%20Certificate.html",
+    "verified": true,
+    "checked": "2026-12-12"
+   },
+   "offline": {
+    "value": [
+     "Nadakacheri / Atalji Janasnehi Kendra at the hobli",
+     "Taluk office (Tahsildar)",
+     "Grama One / Karnataka One / Bangalore One"
+    ],
+    "source": "https://nadakacheri.karnataka.gov.in/AJSK/Home/Procedure",
+    "verified": false
+   },
+   "form_fields": [
+    "Mobile number + OTP",
+    "Certificate type",
+    "Applicant name",
+    "Father's or husband's name",
+    "District, taluk, hobli, village",
+    "Annual income",
+    "Caste / sub-caste / category",
+    "Documents",
+    "Payment"
+   ]
+  },
+  {
+   "id": "passport",
+   "name_en": "New passport",
+   "name_kn": "ಹೊಸ ಪಾಸ್‌ಪೋರ್ಟ್",
+   "keywords": [
+    "passport",
+    "ಪಾಸ್‌ಪೋರ್ಟ್",
+    "ಪಾಸ್ಪೋರ್ಟ್",
+    "पासपोर्ट"
+   ],
+   "portal": {
+    "value": "https://www.passportindia.gov.in (register, then Apply for Fresh Passport) or the mPassport Seva app",
+    "source": "https://www.passportindia.gov.in",
+    "verified": false,
+    "where_kn": "passportindia.gov.in",
+    "official_url": "https://www.passportindia.gov.in"
+   },
+   "fee": {
+    "value": "From 1 Jul 2026, adult 36 pages: Rs 2,500 normal, Rs 5,000 Tatkal; 60 pages Rs 3,500 / Rs 6,000; minor 36 pages Rs 1,750 / Rs 4,250; 10% off fresh applications for children up to 8 and people over 60",
+    "source": "https://www.mea.gov.in/doc/f5b819f6-c745-4942-b9ea-dcd74a1f8e50",
+    "verified": true,
+    "value_kn": "₹2,500 ಸಾಮಾನ್ಯ, ₹5,000 ತತ್ಕಾಲ್ (ವಯಸ್ಕರು, 36 ಪುಟ, 1 ಜುಲೈ 2026 ರಿಂದ)"
+   },
+   "documents": {
+    "value": [
+     "Proof of present address (Aadhaar, utility bill, bank passbook)",
+     "Proof of date of birth (birth certificate, Aadhaar, 10th marks card)",
+     "Tatkal: extra identity documents"
+    ],
+    "source": "https://www.passportindia.gov.in",
+    "verified": false,
+    "value_kn": [
+     "ಈಗಿನ ವಿಳಾಸದ ಪುರಾವೆ (ಆಧಾರ್, ವಿದ್ಯುತ್ ಬಿಲ್, ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್)",
+     "ಜನ್ಮ ದಿನಾಂಕದ ಪುರಾವೆ (ಜನನ ಪ್ರಮಾಣ ಪತ್ರ, ಆಧಾರ್, 10ನೇ ತರಗತಿ ಅಂಕಪಟ್ಟಿ)",
+     "ತತ್ಕಾಲ್: ಹೆಚ್ಚುವರಿ ಗುರುತಿನ ದಾಖಲೆಗಳು"
+    ]
+   },
+   "time": {
+    "value": "Normal: police verification before issue. Tatkal: usually issued first, verification after.",
+    "source": "https://www.passportindia.gov.in",
+    "verified": false,
+    "value_kn": "ಪೊಲೀಸ್ ಪರಿಶೀಲನೆ ನಂತರ"
+   },
+   "offline": {
+    "value": [
+     "Passport Seva Kendra Bengaluru, Mangaluru, Hubballi, Kalaburagi",
+     "Post Office PSKs incl. Ballari, Belagavi, Bidar, Bagalkot",
+     "Appointment needed; no walk-ins"
+    ],
+    "source": "https://passportindia.gov.in/AppOnlineProject/pdf/PSK.pdf",
+    "verified": false
+   },
+   "form_fields": [
+    "Given name",
+    "Surname",
+    "Date of birth",
+    "Place of birth",
+    "Gender",
+    "Marital status",
+    "Employment type",
+    "Education",
+    "Present address",
+    "Permanent address",
+    "Father's / mother's / spouse's name",
+    "Emergency contact",
+    "References",
+    "Normal or Tatkal",
+    "36 or 60 pages"
+   ]
+  },
+  {
+   "id": "aadhaar_update",
+   "name_en": "Aadhaar update",
+   "name_kn": "ಆಧಾರ್ ವಿವರ ನವೀಕರಣ",
+   "keywords": [
+    "aadhaar",
+    "aadhar",
+    "ಆಧಾರ್",
+    "आधार",
+    "address change",
+    "mobile number"
+   ],
+   "portal": {
+    "value": "https://myaadhaar.uidai.gov.in (documents: https://myaadhaar.uidai.gov.in/du). Online needs a mobile number already linked to Aadhaar.",
+    "source": "https://www.uidai.gov.in/images/Aadhaar_Enrolment__and__Update__-__English.pdf",
+    "verified": true,
+    "where_kn": "myAadhaar / ಆಧಾರ್ ಕೇಂದ್ರ",
+    "official_url": "https://myaadhaar.uidai.gov.in"
+   },
+   "fee": {
+    "value": "Document update free on myAadhaar until 14 Jun 2027 (Rs 75 at a centre). Name, gender, DOB, address, mobile or email alone: Rs 75. Biometric update: Rs 125 (free at ages 5-7 and 15-17).",
+    "source": "https://www.uidai.gov.in/images/Aadhaar_Enrolment__and__Update__-__English.pdf",
+    "verified": true,
+    "value_kn": "ಆನ್‌ಲೈನ್ ದಾಖಲೆ ನವೀಕರಣ 14 ಜೂನ್ 2027 ರವರೆಗೆ ಉಚಿತ; ಹೆಸರು ಅಥವಾ ವಿಳಾಸ ಬದಲಾವಣೆ ₹75; ಬಯೋಮೆಟ್ರಿಕ್ ₹125"
+   },
+   "mobile": {
+    "value": "A mobile number change cannot be done online; go to an Aadhaar centre",
+    "source": "https://www.uidai.gov.in/images/Aadhaar_Enrolment__and__Update__-__English.pdf",
+    "verified": false,
+    "value_kn": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಬದಲಾವಣೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಆಗದು; ಆಧಾರ್ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಿ."
+   },
+   "documents": {
+    "value": [
+     "Address proof in your own name (passport, bank passbook, electricity bill, ration card)",
+     "Identity proof for a document update"
+    ],
+    "source": "https://cleartax.in/s/aadhar-card-address-change-online",
+    "verified": false,
+    "value_kn": [
+     "ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿರುವ ವಿಳಾಸ ಪುರಾವೆ (ಪಾಸ್‌ಪೋರ್ಟ್, ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್, ವಿದ್ಯುತ್ ಬಿಲ್, ಪಡಿತರ ಚೀಟಿ)",
+     "ದಾಖಲೆ ನವೀಕರಣಕ್ಕೆ ಗುರುತಿನ ಪುರಾವೆ"
+    ]
+   },
+   "time": {
+    "value": "Usually up to 30 days",
+    "source": "https://www.uidai.gov.in",
+    "verified": false,
+    "value_kn": "ಸುಮಾರು 30 ದಿನ"
+   },
+   "offline": {
+    "value": [
+     "Aadhaar Seva Kendra",
+     "Bank or post office Aadhaar centre",
+     "Bangalore One / Karnataka One"
+    ],
+    "source": "https://www.uidai.gov.in",
+    "verified": false
+   },
+   "form_fields": [
+    "Aadhaar number",
+    "Captcha (user only)",
+    "OTP (user only)",
+    "Field to update",
+    "C/O",
+    "House no.",
+    "Street",
+    "Landmark",
+    "Area",
+    "Village/town",
+    "Post office",
+    "District",
+    "State",
+    "PIN",
+    "Document type + upload",
+    "Consent"
+   ]
+  },
+  {
+   "id": "pension",
+   "name_en": "Old age, widow or disability pension",
+   "name_kn": "ವೃದ್ಧಾಪ್ಯ / ವಿಧವಾ / ಅಂಗವಿಕಲ ಪಿಂಚಣಿ",
+   "keywords": [
+    "pension",
+    "ಪಿಂಚಣಿ",
+    "ಪೆನ್ಷನ್",
+    "ಮಾಸಾಶನ",
+    "ವಿಧವಾ",
+    "ವೃದ್ಧಾಪ್ಯ",
+    "पेंशन",
+    "widow",
+    "old age"
+   ],
+   "status": {
+    "value": "In 2026 about 18 lakh pensions were suspended for missing documents or income certificates. If yours stopped, take an income certificate to the Nadakacheri.",
+    "value_kn": "2026ರಲ್ಲಿ ದಾಖಲೆ ಇಲ್ಲದ ಕಾರಣ ಸುಮಾರು 18 ಲಕ್ಷ ಪಿಂಚಣಿಗಳು ನಿಂತಿವೆ. ನಿಮ್ಮದು ನಿಂತಿದ್ದರೆ ಆದಾಯ ಪ್ರಮಾಣ ಪತ್ರದೊಂದಿಗೆ ನಾಡಕಚೇರಿಗೆ ಹೋಗಿ.",
+    "value_hi": "2026 में लगभग 18 लाख पेंशन दस्तावेज़ न होने से रुकीं। आपकी रुकी हो तो आय प्रमाण पत्र लेकर नाडकचेरी जाएँ।",
+    "source": "https://ianslive.in/",
+    "verified": false
+   },
+   "portal": {
+    "value": "Atalji Janasnehi Kendra (Nadakacheri), Seva Sindhu or Grama One",
+    "where_kn": "ನಾಡಕಚೇರಿ / ಸೇವಾ ಸಿಂಧು",
+    "official_url": "https://dssp.karnataka.gov.in/",
+    "source": "https://dssp.karnataka.gov.in/",
+    "verified": true
+   },
+   "fee": {
+    "value": "No fee; Rs 32 service charge at Grama One / Bangalore One / Karnataka One",
+    "value_kn": "ಶುಲ್ಕ ಇಲ್ಲ; ಕೇಂದ್ರದಲ್ಲಿ ₹32 ಸೇವಾ ಶುಲ್ಕ",
+    "source": "https://sevasindhu.karnataka.gov.in/Category/Indira%20Gandhi%20National%20Old%20Age%20Pension.html",
+    "verified": true
+   },
+   "time": {
+    "value": "45 days",
+    "value_kn": "45 ದಿನ",
+    "source": "https://sevasindhu.karnataka.gov.in/Category/Indira%20Gandhi%20National%20Old%20Age%20Pension.html",
+    "verified": true
+   },
+   "documents": {
+    "value": [
+     "Residence certificate",
+     "Age proof (birth certificate, voter ID or medical certificate)",
+     "Aadhaar",
+     "Bank or post office passbook, first page",
+     "Photo",
+     "Income certificate",
+     "Husband's death certificate (widow pension)"
+    ],
+    "value_kn": [
+     "ವಾಸ ಸ್ಥಳ ಪ್ರಮಾಣ ಪತ್ರ",
+     "ವಯಸ್ಸಿನ ಪುರಾವೆ (ಜನನ ಪ್ರಮಾಣ ಪತ್ರ, ಮತದಾರರ ಚೀಟಿ ಅಥವಾ ವೈದ್ಯಕೀಯ ಪ್ರಮಾಣ ಪತ್ರ)",
+     "ಆಧಾರ್",
+     "ಬ್ಯಾಂಕ್ ಅಥವಾ ಅಂಚೆ ಪಾಸ್‌ಬುಕ್‌ನ ಮೊದಲ ಪುಟ",
+     "ಫೋಟೋ",
+     "ಆದಾಯ ಪ್ರಮಾಣ ಪತ್ರ",
+     "ಪತಿಯ ಮರಣ ಪ್ರಮಾಣ ಪತ್ರ (ವಿಧವಾ ಪಿಂಚಣಿ)"
+    ],
+    "source": "https://dssp.karnataka.gov.in/",
+    "verified": true
+   },
+   "offline": {
+    "value": [
+     "Nadakacheri / Atalji Janasnehi Kendra",
+     "Grama One / Karnataka One / Bangalore One"
+    ],
+    "source": "https://dssp.karnataka.gov.in/",
+    "verified": true
+   },
+   "form_fields": [
+    "Name",
+    "Age",
+    "Address",
+    "Bank account",
+    "Income"
+   ]
+  }
+ ]
+}

@@ -4,6 +4,7 @@
 import express from 'express';
 import { join } from 'node:path';
 import { loadRules, sourceList, rootDir } from './rules.js';
+import { readFileSync } from 'node:fs';
 import { applicationPdf, appealPdf } from './pdf.js';
 import { improveDraft, llmEnabled } from './llm.js';
 import { buildDraft, buildAppeal, renderText, renderAppealText } from '../public/shared/drafter.js';
@@ -85,6 +86,11 @@ export function createApp() {
     res.status(ok ? 204 : 400).end();
   });
   app.get('/api/stats', (req, res) => res.json(stats()));
+
+  // Facts for "How do I apply", each with its source and verified flag.
+  app.get('/api/services', (req, res) => {
+    try { res.json(JSON.parse(readFileSync(join(rootDir, 'rules', 'services-karnataka.json'), 'utf8'))); } catch { res.status(500).json({ error: 'services unavailable' }); }
+  });
 
   app.get('/api/health', (req, res) => {
     res.json({ ok: true, llm: llmEnabled(), speech: verbxEnabled() });
