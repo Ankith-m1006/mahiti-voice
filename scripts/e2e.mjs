@@ -19,7 +19,7 @@ const FAKE = () => {
       const tick = () => {
         if (this._aborted) { this.onend?.(); return; }
         const next = window.__queue.shift();
-        if (!next) { setTimeout(tick, 30); return; }
+        if (next === undefined) { setTimeout(tick, 30); return; }
         const item = typeof next === 'string' ? { text: next } : next;
         const alts = [item.text, ...(item.alts ?? [])].map((t) => ({ transcript: t, confidence: item.conf ?? 0.9 }));
         const result = Object.assign(alts, { isFinal: true });
@@ -89,6 +89,22 @@ const shot = (p, name) => p.screenshot({ path: `${out}/e2e-${name}.png` });
   const pdf = await p.evaluate(async () => { const r = await fetch('/api/pdf', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ draft: window.mahiti.app.state.draft }) }); return { ok: r.ok, type: r.headers.get('content-type'), size: (await r.arrayBuffer()).byteLength }; });
   ok(pdf.ok && pdf.type === 'application/pdf' && pdf.size > 20000, `A PDF made (${pdf.size} bytes)`);
   ok(p.errors.length === 0, `A no console errors ${p.errors.join(' | ')}`);
+  await p.close();
+}
+
+// A2. Silence: Mahiti stops quietly, then a tap brings the mic back.
+{
+  const p = await page(`${BASE}/?browservoice`);
+  await p.click('#rtiTile');
+  await p.waitForTimeout(200);
+  await say(p, '', 300);
+  const before = await p.evaluate(() => window.__spoken.length);
+  await p.waitForTimeout(600);
+  ok(!(await p.evaluate(() => window.mahiti.app.listening)), 'A2 silence stops listening');
+  ok((await p.evaluate(() => window.__spoken.length)) === before, 'A2 silence is not nagged');
+  await p.click('#micBtn');
+  await say(p, 'ನಮ್ಮ ಬೀದಿ ದೀಪ ಉರಿಯುತ್ತಿಲ್ಲ', 300);
+  ok((await st(p)).stage === 'ask_place', 'A2 tap the orb and speak continues');
   await p.close();
 }
 

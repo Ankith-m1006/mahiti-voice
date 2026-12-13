@@ -80,3 +80,20 @@ export async function translate(text, from, to, opts = {}) {
   if (!res) return null;
   try { const j = await res.json(); return typeof j.text === 'string' ? j.text : null; } catch { return null; }
 }
+
+// Make the audio for fixed lines ahead of time (cached in memory), so the
+// questions Mahiti always asks play at once. A few at a time; failures are
+// simply skipped.
+export async function prewarm(lines, lang = 'kn', concurrency = 3) {
+  if (!verbxEnabled()) return 0;
+  const queue = [...new Set(lines)].filter((t) => t && t.length <= 400);
+  let done = 0;
+  const worker = async () => {
+    while (queue.length) {
+      const t = queue.shift();
+      if (await tts(t, lang)) done += 1;
+    }
+  };
+  await Promise.all(Array.from({ length: concurrency }, worker));
+  return done;
+}

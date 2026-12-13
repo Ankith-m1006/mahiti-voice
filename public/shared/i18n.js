@@ -421,6 +421,7 @@ export const UI = {
   impactForms: { en: 'forms filled by voice', kn: 'ಧ್ವನಿಯಿಂದ ತುಂಬಿದ ಅರ್ಜಿಗಳು', hi: 'बोलकर भरे फ़ॉर्म' },
   impactTime: { en: 'median, first word to PDF', kn: 'ಮೊದಲ ಮಾತಿನಿಂದ PDF ವರೆಗೆ (ಸರಾಸರಿ)', hi: 'पहले शब्द से PDF तक (मध्य)' },
   impactTested: { en: 'real people tested it · {n} finished on their own', kn: 'ನಿಜವಾದ ಜನ ಪರೀಕ್ಷಿಸಿದರು · {n} ಜನ ತಾವೇ ಮುಗಿಸಿದರು', hi: 'असली लोगों ने आज़माया · {n} ने खुद पूरा किया' },
+  tapWhenReady: { en: 'Tap the orb when you are ready to speak.', kn: 'ಮಾತನಾಡಲು ಸಿದ್ಧವಾದಾಗ ಗುಂಡಿಯನ್ನು ಒತ್ತಿ.', hi: 'बोलने के लिए तैयार हों तो गोला दबाएँ।' },
   yesBtn: { en: 'Yes', kn: 'ಹೌದು', hi: 'हाँ' },
   noBtn: { en: 'No', kn: 'ಇಲ್ಲ', hi: 'नहीं' },
   readyLabel: { en: 'READY', kn: 'READY · ಸಿದ್ಧ', hi: 'READY · तैयार' },
