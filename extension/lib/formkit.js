@@ -395,7 +395,7 @@ export const LEVELS = {
   class9: ['class 9', 'class ix', '9th', 'ಒಂಬತ್ತನೇ', '9ನೇ', 'कक्षा 9'],
   class10: ['class 10', 'class x', '10th', 'sslc', 'ಹತ್ತನೇ', '10ನೇ', 'कक्षा 10'],
   puc: ['puc', 'pre-university', 'class 11', 'class 12', '12th', 'ಪಿಯುಸಿ', 'ಪಿ ಯು ಸಿ', 'इंटर'],
-  degree: ['degree', 'graduation', 'b.a', 'b.com', 'b.sc', 'ಪದವಿ', 'ಡಿಗ್ರಿ', 'स्नातक', 'डिग्री'],
+  degree: ['degree', 'graduation', 'graduate', 'graduates', 'b.a', 'b.com', 'b.sc', 'ಪದವಿ', 'ಪದವೀಧರ', 'ಡಿಗ್ರಿ', 'स्नातक', 'डिग्री'],
   diploma: ['diploma', 'polytechnic', 'ಡಿಪ್ಲೊಮಾ', 'डिप्लोमा'],
 };
 const GIRL = /\b(girl|girls|women|woman|female)\b|ಹೆಣ್ಣು|ವಿದ್ಯಾರ್ಥಿನಿ|ಮಹಿಳೆ|लड़की|छात्रा|महिला/i;
@@ -411,7 +411,9 @@ function findKeys(text, table) {
 export function parseRules(who) {
   const t = String(who ?? '');
   const lower = t.toLowerCase();
-  const rules = { categories: [], levels: [], gender: null, maxIncome: null, unchecked: [] };
+  const rules = { categories: [], levels: [], gender: null, maxIncome: null, noTax: false, unchecked: [] };
+  if (/income tax|gst return|tax payer|taxpayer|ಆದಾಯ ತೆರಿಗೆ|आयकर/i.test(t)) rules.noTax = true;
+  for (const m of t.matchAll(/(?:not found a job|unemployed|household (?:electricity )?connection|meter)[^.;]*/gi)) rules.unchecked.push(m[0].trim());
   if (!/any category|all categories/.test(lower)) rules.categories = findKeys(t, CATEGORIES).filter((k) => k !== 'general');
   rules.levels = findKeys(t, LEVELS);
   if (GIRL.test(t)) rules.gender = 'female';
@@ -431,6 +433,7 @@ export function checkEligibility(rules, answers) {
   if (rules.levels.length && answers.level && !rules.levels.includes(answers.level)) reasons.push('level');
   if (rules.gender === 'female' && answers.gender === 'male') reasons.push('gender');
   if (rules.maxIncome && Number.isFinite(answers.income) && answers.income > rules.maxIncome) reasons.push('income');
+  if (rules.noTax && answers.taxpayer === true) reasons.push('tax');
   return { status: reasons.length ? 'no' : 'maybe', reasons, unchecked: rules.unchecked };
 }
 
@@ -483,22 +486,39 @@ export function readSchemesPlain(blocks) {
   for (const b of blocks) {
     const t = b.text.trim();
     if (b.tag === 'h2' || b.tag === 'h3') {
-      if (/scholarship|scheme|yojana|ಯೋಜನೆ|ವೇತನ|योजना|pension|card/i.test(t)) { cur = { name: t, who: null, deadline: null, amount: null, documents: [], source: [b.id] }; schemes.push(cur); inDocs = false; continue; }
-      cur = null; inDocs = false; continue;
+      cur = { name: t, who: null, deadline: null, amount: null, documents: [], source: [b.id] };
+      schemes.push(cur);
+      inDocs = false;
+      continue;
     }
     if (!cur) continue;
-    const kv = t.match(/^(who can apply|eligibility|last date(?: to apply)?|deadline|amount|documents(?: needed| required)?)\s*[:\-]\s*(.*)$/i);
+    const kv = t.match(/^(who can apply|eligibility|last date(?: to apply)?|deadline|amount|what you get|benefit|documents(?: needed| required)?)\s*[:\-]\s*(.*)$/i);
     if (kv) {
       const k = kv[1].toLowerCase();
       cur.source.push(b.id);
       if (k.startsWith('who') || k.startsWith('elig')) cur.who = kv[2];
       else if (k.startsWith('last') || k.startsWith('dead')) cur.deadline = kv[2];
-      else if (k.startsWith('amount')) cur.amount = kv[2];
+      else if (k.startsWith('amount') || k.startsWith('what') || k.startsWith('benefit')) cur.amount = kv[2];
       else { inDocs = true; if (kv[2]) cur.documents.push(...kv[2].split(/,\s*/).filter(Boolean)); }
       continue;
     }
     if (inDocs && b.tag === 'li') { cur.documents.push(t); cur.source.push(b.id); }
   }
   const title = blocks.find((b) => b.tag === 'h1') ?? blocks[0];
-  return { portal: { name: title?.text ?? '', source: title ? [title.id] : [] }, schemes };
+  // A heading is a scheme only if the page says who can apply for it.
+  return { portal: { name: title?.text ?? '', source: title ? [title.id] : [] }, schemes: schemes.filter((x) => x.who) };
+}
+
+// Spoken answers for the eligibility questions.
+export function matchCategory(text) {
+  const keys = findKeys(text, CATEGORIES);
+  const t = norm(text);
+  if (/ಸಾಮಾನ್ಯ|general|सामान्य/.test(t)) return 'general';
+  return keys.find((k) => k !== 'general') ?? null;
+}
+export function matchLevel(text) {
+  const t = norm(asciiDigits(text));
+  if (/\b9\b|ಒಂಬತ್ತ/.test(t)) return 'class9';
+  if (/\b10\b|ಹತ್ತನೇ|ಹತ್ತು|sslc|ಎಸ್ಎಸ್ಎಲ್ಸಿ/.test(t)) return 'class10';
+  return findKeys(text, LEVELS)[0] ?? null;
 }

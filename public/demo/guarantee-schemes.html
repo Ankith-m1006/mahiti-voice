@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%237a1f2b'/%3E%3C/svg%3E">
+<title>DEMO · Guarantee Schemes Help Desk (simplified, for the Mahiti demo)</title>
+<style>
+  body { margin: 0; font: 14px/1.55 Arial, "Noto Sans Kannada", sans-serif; color: #222; background: #f7f5f2; }
+  .bar { background: #7a1f2b; color: #fff; padding: 12px 40px; display: flex; justify-content: space-between; align-items: center; }
+  .bar b { font-size: 17px; }
+  .demo { background: #fff4e5; color: #8a4508; padding: 6px 40px; font-size: 12px; }
+  main { padding: 20px 40px 60px; max-width: 980px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .intro { margin: 0 0 18px; color: #444; }
+  .schemes { display: grid; gap: 14px; }
+  section.scheme { background: #fff; border: 1px solid #ddd6d0; border-left: 5px solid #7a1f2b; padding: 12px 16px; }
+  section.scheme h2 { font-size: 17px; margin: 0 0 6px; color: #7a1f2b; }
+  section.scheme p { margin: 4px 0; }
+  section.scheme ul { margin: 2px 0 4px 20px; padding: 0; }
+  .stops { color: #5a4a3a; font-size: 13px; }
+  h2.form-title { margin: 28px 0 8px; font-size: 18px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #c9c9c9; }
+  td { padding: 8px 12px; border-bottom: 1px solid #ddd; vertical-align: middle; }
+  td.l { width: 320px; background: #f2f2f2; }
+  input[type=text], select { width: 260px; padding: 5px 8px; border: 1px solid #9a9a9a; font: inherit; }
+  .cap { display: inline-block; padding: 4px 10px; background: repeating-linear-gradient(45deg,#ddd 0 4px,#eee 4px 8px); font-style: italic; letter-spacing: 3px; margin-right: 10px; }
+  .actions { margin-top: 14px; display: flex; gap: 10px; align-items: center; }
+  button { padding: 7px 18px; background: #7a1f2b; color: #fff; font-weight: 700; border: 0; cursor: pointer; }
+  #sent { color: #8a4508; font-weight: 700; }
+</style>
+<!-- The Mahiti helper, loaded straight from this server so the demo works even without the extension. -->
+<script src="/extension/content.js" defer></script>
+</head>
+<body>
+  <div class="bar"><b>Guarantee Schemes Help Desk</b><span>DEMO page</span></div>
+  <div class="demo">DEMO PAGE for Mahiti Voice. Scheme details are simplified for the demo; confirm at your nearest Grama One or Karnataka One centre. This is not a government website and nothing here is sent anywhere.</div>
+  <main>
+    <h1>Guarantee Schemes Help Desk</h1>
+    <p class="intro">Karnataka's guarantee schemes for families, explained in one place: who can apply, what you get, the documents to keep ready, and what to check if the money stops.</p>
+
+    <div class="schemes">
+      <section class="scheme">
+        <h2>Gruha Lakshmi (Demo)</h2>
+        <p>Who can apply: The woman head of the family named on the ration card. Not eligible if she or her husband pays income tax or files GST returns.</p>
+        <p>What you get: ₹2,000 per month into her bank account</p>
+        <p>Documents needed:</p>
+        <ul><li>Ration card</li><li>Aadhaar card of the woman head</li><li>Aadhaar card of her husband</li><li>Bank passbook linked to Aadhaar</li></ul>
+        <p class="stops">If the money stops: check that the bank account is linked to Aadhaar and that e-KYC is complete.</p>
+      </section>
+
+      <section class="scheme">
+        <h2>Gruha Jyothi (Demo)</h2>
+        <p>Who can apply: Families with a household electricity connection (one meter per family) in Karnataka.</p>
+        <p>What you get: Free electricity up to the family's average monthly use plus 10%, up to 200 units a month</p>
+        <p>Documents needed:</p>
+        <ul><li>Electricity bill with the account ID</li><li>Aadhaar card</li></ul>
+      </section>
+
+      <section class="scheme">
+        <h2>Yuva Nidhi (Demo)</h2>
+        <p>Who can apply: Graduates and diploma holders who have not found a job for 6 months after their results.</p>
+        <p>What you get: ₹3,000 per month for graduates, ₹1,500 per month for diploma holders, for up to 2 years</p>
+        <p>Documents needed:</p>
+        <ul><li>Degree or diploma certificate</li><li>Aadhaar card</li><li>Bank passbook</li><li>Self-declaration of unemployment</li></ul>
+      </section>
+    </div>
+
+    <h2 class="form-title">Gruha Lakshmi application (Demo)</h2>
+    <form id="f" autocomplete="off">
+      <table>
+        <tr><td class="l">Ration card number *</td><td><input type="text" name="ration" inputmode="numeric"></td></tr>
+        <tr><td class="l">Name of the woman head (in English) *</td><td><input type="text" name="name" pattern="[A-Za-z .]+"></td></tr>
+        <tr><td class="l">Husband's name (in English)</td><td><input type="text" name="husband" pattern="[A-Za-z .]+"></td></tr>
+        <tr><td class="l">Mobile number linked to Aadhaar *</td><td><input type="text" name="mobile" inputmode="numeric"></td></tr>
+        <tr><td class="l">District *</td><td>
+          <select name="district"><option value="">-- Select --</option><option value="BLRU">Bengaluru Urban</option><option value="TMK">Tumakuru</option><option value="MYS">Mysuru</option><option value="DWD">Dharwad</option><option value="KLB">Kalaburagi</option></select></td></tr>
+        <tr><td class="l">Taluk (in English) *</td><td><input type="text" name="taluk"></td></tr>
+        <tr><td class="l">Is your bank account linked to Aadhaar? *</td><td>
+          <label><input type="radio" name="linked" value="Y"> Yes</label> &nbsp;
+          <label><input type="radio" name="linked" value="N"> No</label></td></tr>
+        <tr><td class="l">Aadhaar number of the woman head *</td><td><input type="text" name="aadhaar" inputmode="numeric" placeholder="XXXX XXXX XXXX"></td></tr>
+        <tr><td class="l">Captcha *</td><td><span class="cap">g7Lm2</span><input type="text" name="captcha" style="width:110px"></td></tr>
+      </table>
+      <div class="actions"><button type="submit">Submit</button><span id="sent"></span></div>
+    </form>
+  </main>
+  <script>
+    document.getElementById('f').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('sent').textContent = 'Demo form: nothing was sent.';
+    });
+  </script>
+</body>
+</html>

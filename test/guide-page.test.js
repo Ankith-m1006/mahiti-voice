@@ -107,3 +107,40 @@ test('page reader: model facts are grounded; a model inventing a scheme or a dat
   assert.equal(plain.engine, 'plain');
   assert.equal(plain.schemes[0].deadline, '15 February 2027');
 });
+
+test('spoken category and course answers', async () => {
+  const { matchCategory, matchLevel } = await import('../extension/lib/formkit.js');
+  assert.equal(matchCategory('ಎಸ್‌ಸಿ'), 'sc');
+  assert.equal(matchCategory('OBC'), 'obc');
+  assert.equal(matchCategory('ಸಾಮಾನ್ಯ'), 'general');
+  assert.equal(matchLevel('ಡಿಗ್ರಿ'), 'degree');
+  assert.equal(matchLevel('ಪಿಯುಸಿ'), 'puc');
+  assert.equal(matchLevel('10ನೇ ತರಗತಿ'), 'class10');
+  assert.equal(matchLevel('class 9'), 'class9');
+});
+
+test('guarantee-style rules: woman head of family, no income tax, graduates', () => {
+  const gl = parseRules('The woman head of the family named on the ration card. Not eligible if she or her husband pays income tax or files GST returns.');
+  assert.equal(gl.gender, 'female');
+  assert.equal(gl.noTax, true);
+  assert.deepEqual(checkEligibility(gl, { gender: 'female', taxpayer: true }).reasons, ['tax']);
+  assert.equal(checkEligibility(gl, { gender: 'female', taxpayer: false }).status, 'maybe');
+  const yn = parseRules('Graduates and diploma holders who have not found a job for 6 months after their results.');
+  assert.deepEqual(yn.levels.sort(), ['degree', 'diploma']);
+  assert.match(yn.unchecked[0], /not found a job/);
+});
+
+test('rules come from the full page line even if the model shortens "who can apply"', async () => {
+  const { readPage } = await import('../src/pageread.js');
+  const blocks = [
+    { id: 'b1', tag: 'h1', text: 'Guarantee Schemes Help Desk' },
+    { id: 'b2', tag: 'h2', text: 'Gruha Lakshmi (Demo)' },
+    { id: 'b3', tag: 'p', text: 'Who can apply: The woman head of the family named on the ration card. Not eligible if she or her husband pays income tax or files GST returns.' },
+  ];
+  process.env.OPENAI_API_KEY = 'test';
+  const model = { portal: { name: 'Guarantee Schemes Help Desk', source: ['b1'] }, schemes: [{ name: 'Gruha Lakshmi (Demo)', who: 'The woman head of the family named on the ration card.', source: ['b2', 'b3'] }] };
+  const r = await readPage(blocks, { fetchImpl: async () => new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(model) } }] })) });
+  delete process.env.OPENAI_API_KEY;
+  assert.equal(r.schemes[0].rules.noTax, true);
+  assert.equal(r.schemes[0].rules.gender, 'female');
+});

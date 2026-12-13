@@ -17,7 +17,16 @@
       notMatched: 'ಸರಿಯಾಗಿ ಸಿಗಲಿಲ್ಲ. ಮತ್ತೆ ಹೇಳಿ, ಅಥವಾ ಬಿಡಿ ಎನ್ನಿ.', captcha: 'ಇದು ಕ್ಯಾಪ್ಚಾ. ಇದನ್ನು ನೀವೇ ಟೈಪ್ ಮಾಡಿ.', otp: 'ಇದು ಒಟಿಪಿ. ಇದನ್ನು ನೀವೇ ಟೈಪ್ ಮಾಡಿ.',
       file: 'ಈ ಫೈಲ್ ಅನ್ನು ನೀವೇ ಲಗತ್ತಿಸಿ.', done: 'ಎಲ್ಲಾ ತುಂಬಿದೆ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ, ಸಲ್ಲಿಸುವ ಬಟನ್ ನೀವೇ ಒತ್ತಿ.', stopped: 'ನಿಲ್ಲಿಸಿದೆ.', none: 'ಈ ಪುಟದಲ್ಲಿ ತುಂಬಬೇಕಾದ ಜಾಗ ಸಿಗಲಿಲ್ಲ.',
       ok: 'ಸರಿ · ಮುಂದೆ', redo: 'ಬದಲಿಸಿ', skip: 'ಬಿಡಿ', stop: 'ನಿಲ್ಲಿಸಿ', type: 'ಟೈಪ್ ಮಾಡಿ…', send: 'ಕಳುಹಿಸಿ',
-      foot: 'Skips captcha and OTP · never submits · nothing stored', badgeFilled: '✓ filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
+      foot: 'Skips captcha and OTP · never submits', badgeFilled: '✓ filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
+      forget: 'ನನ್ನ ಮಾಹಿತಿ ಮರೆತುಬಿಡಿ', reading: 'ಈ ಪುಟವನ್ನು ಓದುತ್ತಿದ್ದೇನೆ…',
+      portalIs: 'ಇದು {name}.', nSchemes: 'ಇಲ್ಲಿ {n} ಯೋಜನೆಗಳಿವೆ.', schemeLine: '{name}. ಕೊನೆಯ ದಿನಾಂಕ {date}.', schemeNoDate: '{name}.',
+      askCheck: 'ನಿಮಗೆ ಯಾವುದು ಸಿಗಬಹುದು ಎಂದು ನೋಡೋಣವೇ? ಕೆಲವು ಸಣ್ಣ ಪ್ರಶ್ನೆ ಕೇಳುತ್ತೇನೆ.', checkBtn: 'ಅರ್ಹತೆ ನೋಡಿ', fillBtn: 'ಅರ್ಜಿ ತುಂಬಿಸಿ',
+      qCategory: 'ನಿಮ್ಮ ವರ್ಗ ಯಾವುದು? ಎಸ್‌ಸಿ, ಎಸ್‌ಟಿ, ಒಬಿಸಿ, ಅಥವಾ ಸಾಮಾನ್ಯ?', qLevel: 'ಯಾವ ತರಗತಿ ಅಥವಾ ಕೋರ್ಸ್?', qGender: 'ನೀವು ಮಹಿಳೆಯೇ ಪುರುಷರೇ?', qTax: 'ನಿಮ್ಮ ಕುಟುಂಬದಲ್ಲಿ ಯಾರಾದರೂ ಆದಾಯ ತೆರಿಗೆ ಕಟ್ಟುತ್ತಾರೆಯೇ?', woman: 'ಮಹಿಳೆ', man: 'ಪುರುಷ', yesPay: 'ಹೌದು, ಕಟ್ಟುತ್ತಾರೆ', noPay: 'ಇಲ್ಲ', neither: 'ಯಾವುದೂ ಇಲ್ಲ', qIncome: 'ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ ಎಷ್ಟು? ಉದಾಹರಣೆಗೆ, ಎರಡು ಲಕ್ಷ.',
+      girl: 'ವಿದ್ಯಾರ್ಥಿನಿ', boy: 'ವಿದ್ಯಾರ್ಥಿ', general: 'ಸಾಮಾನ್ಯ',
+      maybeIntro: 'ಈ ಪುಟದ ನಿಯಮಗಳ ಪ್ರಕಾರ ನೀವು ಇದಕ್ಕೆ ಅರ್ಹರಾಗಿರಬಹುದು: {names}. ಅಂತಿಮ ನಿರ್ಧಾರ ಕಚೇರಿಯದು.', noneMaybe: 'ಈ ಪುಟದ ನಿಯಮಗಳ ಪ್ರಕಾರ ಯಾವ ಯೋಜನೆಯೂ ಹೊಂದುತ್ತಿಲ್ಲ.',
+      why_category: 'ವರ್ಗ ಹೊಂದುತ್ತಿಲ್ಲ', why_level: 'ಕೋರ್ಸ್ ಹೊಂದುತ್ತಿಲ್ಲ', why_gender: 'ವಿದ್ಯಾರ್ಥಿನಿಯರಿಗೆ ಮಾತ್ರ', why_income: 'ಆದಾಯ ಮಿತಿ ಮೀರಿದೆ', why_tax: 'ಆದಾಯ ತೆರಿಗೆ ಕಟ್ಟುವವರಿಗೆ ಇಲ್ಲ', checkYourself: 'ಇದನ್ನು ನೀವೇ ಪರಿಶೀಲಿಸಿ: {c}',
+      docsFirst: 'ಮೊದಲು ಇವು ಸಿದ್ಧ ಇಡಿ: {docs}.', docsTitle: 'ಮೊದಲು ಸಿದ್ಧ ಇಡಿ', askSave: 'ನಿಮ್ಮ ಉತ್ತರಗಳನ್ನು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಸಲೇ? ಮುಂದಿನ ಅರ್ಜಿಯಲ್ಲಿ ತಾನಾಗಿ ತುಂಬುತ್ತೇನೆ.', saveYes: 'ಹೌದು, ಉಳಿಸಿ', saveNo: 'ಬೇಡ',
+      askFill: 'ಈಗ ಅರ್ಜಿ ತುಂಬಿಸಲೇ?', readFail: 'ಈ ಪುಟವನ್ನು ಓದಲು ಆಗಲಿಲ್ಲ. ಅರ್ಜಿ ತುಂಬಿಸಬಹುದು.', remembered: 'ಹಿಂದೆ ಹೇಳಿದ್ದು: “{v}”. ತುಂಬಿದೆ. ಸರಿಯೇ?', forgotten: 'ನಿಮ್ಮ ಉಳಿಸಿದ ಮಾಹಿತಿಯನ್ನು ಅಳಿಸಿದೆ.', notUnderstood: 'ಅರ್ಥವಾಗಲಿಲ್ಲ. ಬಟನ್ ಒತ್ತಿ ಅಥವಾ ಮತ್ತೆ ಹೇಳಿ.',
       listening: 'ಕೇಳುತ್ತಿದೆ… ಮಾತನಾಡಿ', speak: 'ಒತ್ತಿ ಮಾತನಾಡಿ', noMic: 'ಮೈಕ್ ಅನುಮತಿ ಸಿಗಲಿಲ್ಲ. ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ.',
     },
     en: {
@@ -26,11 +35,21 @@
       notMatched: 'I could not match that. Say it again, or say skip.', captcha: 'This is a captcha. Please type it yourself.', otp: 'This is an OTP. Please type it yourself.',
       file: 'Please attach this file yourself.', done: 'All filled. Please check and press Submit yourself.', stopped: 'Stopped.', none: 'I found no fields to fill on this page.',
       ok: 'OK · next', redo: 'Change', skip: 'Skip', stop: 'Stop', type: 'Type…', send: 'Send',
-      foot: 'Skips captcha and OTP · never submits · nothing stored', badgeFilled: '✓ filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
+      foot: 'Skips captcha and OTP · never submits', badgeFilled: '✓ filled by voice', badgeSkip: 'Skipped · you type this', submitNote: 'You press Submit. Mahiti never does.',
+      forget: 'Forget my answers', reading: 'Reading this page…',
+      portalIs: 'This is {name}.', nSchemes: 'It lists {n} schemes.', schemeLine: '{name}. Last date {date}.', schemeNoDate: '{name}.',
+      askCheck: 'Shall we see which ones may suit you? A few quick questions.', checkBtn: 'Check eligibility', fillBtn: 'Fill the form',
+      qCategory: 'Your category: SC, ST, OBC or General?', qLevel: 'Which class or course?', qGender: 'Are you a woman or a man?', qTax: 'Does anyone in your family pay income tax?', woman: 'Woman', man: 'Man', yesPay: 'Yes, someone pays', noPay: 'No', neither: 'Neither', qIncome: 'Annual family income? For example, two lakh.',
+      girl: 'Girl', boy: 'Boy', general: 'General',
+      maybeIntro: 'By the rules on this page you may qualify for: {names}. The office decides.', noneMaybe: 'By the rules on this page, none of the schemes fit.',
+      why_category: 'category does not match', why_level: 'course does not match', why_gender: 'for girls only', why_income: 'income is above the limit', why_tax: 'not for income-tax payers', checkYourself: 'Check this yourself: {c}',
+      docsFirst: 'Keep these ready first: {docs}.', docsTitle: 'KEEP READY FIRST', askSave: 'Save your answers in this browser only, so the next form fills itself?', saveYes: 'Yes, save', saveNo: 'No',
+      askFill: 'Shall I fill the form now?', readFail: 'I could not read this page. I can still fill the form.', remembered: 'You told me before: “{v}”. Filled. Is that right?', forgotten: 'Your saved answers are deleted.', notUnderstood: 'I did not get that. Tap a button or say it again.',
       listening: 'Listening… speak now', speak: 'Tap to speak', noMic: 'No microphone permission. Type below.',
     },
   };
-  const lang = (document.documentElement.lang || '').startsWith('en') && !/[ಀ-೿]/.test(document.body.innerText.slice(0, 4000)) ? 'en' : 'kn';
+  // Mahiti speaks the person's language (Kannada), whatever the page is in.
+  const lang = new URLSearchParams(location.search).get('mahitilang') === 'en' ? 'en' : 'kn';
   const tr = (k, v = {}) => Object.entries(v).reduce((s, [a, b]) => s.split(`{${a}}`).join(b), T[lang][k] ?? T.en[k] ?? k);
 
   let kit = null;
@@ -83,6 +102,16 @@
     .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .opts button { min-height: 48px; border: 0; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(20,20,20,.1); font-weight: 600; font-size: 14px; cursor: pointer; color: #141414; }
     .confirming .typed { display: none; }
+    .guiding .keys { display: none; }
+    .guide { display: flex; flex-direction: column; gap: 8px; }
+    .scheme { background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px rgba(20,20,20,.06); padding: 10px 12px; font-size: 13px; line-height: 1.4; }
+    .scheme b { display: block; font-size: 13.5px; }
+    .scheme .meta { color: #6e6b66; font-size: 12px; }
+    .scheme .tag { display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+    .scheme .tag.maybe { color: #2f5bff; } .scheme .tag.no { color: #6e6b66; } .scheme .tag.check { color: #b45309; }
+    .docs { background: #141414; color: #f5f3ee; border-radius: 14px; padding: 10px 12px; font-size: 13px; line-height: 1.5; }
+    .docs b { display: block; color: #8ea6ff; font-size: 11px; letter-spacing: .14em; margin-bottom: 4px; }
+    .forget { background: none; border: 0; padding: 0; color: #6e6b66; text-decoration: underline; font-size: 11px; cursor: pointer; min-height: 24px; }
     .foot { margin: 0; font-size: 11px; color: #6e6b66; text-align: center; }
     .close { background: none; border: 0; font-size: 20px; cursor: pointer; color: #6e6b66; min-width: 44px; min-height: 44px; }
   </style>
@@ -100,12 +129,13 @@
     <p class="live" id="live" aria-live="polite"></p>
     <p class="say" id="say" aria-live="polite"></p>
     <div class="opts hidden" id="opts"></div>
+    <div class="guide hidden" id="guide"></div>
     <form class="typed" id="typed"><input id="typedIn" placeholder="${T[lang].type}" aria-label="${T[lang].type}"><button type="submit">${T[lang].send}</button></form>
     <div class="keys">
       <button class="go" data-cmd="next">${T[lang].ok}</button><button data-cmd="redo">${T[lang].redo}</button>
       <button data-cmd="skip">${T[lang].skip}</button><button data-cmd="stop">${T[lang].stop}</button>
     </div>
-    <p class="foot">${T[lang].foot}</p>
+    <p class="foot">${T[lang].foot} · <button class="forget" id="forget" type="button">${T[lang].forget}</button></p>
   </section>`;
   const $ = (s) => root.querySelector(s);
   const panel = $('.panel');
@@ -284,12 +314,22 @@
   // ---------- the walk through the form ----------
   async function start() {
     if (!kit) kit = await import(`${base}lib/formkit.js`);
-    st.fields = kit.readForm(document);
-    st.i = 0;
     st.running = true;
     wakeAudio(true);
     panel.classList.remove('hidden');
     $('.fab').classList.add('hidden');
+    st.profile = await loadProfile();
+    if (looksLikeSchemePage() && !st.guided) { st.guided = true; return startGuide(); }
+    startForm();
+  }
+
+  function startForm() {
+    st.guiding = false;
+    panel.classList.remove('guiding');
+    point([]);
+    st.fields = kit.readForm(document);
+    st.i = 0;
+    st.phase = 'answer';
     if (!st.fields.length) { $('#question').textContent = ''; speak(tr('none')); return; }
     ask();
   }
@@ -323,6 +363,11 @@
       return;
     }
     st.phase = 'answer';
+    const pre = prefillFor(f);
+    if (pre) {
+      $('#question').textContent = label;
+      return fill(f, pre, { remembered: true });
+    }
     let q = tr('ask', { label });
     const opts = (f.options ?? []).filter((o) => o.text && !/^(-+|select|choose)/i.test(o.text.trim()));
     if (f.kind === 'select' && opts.length && opts.length <= 6) q = tr('askSelect', { label, opts: opts.map((o) => kit.labelFor(o.text, lang)).join(', ') });
@@ -347,13 +392,37 @@
     sayThenListen(q);
   }
 
+  // A saved answer (with consent) or the scheme chosen in the guide.
+  function prefillFor(f) {
+    if (f.kind === 'select' && st.bestScheme && /scheme|ಯೋಜನೆ|योजना/i.test(f.label)) return st.bestScheme.name;
+    const key = profileKey(f);
+    const v = st.profile?.consent ? st.profile.values?.[key] : undefined;
+    if (v === undefined || v === null || v === '') return null;
+    if (key === 'category') return CAT_LABEL[v] ?? v;
+    if (key === 'level') return LEVEL_LABEL[v] ?? v;
+    if (key === 'gender') return v === 'female' ? 'Female' : v === 'male' ? 'Male' : v;
+    return String(v);
+  }
+
+  function remember(f) {
+    if (!st.profile?.consent) return;
+    const key = profileKey(f);
+    if (!key || key === 'category' || key === 'level' || key === 'gender') return;
+    // Save the words ("Tumakuru"), not a site's internal code, so another portal can match them.
+    const v = f.kind === 'radio' ? null : f.kind === 'select' ? f.el.selectedOptions?.[0]?.textContent?.trim() : f.el.value;
+    if (!v) return;
+    st.profile.values = { ...st.profile.values, [key]: key === 'income' ? Number(String(v).replace(/\D/g, '')) : v };
+    saveProfile(st.profile);
+  }
+
   function onAnswer(text) {
+    if (st.guiding && guideAnswer(text) !== false) return;
     const cmd = kit.panelCommand(text);
     if (cmd === 'stop') return stop();
     if (cmd === 'back') { st.i = Math.max(0, st.i - 1); return ask(); }
     if (cmd === 'skip') { st.i += 1; return ask(); }
     if (st.phase === 'confirm') {
-      if (cmd === 'next') { st.i += 1; return ask(); }
+      if (cmd === 'next') { remember(current()); st.i += 1; return ask(); }
       if (cmd === 'redo') { clear(current()); st.phase = 'answer'; return ask(); }
       // Anything else during confirm is a new answer for the same field.
     }
@@ -371,7 +440,7 @@
     kit.setValue(f.el, '');
   }
 
-  function fill(f, text) {
+  function fill(f, text, { remembered = false } = {}) {
     let shown;
     let english = null;
     if (f.kind === 'select' || f.kind === 'radio') {
@@ -395,7 +464,7 @@
     st.phase = 'confirm';
     panel.classList.add('confirming');
     $('#opts').classList.add('hidden');
-    sayThenListen(tr('filled', { v: kit.readBack(f.kind, shown) }));
+    sayThenListen(tr(remembered ? 'remembered' : 'filled', { v: kit.readBack(f.kind, shown) }));
   }
 
   function finish() {
@@ -440,8 +509,290 @@
     } catch { /* stats are optional */ }
   }
 
+
+  // ---------- page-aware guide ----------
+  // On a page that lists schemes, Mahiti first explains the page (pointing
+  // at each line it reads), checks eligibility by voice, lists the
+  // documents to keep ready, and only then fills the form.
+
+  const PROFILE_KEY = 'mahiti.profile.v1';
+  async function loadProfile() {
+    try {
+      if (inExtension) return (await chrome.storage.local.get(PROFILE_KEY))[PROFILE_KEY] ?? null;
+      return JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+    } catch { return null; }
+  }
+  async function saveProfile(p) {
+    try {
+      if (inExtension) await chrome.storage.local.set({ [PROFILE_KEY]: p });
+      else localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
+    } catch { /* storage blocked: keep in memory only */ }
+  }
+  async function forgetProfile() {
+    try {
+      if (inExtension) await chrome.storage.local.remove(PROFILE_KEY);
+      else localStorage.removeItem(PROFILE_KEY);
+    } catch { /* ignore */ }
+    st.profile = null;
+  }
+
+  // Which saved answer a form field asks for.
+  function profileKey(f) {
+    const l = `${f.label} ${f.el?.name ?? ''}`.toLowerCase();
+    if (/father|mother|guardian|husband|ತಂದೆ|ತಾಯಿ|पिता|माता/.test(l)) return null;
+    if (/name|ಹೆಸರು|नाम/.test(l)) return 'name';
+    if (/gender|sex|ಲಿಂಗ|लिंग/.test(l)) return 'gender';
+    if (/category|caste|ವರ್ಗ|ಜಾತಿ|श्रेणी|जाति/.test(l)) return 'category';
+    if (/course|class|ತರಗತಿ|ಕೋರ್ಸ್|कक्षा/.test(l)) return 'level';
+    if (/income|ಆದಾಯ|आय/.test(l)) return 'income';
+    if (/district|ಜಿಲ್ಲೆ|जिला|ज़िला/.test(l)) return 'district';
+    if (/taluk|ತಾಲ್ಲೂಕು|तालुक/.test(l)) return 'taluk';
+    return null;
+  }
+  const LEVEL_LABEL = { class9: 'Class 9', class10: 'Class 10', puc: 'PUC', degree: 'Degree', diploma: 'Diploma' };
+  const CAT_LABEL = { sc: 'SC', st: 'ST', obc: 'OBC', general: 'General' };
+
+  function looksLikeSchemePage() {
+    const heads = [...document.querySelectorAll('h2, h3')].filter((h) => !h.closest('[data-mahiti-ui]'));
+    return heads.length >= 2 && /who can apply|eligibility|ಯಾರು ಅರ್ಜಿ|ಅರ್ಹತೆ|पात्रता/i.test(document.body.innerText.slice(0, 30000));
+  }
+
+  // Visible text only, never form values; each block gets an id so the
+  // guide can point at the exact line it is reading.
+  function readBlocks() {
+    const out = [];
+    let n = 0;
+    for (const el of document.querySelectorAll('h1, h2, h3, h4, p, li, dt, dd, td, th')) {
+      if (el.closest('[data-mahiti-ui], form select, script, style, noscript')) continue;
+      if (el.querySelector('input, select, textarea')) continue;
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      const text = (el.innerText || '').replace(/\s+/g, ' ').trim();
+      if (!text || text.length < 2) continue;
+      n += 1;
+      const id = `b${n}`;
+      el.setAttribute('data-mahiti-block', id);
+      out.push({ id, tag: el.tagName.toLowerCase(), text: text.slice(0, 400) });
+      if (out.length >= 220) break;
+    }
+    return out;
+  }
+
+  async function postPageRead(blocks) {
+    if (inExtension) return chrome.runtime.sendMessage({ type: 'page-read', blocks });
+    const res = await fetch('/api/page-read', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ blocks }) });
+    if (!res.ok) throw new Error(String(res.status));
+    return res.json();
+  }
+
+  let lit = [];
+  function point(ids) {
+    for (const el of lit) { el.style.background = ''; el.style.outline = ''; }
+    lit = [];
+    for (const id of ids ?? []) {
+      const el = document.querySelector(`[data-mahiti-block="${id}"]`);
+      if (!el) continue;
+      el.style.background = 'rgba(47,91,255,.12)';
+      el.style.outline = '2px solid rgba(47,91,255,.55)';
+      lit.push(el);
+    }
+    lit[0]?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  // Speak lines one after another, pointing at each line's source.
+  function tour(items, then) {
+    const next = (i) => {
+      if (i >= items.length || !st.guiding) { point([]); then?.(); return; }
+      point(items[i].src);
+      speak(items[i].text, () => next(i + 1));
+    };
+    next(0);
+  }
+
+  function khDate(text) {
+    const iso = kit.parseDate(text ?? '');
+    if (!iso) return text;
+    try { return new Intl.DateTimeFormat(lang === 'kn' ? 'kn-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`)); } catch { return text; }
+  }
+  const schemeName = (sc) => (lang === 'kn' && sc.name_kn ? sc.name_kn : sc.name);
+
+  function showChoices(choices, onPick) {
+    st.phase = 'choose';
+    st.choices = choices;
+    st.onPick = onPick;
+    const box = $('#opts');
+    box.innerHTML = '';
+    box.classList.remove('hidden');
+    for (const c of choices) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = c.label;
+      b.addEventListener('click', () => { stopListening(); stopVoice(); pick(c); });
+      box.appendChild(b);
+    }
+  }
+  function pick(c) {
+    const fn = st.onPick;
+    st.phase = 'guide';
+    st.onPick = null;
+    $('#opts').classList.add('hidden');
+    fn?.(c);
+  }
+
+  function renderSchemes(results) {
+    const g = $('#guide');
+    g.innerHTML = '';
+    g.classList.remove('hidden');
+    for (const sc of st.page.schemes) {
+      const r = results?.get(sc.name);
+      const card = document.createElement('div');
+      card.className = 'scheme';
+      const tag = r ? (r.status === 'maybe' ? `<span class="tag maybe">✓ ${lang === 'kn' ? 'ಅರ್ಹರಾಗಿರಬಹುದು' : 'may qualify'}</span>` : `<span class="tag no">${r.reasons.map((x) => T[lang][`why_${x}`]).join(', ')}</span>`) : '';
+      const check = r?.unchecked?.length ? `<span class="tag check">${r.unchecked.join('; ')}</span>` : '';
+      card.innerHTML = `<b></b><span class="meta"></span>${tag}${check ? `<br>${check}` : ''}`;
+      card.querySelector('b').textContent = schemeName(sc);
+      card.querySelector('.meta').textContent = [sc.amount, sc.deadline ? `${lang === 'kn' ? 'ಕೊನೆ' : 'Last date'}: ${khDate(sc.deadline)}` : ''].filter(Boolean).join(' · ');
+      card.addEventListener('click', () => point(sc.source));
+      g.appendChild(card);
+    }
+  }
+
+  async function startGuide() {
+    st.guiding = true;
+    panel.classList.add('guiding');
+    st.profile = await loadProfile();
+    $('#question').textContent = T[lang].reading;
+    $('#count').textContent = '';
+    $('#bar').innerHTML = '';
+    try {
+      st.page = await postPageRead(readBlocks());
+      if (!st.page?.schemes?.length) throw new Error('no schemes');
+    } catch {
+      st.guiding = false;
+      speak(tr('readFail'), () => startForm());
+      return;
+    }
+    const pg = st.page;
+    const pname = lang === 'kn' && pg.portal?.name_kn ? pg.portal.name_kn : (pg.portal?.name || document.title);
+    $('#question').textContent = pname;
+    renderSchemes(null);
+    const items = [{ text: tr('portalIs', { name: pname }), src: pg.portal?.source }, { text: tr('nSchemes', { n: pg.schemes.length }), src: [] }];
+    for (const sc of pg.schemes.slice(0, 5)) items.push({ text: sc.deadline ? tr('schemeLine', { name: schemeName(sc), date: khDate(sc.deadline) }) : tr('schemeNoDate', { name: schemeName(sc) }), src: sc.source });
+    tour(items, () => {
+      $('#question').textContent = tr('askCheck');
+      showChoices([
+        { key: 'check', label: T[lang].checkBtn, words: ['ಹೌದು', 'ಸರಿ', 'ನೋಡೋಣ', 'yes', 'ok', 'check', 'ಅರ್ಹತೆ', 'हाँ'] },
+        { key: 'fill', label: T[lang].fillBtn, words: ['ಅರ್ಜಿ', 'ತುಂಬಿಸಿ', 'fill', 'form', 'ಬೇಡ', 'no'] },
+      ], (c) => (c.key === 'check' ? askEligibility() : startForm()));
+      sayThenListen(tr('askCheck'));
+    });
+  }
+
+  // Only the questions this page's schemes need; saved answers are reused
+  // and never asked again.
+  function askEligibility() {
+    const a = { ...(st.profile?.values ?? {}) };
+    if (a.income !== undefined) a.income = Number(a.income);
+    const rules = st.page.schemes.map((sc) => sc.rules ?? kit.parseRules(sc.who));
+    const need = {
+      category: rules.some((r) => r.categories.length),
+      level: rules.some((r) => r.levels.length),
+      gender: rules.some((r) => r.gender),
+      income: rules.some((r) => r.maxIncome),
+      taxpayer: rules.some((r) => r.noTax),
+    };
+    const levelKeys = [...new Set(rules.flatMap((r) => r.levels))];
+    const yes = (t) => /ಹೌದು|ಇದೆ|ಕಟ್ಟುತ್ತಾರೆ|yes|हाँ|हां/i.test(t) && !/ಇಲ್ಲ|no\b|नहीं/i.test(t);
+    const no = (t) => /ಇಲ್ಲ|ಯಾರೂ|no\b|nobody|नहीं|कोई नहीं/i.test(t);
+    const steps = [
+      need.gender && { key: 'gender', q: 'qGender', choices: [{ key: 'female', label: T[lang].woman, match: (t) => /ಮಹಿಳೆ|ಹೆಣ್ಣು|ವಿದ್ಯಾರ್ಥಿನಿ|ಹುಡುಗಿ|woman|female|girl|महिला|लड़की/i.test(t) }, { key: 'male', label: T[lang].man, match: (t) => /ಪುರುಷ|ಗಂಡು|ಹುಡುಗ|\bman\b|\bmale\b|boy|पुरुष|लड़का/i.test(t) && !/female|woman|ಮಹಿಳೆ/i.test(t) }] },
+      need.taxpayer && { key: 'taxpayer', q: 'qTax', choices: [{ key: true, label: T[lang].yesPay, match: yes }, { key: false, label: T[lang].noPay, match: no }] },
+      need.category && { key: 'category', q: 'qCategory', choices: Object.keys(CAT_LABEL).map((k) => ({ key: k, label: k === 'general' ? T[lang].general : CAT_LABEL[k], match: (t) => kit.matchCategory(t) === k })) },
+      need.level && { key: 'level', q: 'qLevel', choices: [...levelKeys.map((k) => ({ key: k, label: LEVEL_LABEL[k] ?? k, match: (t) => kit.matchLevel(t) === k })), { key: 'none', label: T[lang].neither, match: (t) => /ಇಲ್ಲ|ಯಾವುದೂ|none|neither|नहीं/i.test(t) }] },
+      need.income && { key: 'income', q: 'qIncome', amount: true },
+    ].filter(Boolean);
+    const run = (i) => {
+      if (i >= steps.length) { st.answers = a; return showResults(); }
+      const stp = steps[i];
+      if (a[stp.key] !== undefined && a[stp.key] !== null && !Number.isNaN(a[stp.key])) return run(i + 1);
+      $('#question').textContent = tr(stp.q);
+      if (stp.amount) {
+        st.phase = 'income';
+        st.onIncome = (v) => { a.income = v; run(i + 1); };
+        $('#opts').classList.add('hidden');
+      } else {
+        showChoices(stp.choices, (c) => { a[stp.key] = c.key; run(i + 1); });
+      }
+      sayThenListen(tr(stp.q));
+    };
+    run(0);
+  }
+
+  function showResults() {
+    const results = new Map();
+    for (const sc of st.page.schemes) results.set(sc.name, kit.checkEligibility(sc.rules ?? kit.parseRules(sc.who), st.answers));
+    renderSchemes(results);
+    const maybe = st.page.schemes.filter((sc) => results.get(sc.name).status === 'maybe');
+    const items = [];
+    if (maybe.length) {
+      items.push({ text: tr('maybeIntro', { names: maybe.map(schemeName).join(', ') }), src: maybe.flatMap((sc) => sc.source.slice(0, 2)) });
+      for (const sc of maybe) for (const c of results.get(sc.name).unchecked) items.push({ text: tr('checkYourself', { c }), src: sc.source });
+      const best = maybe[0];
+      const docs = (best.documents_kn?.length && lang === 'kn' ? best.documents.map((d, k) => best.documents_kn[k] || d) : best.documents);
+      if (docs.length) {
+        const box = document.createElement('div');
+        box.className = 'docs';
+        box.innerHTML = `<b>${T[lang].docsTitle}</b>`;
+        box.append(docs.join(' · '));
+        $('#guide').prepend(box);
+        items.push({ text: tr('docsFirst', { docs: docs.join(', ') }), src: best.source });
+      }
+      st.bestScheme = best;
+    } else items.push({ text: tr('noneMaybe'), src: [] });
+    $('#question').textContent = maybe.length ? maybe.map(schemeName).join(' · ') : '—';
+    tour(items, () => askSave());
+  }
+
+  function askSave() {
+    const go = () => {
+      $('#question').textContent = tr('askFill');
+      showChoices([
+        { key: 'fill', label: T[lang].fillBtn, words: ['ಹೌದು', 'ಸರಿ', 'yes', 'ok', 'fill', 'ತುಂಬಿಸಿ', 'हाँ'] },
+        { key: 'stop', label: T[lang].stop, words: ['ಬೇಡ', 'ಇಲ್ಲ', 'no', 'stop', 'ನಿಲ್ಲಿಸಿ', 'नहीं'] },
+      ], (c) => (c.key === 'fill' ? startForm() : stop()));
+      sayThenListen(tr('askFill'));
+    };
+    if (st.profile?.consent) { st.profile.values = { ...st.profile.values, ...st.answers }; saveProfile(st.profile); return go(); }
+    $('#question').textContent = tr('askSave');
+    showChoices([
+      { key: 'yes', label: T[lang].saveYes, words: ['ಹೌದು', 'ಸರಿ', 'ಉಳಿಸಿ', 'yes', 'save', 'हाँ'] },
+      { key: 'no', label: T[lang].saveNo, words: ['ಬೇಡ', 'ಇಲ್ಲ', 'no', 'नहीं'] },
+    ], async (c) => {
+      if (c.key === 'yes') { st.profile = { consent: true, values: { ...st.answers } }; await saveProfile(st.profile); }
+      go();
+    });
+    sayThenListen(tr('askSave'));
+  }
+
+  function guideAnswer(text) {
+    if (st.phase === 'income') {
+      const v = kit.parseAmount(text);
+      if (v === null) return sayThenListen(tr('notUnderstood'));
+      const fn = st.onIncome; st.onIncome = null; st.phase = 'guide';
+      return fn(v);
+    }
+    if (st.phase === 'choose') {
+      const t = String(text).toLowerCase();
+      const c = st.choices.find((x) => (x.match ? x.match(text) : x.words.some((w) => t.includes(w.toLowerCase()))));
+      if (c) return pick(c);
+      return sayThenListen(tr('notUnderstood'));
+    }
+    return false;
+  }
+
   // ---------- wiring ----------
   $('.fab').addEventListener('click', start);
+  $('#forget').addEventListener('click', async () => { await forgetProfile(); $('#say').textContent = T[lang].forgotten; speak(tr('forgotten')); });
   $('.close').addEventListener('click', () => { stop(); wakeAudio(false); panel.classList.add('hidden'); $('.fab').classList.remove('hidden'); });
   $('#talk').addEventListener('click', () => { if (!st.running) { start(); return; } if (panel.classList.contains('listening')) { stopListening(); panel.classList.remove('listening'); $('#talkLabel').textContent = T[lang].speak; return; } stopVoice(); panel.classList.remove('speaking'); listen(); });
   $('#orb').addEventListener('click', () => { stopVoice(); panel.classList.remove('speaking'); listen(); });
@@ -449,7 +800,7 @@
     stopListening(); stopVoice();
     const c = b.dataset.cmd;
     if (!st.running && c !== 'stop') { start(); return; }
-    if (c === 'next') { st.i += 1; ask(); } else if (c === 'redo') { if (current()) clear(current()); ask(); } else if (c === 'skip') { st.i += 1; ask(); } else stop();
+    if (c === 'next') { if (current()) remember(current()); st.i += 1; ask(); } else if (c === 'redo') { if (current()) clear(current()); ask(); } else if (c === 'skip') { st.i += 1; ask(); } else stop();
   }));
   $('#typed').addEventListener('submit', (e) => {
     e.preventDefault();

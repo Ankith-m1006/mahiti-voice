@@ -220,6 +220,48 @@ const shot = (p, name) => p.screenshot({ path: `${out}/e2e-${name}.png` });
   await p.close();
 }
 
+
+// G. Page-aware guide on the guarantee schemes page, then memory on another portal.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+  const p = await ctx.newPage();
+  p.errors = [];
+  p.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text())) p.errors.push(m.text()); });
+  p.on('pageerror', (e) => p.errors.push(String(e)));
+  await p.addInitScript(FAKE);
+  await p.goto(`${BASE}/demo/guarantee-schemes.html?browservoice`);
+  await p.waitForFunction(() => window.mahitiForm);
+  await p.evaluate(() => window.mahitiForm.start());
+  const ui = () => p.evaluateHandle(() => [...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot).shadowRoot);
+  await p.waitForFunction(() => [...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot).shadowRoot.querySelectorAll('.scheme').length >= 3, null, { timeout: 40000 });
+  ok(true, 'G page read: 3 guarantee schemes shown');
+  await p.waitForTimeout(400);
+  await p.screenshot({ path: `${out}/e2e-G1-guide.png` });
+  for (const t of ['ಹೌದು', 'ಮಹಿಳೆ', 'ಇಲ್ಲ', 'ಯಾವುದೂ ಇಲ್ಲ']) await say(p, t, 400);
+  await p.waitForTimeout(500);
+  const tags = await (await ui()).evaluate((r) => [...r.querySelectorAll('.scheme')].map((c) => c.textContent));
+  const maybe = (t) => /ಅರ್ಹರಾಗಿರಬಹುದು|may qualify/.test(t);
+  ok(maybe(tags[0]) && maybe(tags[1]) && !maybe(tags[2]), `G eligibility: Gruha Lakshmi + Gruha Jyothi maybe, Yuva Nidhi no (${tags.map((x) => x.slice(0, 50)).join(' | ')})`);
+  ok(await (await ui()).evaluate((r) => /Ration card|ಪಡಿತರ|ರೇಷನ್/.test(r.querySelector('.docs')?.textContent ?? '')), 'G Gruha Lakshmi documents checklist shown');
+  await p.screenshot({ path: `${out}/e2e-G2-eligible.png` });
+  await say(p, 'ಹೌದು', 400); // save answers
+  await say(p, 'ಹೌದು', 500); // fill the form
+  for (const t of ['ಬಿಡಿ', 'ಸಿದ್ದಮ್ಮ', 'ಸರಿ', 'ರಾಮಯ್ಯ', 'ಸರಿ', 'ಬಿಡಿ', 'ತುಮಕೂರು', 'ಸರಿ', 'ಗುಬ್ಬಿ', 'ಸರಿ', 'ಹೌದು', 'ಸರಿ', 'ಬಿಡಿ']) await say(p, t, 350);
+  await p.waitForTimeout(600);
+  const v = await p.evaluate(() => { const f = document.getElementById('f'); return { ration: f.ration.value, name: f.name.value, husband: f.husband.value, mobile: f.mobile.value, district: f.district.value, taluk: f.taluk.value, linked: f.linked.value, aadhaar: f.aadhaar.value, captcha: f.captcha.value, sent: document.getElementById('sent').textContent }; });
+  ok(v.ration === '' && v.name === 'Siddamma' && v.husband === 'Ramayya' && v.district === 'TMK' && v.taluk === 'Gubbi' && v.linked === 'Y' && v.aadhaar === '' && v.captcha === '' && v.sent === '', `G Gruha Lakshmi form filled, private fields skipped, not submitted (${JSON.stringify(v)})`);
+  await p.screenshot({ path: `${out}/e2e-G3-filled.png` });
+  // Another portal, same browser: saved answers come back for a yes.
+  await p.goto(`${BASE}/demo/ration-card-form.html?browservoice`);
+  await p.waitForFunction(() => window.mahitiForm);
+  await p.evaluate(() => window.mahitiForm.start());
+  await p.waitForTimeout(600);
+  const district = await p.evaluate(() => document.getElementById('f').district.value);
+  ok(district === 'TMK', `G next portal: district pre-filled from memory (${district})`);
+  ok(p.errors.length === 0, `G no console errors ${p.errors.join(' | ')}`);
+  await ctx.close();
+}
+
 await browser.close();
 console.log(fails.length ? `\n${fails.length} FAILED` : '\nALL PASSED');
 process.exit(fails.length ? 1 : 0);

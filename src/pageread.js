@@ -5,7 +5,7 @@
 // line it cites; anything not on the page is dropped. Without a key, a
 // plain reader handles well-structured pages.
 
-import { groundRead, readSchemesPlain, parseRules } from '../extension/lib/formkit.js';
+import { groundRead, readSchemesPlain, parseRules, onPage } from '../extension/lib/formkit.js';
 
 const MAX_BLOCKS = 220;
 const MAX_CHARS = 16000;
@@ -94,6 +94,14 @@ export async function readPage(inputBlocks, opts = {}) {
       result = { ...grounded, engine: 'model+grounded' };
     }
   }
-  result.schemes = result.schemes.map((s) => ({ ...s, rules: parseRules(s.who) }));
+  // Rules come from the whole page line the "who can apply" words sit in,
+  // so a shortened copy cannot drop a condition ("not eligible if ... pays
+  // income tax").
+  const byId = new Map(blocks.map((b) => [b.id, b.text]));
+  result.schemes = result.schemes.map((s) => {
+    const full = s.who ? s.source.map((id) => byId.get(id)).filter((t) => t && onPage(s.who, t)) : [];
+    const who = full.length ? full.join(' ').replace(/^(who can apply|eligibility)\s*[:\-]\s*/i, '') : s.who;
+    return { ...s, who, rules: parseRules(who) };
+  });
   return result;
 }

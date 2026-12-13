@@ -18,6 +18,11 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     fetch(`${SERVER}/api/health`).then((r) => r.json()).then(reply, () => reply({ speech: false }));
     return true;
   }
+  if (msg?.type === 'page-read') {
+    fetch(`${SERVER}/api/page-read`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ blocks: msg.blocks }) })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then(reply, () => reply(null));
+    return true;
+  }
   if (msg?.type === 'tts') {
     fetch(`${SERVER}/api/tts`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: String(msg.text).slice(0, 1200), lang: msg.lang }) })
       .then((r) => (r.ok ? r.arrayBuffer().then((buf) => ({ buf, type: r.headers.get('content-type') || 'audio/mpeg' })) : Promise.reject(new Error(String(r.status)))))
