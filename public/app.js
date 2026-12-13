@@ -317,7 +317,8 @@ const DEMO_SITES = { income_certificate: '/demo/income-certificate.html' };
 function openSite(n, { sameTab = false } = {}) {
   const demoKey = DEMO_SITES[n.id] ? n.id : /income|ಆದಾಯ|आय/i.test(`${n.id} ${n.name_en} ${n.name_text}`) ? 'income_certificate' : null;
   const demoUrl = (demoOn() || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) && demoKey ? `${location.origin}${DEMO_SITES[demoKey]}${location.search.includes('browservoice') ? '?browservoice' : ''}` : null;
-  const url = demoUrl ?? n.portal?.official_url;
+  // On the demo laptop the form always has somewhere to go.
+  const url = demoUrl ?? n.portal?.official_url ?? (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? `${location.origin}/demo/income-certificate.html` : null);
   if (!url) return;
   let values = {};
   try { values = JSON.parse(localStorage.getItem('mahiti.profile.v1') || '{}').values ?? {}; } catch { /* none */ }
