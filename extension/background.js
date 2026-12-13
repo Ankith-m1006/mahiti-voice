@@ -20,8 +20,8 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   }
   if (msg?.type === 'tts') {
     fetch(`${SERVER}/api/tts`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: String(msg.text).slice(0, 1200), lang: msg.lang }) })
-      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
-      .then((buf) => reply({ b64: toBase64(buf) }), () => reply({ b64: null }));
+      .then((r) => (r.ok ? r.arrayBuffer().then((buf) => ({ buf, type: r.headers.get('content-type') || 'audio/mpeg' })) : Promise.reject(new Error(String(r.status)))))
+      .then(({ buf, type }) => reply({ b64: toBase64(buf), type }), () => reply({ b64: null }));
     return true;
   }
   return false;

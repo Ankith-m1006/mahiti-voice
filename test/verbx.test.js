@@ -65,3 +65,17 @@ test('.env loader reads KEY=value, skips comments and blanks, never overrides', 
   assert.equal(process.env.MAHITI_T3, 'quoted');
   assert.equal(process.env.PORT_T, '9');
 });
+
+test('voice order: Sarvam first, VerbX when Sarvam fails', async () => {
+  const { sarvamTts } = await import('../src/sarvam.js');
+  process.env.SARVAM_API_KEY = 'sk_test';
+  const wav = Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(40)]).toString('base64');
+  let body = null;
+  const ok = async (url, init) => { body = JSON.parse(init.body); assert.match(url, /text-to-speech$/); assert.equal(init.headers['api-subscription-key'], 'sk_test'); return new Response(JSON.stringify({ audios: [wav] })); };
+  const out = await sarvamTts('ನಮಸ್ಕಾರ', 'kn', { fetchImpl: ok });
+  assert.equal(out.type, 'audio/wav');
+  assert.equal(body.target_language_code, 'kn-IN');
+  assert.equal(await sarvamTts('ನಮಸ್ಕಾರ', 'kn', { fetchImpl: async () => new Response('{}', { status: 429 }) }), null);
+  delete process.env.SARVAM_API_KEY;
+  assert.equal(await sarvamTts('ನಮಸ್ಕಾರ', 'kn', { fetchImpl: ok }), null);
+});

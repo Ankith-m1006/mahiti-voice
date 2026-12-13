@@ -159,7 +159,7 @@
     if (inExtension) {
       const r = await chrome.runtime.sendMessage({ type: 'tts', text, lang: tl });
       if (!r?.b64) throw new Error('no audio');
-      return `data:audio/mpeg;base64,${r.b64}`;
+      return `data:${r.type || 'audio/mpeg'};base64,${r.b64}`;
     }
     const res = await fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang: tl }) });
     if (!res.ok) throw new Error(String(res.status));

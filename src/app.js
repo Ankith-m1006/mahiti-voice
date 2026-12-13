@@ -10,7 +10,8 @@ import { improveDraft, llmEnabled } from './llm.js';
 import { buildDraft, buildAppeal, renderText, renderAppealText } from '../public/shared/drafter.js';
 import { transliterate, hasIndic } from '../extension/lib/formkit.js';
 import { recordStat, stats } from './stats.js';
-import { verbxEnabled, stt, tts, translate } from './verbx.js';
+import { verbxEnabled, stt, translate } from './verbx.js';
+import { voiceEnabled, speakLine } from './voice.js';
 
 function validDraft(d) {
   return d && typeof d === 'object' && Array.isArray(d.langs) && d.langs.length >= 1 && d.langs.length <= 2
@@ -64,11 +65,12 @@ export function createApp() {
     const text = String(req.body?.text ?? '').trim();
     const lang = LANGS.has(req.body?.lang) ? req.body.lang : 'kn';
     if (!text || text.length > 1200) return res.status(400).json({ error: 'text 1-1200 chars' });
-    const mp3 = await tts(text, lang);
-    if (!mp3) return res.status(503).json({ error: 'speech unavailable' });
-    res.set('content-type', 'audio/mpeg');
+    const out = await speakLine(text, lang);
+    if (!out) return res.status(503).json({ error: 'speech unavailable' });
+    res.set('content-type', out.type);
+    res.set('x-mahiti-voice', out.engine);
     res.set('cache-control', 'private, max-age=3600');
-    res.send(mp3);
+    res.send(out.buf);
   });
 
   app.post('/api/stt', express.json({ limit: '14mb' }), async (req, res) => {
@@ -93,7 +95,7 @@ export function createApp() {
   });
 
   app.get('/api/health', (req, res) => {
-    res.json({ ok: true, llm: llmEnabled(), speech: verbxEnabled() });
+    res.json({ ok: true, llm: llmEnabled(), speech: voiceEnabled() });
   });
 
   app.get('/api/rules', (req, res) => {
