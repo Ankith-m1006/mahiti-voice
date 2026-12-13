@@ -65,7 +65,12 @@
     },
   };
   // Mahiti speaks the person's language (Kannada), whatever the page is in.
-  const lang = new URLSearchParams(location.search).get('mahitilang') === 'en' ? 'en' : 'kn';
+  const lang = (() => {
+    const q = new URLSearchParams(location.search).get('mahitilang');
+    if (q) return q === 'en' ? 'en' : 'kn';
+    try { if (/^#mahiti=/.test(location.hash)) { const it = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(8).split('&')[0])))); if (it.lang === 'en') return 'en'; } } catch { /* no intent */ }
+    try { return localStorage.getItem('mahiti.lang') === 'en' ? 'en' : 'kn'; } catch { return 'kn'; }
+  })();
   const tr = (k, v = {}) => Object.entries(v).reduce((s, [a, b]) => s.split(`{${a}}`).join(b), T[lang][k] ?? T.en[k] ?? k);
 
   const CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';

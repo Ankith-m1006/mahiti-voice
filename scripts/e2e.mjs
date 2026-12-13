@@ -631,6 +631,80 @@ for (const mode of ['differ', 'agree', 'off']) {
   await ctx.close();
 }
 
+// Q. The same journey in ENGLISH, end to end: the choice stays English on every page.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, acceptDownloads: true });
+  await ctx.addInitScript(FAKE);
+  const errs = [];
+  const watchErr = (pg) => { pg.on('pageerror', (e) => errs.push(`${pg.url().split('?')[0]}: ${e}`)); pg.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text())) errs.push(`${pg.url().split('?')[0]}: ${m.text()}`); }); return pg; };
+  const p = watchErr(await ctx.newPage());
+  const kn = (t) => /[ಀ-೿]/.test(t);
+  await p.addInitScript(() => { window.__mahitiWelcome = true; });
+  await p.goto(`${BASE}/?browservoice`);
+  await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+  await p.reload();
+  await p.waitForTimeout(500);
+  await p.click('[data-setlang="en"]');
+  await p.waitForTimeout(400);
+  const w = await p.textContent('#screen-welcome');
+  ok(/Welcome to Mahiti/.test(w) && !kn(w) && (await p.textContent('#homeBtn')) === 'Mahiti' && /Welcome to Mahiti/.test(await p.textContent('#log')), 'Q0 English welcome: all English, logo says Mahiti, welcome spoken in English');
+  await p.click('#wNew');
+  await p.waitForURL(/\/profile\//);
+  await p.waitForTimeout(300);
+  const prof = await p.evaluate(() => document.querySelector('main').innerText);
+  ok(/Fill with demo data/.test(prof) && /Tell us once/.test(prof) && (await p.textContent('.brand')) === 'Mahiti', 'Q1 profile page stays English');
+  await p.click('#demoFill');
+  await p.waitForURL(/from=profile/, { timeout: 10000 });
+  await p.waitForTimeout(700);
+  ok(/What do you need from the government/.test(await p.textContent('#log')) && (await p.textContent('#homeBtn')) === 'Mahiti', 'Q2 back in Mahiti, asks in English: what do you need?');
+  await say(p, 'I need an income certificate', 200);
+  await p.waitForFunction(() => document.querySelector('#screen-guide.active #gBody .g-cards'), null, { timeout: 25000 });
+  const ans = await p.textContent('#log');
+  const body = await p.textContent('#gBody');
+  ok(/Please wait/.test(ans) && /OK, Income certificate/i.test(ans) && /apply for it right here/.test(ans) && /Do you have these documents ready/.test(ans), 'Q3 English answer: please wait, OK income certificate, apply here, documents ready?');
+  ok(/Revenue/.test(body) && /21/.test(body) && /Documents needed/.test(body) && /Yes, ready/.test(body), `Q3 English card: Revenue, 21 days, documents list, yes/no`);
+  await p.screenshot({ path: `${out}/e2e-Q1-answer.png` });
+  await say(p, 'yes', 200);
+  await p.waitForURL(/income-certificate\.html/, { timeout: 15000 });
+  await p.waitForFunction(() => window.mahitiForm?.state?.intent, null, { timeout: 8000 });
+  await p.waitForTimeout(500);
+  const greet = await p.evaluate(() => (window.__spoken || []).join(' ') + [...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot)?.shadowRoot?.textContent);
+  ok(/You came to apply for/.test(greet), 'Q4 form helper greets in English');
+  await p.evaluate(() => window.mahitiForm.start());
+  await p.waitForTimeout(400);
+  const q = () => p.evaluate(() => [...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot)?.shadowRoot.querySelector('#question')?.textContent ?? '');
+  for (let i = 0; i < 24; i += 1) {
+    const t = await q();
+    if (/PIN/.test(t)) { await say(p, '1234', 1500); continue; }
+    if (await p.evaluate(() => { const x = document.getElementById('f'); return x.aadhaar.value && x.name.value && x.income.value; })) break;
+    await say(p, 'yes', 450);
+  }
+  const v = await p.evaluate(() => { const f = document.getElementById('f'); return { d: f.district.value, n: f.name.value, a: f.aadhaar.value, i: f.income.value }; });
+  ok(v.d === 'TMK' && /Siddamma/.test(v.n) && v.a === '999980187777' && v.i, `Q5 filled in English, Aadhaar after PIN (${JSON.stringify(v)})`);
+  await p.click('#submitBtn');
+  await p.waitForSelector('#ack:not([hidden])');
+  const gsc = (await p.textContent('#gsc')).replace(/\s/g, '');
+  await p.click('#ackHelp');
+  await p.waitForURL(/\/pdf\//);
+  await p.waitForFunction(() => /Signature|Sign here/.test(document.body.textContent), null, { timeout: 20000 });
+  await p.waitForTimeout(600);
+  const pdfTxt = await p.evaluate(() => document.querySelector('main').innerText);
+  ok(/Guide copy/.test(pdfTxt) && /Signature|Sign here/.test(pdfTxt) && (await p.textContent('.brand')) === 'Mahiti', 'Q6 PDF Help in English');
+  await p.goto(`${BASE}/?browservoice`);
+  await p.waitForTimeout(500);
+  const rec = await p.textContent('#recent');
+  ok(rec.includes(gsc) && /Submitted/.test(rec) && !kn(rec), `Q7 Recent in English: Income certificate, Submitted, GSC`);
+  const [st] = await Promise.all([ctx.waitForEvent('page', { timeout: 8000 }), p.click('#recent button:has-text("DEMO")')]);
+  watchErr(st);
+  await st.waitForFunction(() => window.mahitiForm?.state?.watch, null, { timeout: 20000 });
+  await st.waitForTimeout(300);
+  await say(st, 'yes', 800);
+  const letters = await st.evaluate(() => [...[...document.querySelectorAll('[data-mahiti-ui]')].find((x) => x.shadowRoot).shadowRoot.querySelectorAll('.letter pre')].map((x) => x.textContent));
+  ok(letters.length >= 1 && /Claim for compensation/.test(letters[0]) && letters[0].includes(gsc), 'Q8 Watch in English: compensation claim drafted');
+  ok(errs.length === 0, `Q no console errors ${errs.join(' | ')}`);
+  await ctx.close();
+}
+
 await browser.close();
 console.log(fails.length ? `\n${fails.length} FAILED` : '\nALL PASSED');
 process.exit(fails.length ? 1 : 0);

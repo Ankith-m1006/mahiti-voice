@@ -103,4 +103,13 @@ export const SAY_KN = {
   date: 'ಇಲ್ಲಿ ಸಲ್ಲಿಸುವ ದಿನದ ದಿನಾಂಕ ಬರೆಯಿರಿ.',
   place: 'ಇಲ್ಲಿ ನಿಮ್ಮ ಊರಿನ ಹೆಸರು ಬರೆಯಿರಿ.',
 };
+export const SAY_EN = {
+  field: '{label}: write here.',
+  signature: 'Sign here yourself. Mahiti never signs for you.',
+  photo: 'Paste your passport-size photo here.',
+  thumb: 'If you cannot sign, put your left thumb impression here.',
+  date: 'Write the date you submit it here.',
+  place: 'Write the name of your town or village here.',
+};
+export const STAMP_EN = { signature: 'Sign here →', photo: 'Paste photo', thumb: 'Thumb impression', date: 'Write date →', place: 'Write place →' };
 export const STAMP_KN = { signature: 'ಇಲ್ಲಿ ಸಹಿ ಮಾಡಿ →', photo: 'ಭಾವಚಿತ್ರ ಅಂಟಿಸಿ', thumb: 'ಹೆಬ್ಬೆರಳಿನ ಗುರುತು', date: 'ದಿನಾಂಕ ಬರೆಯಿರಿ →', place: 'ಸ್ಥಳ ಬರೆಯಿರಿ →' };

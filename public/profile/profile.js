@@ -7,6 +7,48 @@ import { startDemo, tick, mountTicks, resetDemo } from '/shared/ticks.js';
 import { transliterate, hasIndic, parseAmount, parseDate } from '/extension/lib/formkit.js';
 
 const $ = (id) => document.getElementById(id);
+// One language for all of Mahiti's pages (chosen on the welcome screen or here).
+const EN = (() => { try { return localStorage.getItem('mahiti.lang') === 'en'; } catch { return false; } })();
+const TX = (kn, en) => (EN ? en : kn);
+for (const b of document.querySelectorAll('[data-plang]')) {
+  b.setAttribute('aria-pressed', String((b.dataset.plang === 'en') === EN));
+  b.addEventListener('click', () => { try { localStorage.setItem('mahiti.lang', b.dataset.plang); } catch { /* ignore */ } location.reload(); });
+}
+if (EN) {
+  const set = (sel, text) => { for (const el of document.querySelectorAll(sel)) { const ic = el.querySelector('svg'); el.textContent = text; if (ic) el.prepend(ic, ' '); } };
+  document.title = 'Mahiti · My profile';
+  document.documentElement.lang = 'en';
+  set('.brand', 'Mahiti');
+  set('#pLabel', 'SIGN UP / PROFILE');
+  set('main h1', 'Tell us once, it works for every form');
+  set('main > p.fine', 'Your details stay only on this device, encrypted with your PIN. Nothing goes to Mahiti\'s server.');
+  set('main > p.never', 'Mahiti never asks for your OTP, and never stores card numbers, CVV or PINs.');
+  set('#voiceStart', 'Fill by voice');
+  set('#who > .label', 'WHO IS USING THIS PHONE?');
+  set('#demoFill', 'Fill with demo data');
+  set('#typeToggle', 'Type instead');
+  $('newName').placeholder = 'Name (e.g. Amma)';
+  $('newPin').placeholder = 'New PIN (4-8 digits)';
+  set('#create', 'Create profile');
+  set('#unlock', 'Open');
+  $('pin').placeholder = 'PIN';
+  set('#digilocker', 'Connect DigiLocker (demo)');
+  set('#speakIn', 'Say it');
+  set('#askYes', 'Yes'); set('#askNo', 'No');
+  set('#useInForms', 'Use in forms (name, district, taluk, income)');
+  set('#lock', 'Lock'); set('#forget', 'Forget me');
+  set('#sumListen', 'Say what to change'); set('#sumDone', 'Done');
+  $('vtypeIn').placeholder = 'You can type';
+  for (const el of document.querySelectorAll('.label, p.fine')) {
+    const map = { 'ವಿವರ ಸೇರಿಸಿ · TWO WAYS IN': 'TWO WAYS IN', 'ಉಳಿಸಿದ ವಿವರ · SAVED (ENCRYPTED)': 'SAVED (ENCRYPTED)', 'ನಿಮ್ಮ ವಿವರಗಳು · YOUR DETAILS': 'YOUR DETAILS' };
+    if (map[el.textContent.trim()]) el.textContent = map[el.textContent.trim()];
+    if (/DigiLocker ನಿಜವಾದ/.test(el.textContent)) el.textContent = 'A real DigiLocker connection comes after their approval. This is sample data (demo).';
+    if (/ಆಧಾರ್, ಬ್ಯಾಂಕ್ ಖಾತೆ ಗೂಢಲಿಪಿ/.test(el.textContent)) el.textContent = 'Aadhaar and bank account stay encrypted; before using them I read back only the last 4 digits.';
+    if (/5 ನಿಮಿಷ/.test(el.textContent)) el.textContent = 'Locks itself after 5 minutes of no use.';
+    if (/ಯಾವುದನ್ನಾದರೂ ಬದಲಿಸಲು/.test(el.textContent)) el.textContent = 'To change anything, say its name, e.g. "change address". Tap the speaker to hear it again.';
+  }
+  const f = document.querySelector('footer.unofficial'); if (f) f.innerHTML = f.innerHTML.replace(/^[^·]*·/, 'Unofficial helper ·');
+}
 const vault = createVault(indexedStore());
 window.mahitiProfile = { vault };
 
@@ -24,11 +66,11 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const quiet = new URLSearchParams(location.search).has('browservoice');
 let audio = null;
 
-async function speak(text) {
+async function speak(text, lang = 'kn') {
   try { audio?.pause(); speechSynthesis?.cancel(); } catch { /* ignore */ }
   if (!quiet) {
     try {
-      const r = await fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang: 'kn' }) });
+      const r = await fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang }) });
       if (r.ok) { audio = new Audio(URL.createObjectURL(await r.blob())); await audio.play(); return; }
     } catch { /* fall back */ }
   }
@@ -54,7 +96,7 @@ async function renderPeople() {
     box.appendChild(b);
   }
   const add = document.createElement('button');
-  add.type = 'button'; add.className = 'btn'; add.textContent = '+ ಹೊಸ ವ್ಯಕ್ತಿ';
+  add.type = 'button'; add.className = 'btn'; add.textContent = TX('+ ಹೊಸ ವ್ಯಕ್ತಿ', '+ New person');
   add.addEventListener('click', () => { $('newPerson').hidden = false; $('unlockBox').hidden = true; $('newName').focus(); });
   box.appendChild(add);
 }
@@ -71,7 +113,7 @@ async function renderList() {
   box.innerHTML = '';
   const all = await vault.all();
   const keys = Object.keys(all);
-  if (!keys.length) { box.textContent = 'ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.'; return; }
+  if (!keys.length) { box.textContent = TX('ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.', 'Nothing yet.'); return; }
   for (const k of keys) {
     const a = document.createElement('span'); a.className = 'k'; a.textContent = LABEL[k] ?? k;
     const b = document.createElement('span'); b.textContent = SENSITIVE.has(k) ? mask(k, all[k]) : all[k];
@@ -137,16 +179,16 @@ $('unlock').addEventListener('click', async () => {
         const a = await vault.all();
         localStorage.setItem('mahiti.profile.v1', JSON.stringify({ consent: true, values: { name: a.name, district: a.district, taluk: a.taluk, gender: /female/i.test(a.gender ?? '') ? 'female' : a.gender ? 'male' : undefined, income: a.annual_income ? Number(a.annual_income) : undefined } }));
       } catch { /* keep going */ }
-      $('msg').textContent = 'ಲಾಗಿನ್ ಆಗಿದೆ. ಮಾಹಿತಿಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ…';
+      $('msg').textContent = TX('ಲಾಗಿನ್ ಆಗಿದೆ. ಮಾಹಿತಿಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ…', 'Logged in. Going to Mahiti…');
       setTimeout(() => { location.href = `/?from=profile${quiet ? '&browservoice' : ''}`; }, 900);
     }
-  } catch { $('msg').textContent = 'PIN ತಪ್ಪು.'; }
+  } catch { $('msg').textContent = TX('PIN ತಪ್ಪು.', 'Wrong PIN.'); }
 });
 $('lock').addEventListener('click', () => { vault.lock(); showOpen(); renderPeople(); });
 $('forget').addEventListener('click', async () => {
-  if ($('forget').dataset.sure !== '1') { $('forget').dataset.sure = '1'; $('forget').textContent = 'ಖಚಿತವೇ? ಮತ್ತೆ ಒತ್ತಿ'; return; }
+  if ($('forget').dataset.sure !== '1') { $('forget').dataset.sure = '1'; $('forget').textContent = TX('ಖಚಿತವೇ? ಮತ್ತೆ ಒತ್ತಿ', 'Sure? Tap again'); return; }
   await vault.forget(); try { localStorage.removeItem('mahiti.profile.v1'); } catch { /* ignore */ }
-  $('forget').dataset.sure = ''; $('forget').textContent = 'ನನ್ನನ್ನು ಮರೆತುಬಿಡಿ';
+  $('forget').dataset.sure = ''; $('forget').textContent = TX('ನನ್ನನ್ನು ಮರೆತುಬಿಡಿ', 'Forget me');
   showOpen(); renderPeople(); speak('ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಅಳಿಸಿದೆ.');
 });
 $('digilocker').addEventListener('click', () => window.open('/profile/digilocker-demo.html', 'digilocker', 'width=520,height=720'));
@@ -202,7 +244,7 @@ $('demoFill').addEventListener('click', async () => {
   } catch { /* ignore */ }
   startDemo(); mountTicks(); tick('profile');
   try { localStorage.removeItem('mahiti.recent.v1'); } catch { /* ignore */ }
-  $('msg').textContent = 'ಡೆಮೊ ಪ್ರೊಫೈಲ್ ಸಿದ್ಧ (PIN 1234). ಮಾಹಿತಿಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ…';
+  $('msg').textContent = TX('ಡೆಮೊ ಪ್ರೊಫೈಲ್ ಸಿದ್ಧ (PIN 1234). ಮಾಹಿತಿಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ…', 'Demo profile ready (PIN 1234). Going to Mahiti…');
   setTimeout(() => { location.href = `/?from=profile${quiet ? '&browservoice' : ''}`; }, 700);
 });
 
@@ -211,10 +253,12 @@ $('demoFill').addEventListener('click', async () => {
   const start = new URLSearchParams(location.search).get('start');
   if (start === 'demo') setTimeout(() => $('demoFill').click(), 300);
   // Voice needs a tap on this page (browser rule), so the button is pointed out.
+  const en = (() => { try { return localStorage.getItem('mahiti.lang') === 'en'; } catch { return false; } })();
   if (start === 'new') {
     for (const id of ['voiceStart', 'demoFill']) { $(id).style.outline = '4px solid #2f5bff'; $(id).style.outlineOffset = '4px'; }
-    speak('ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಮಾಡೋಣ. ಮಾತಿನಲ್ಲಿ ತುಂಬಲು ಮೇಲಿನ ಗುಂಡಿ ಒತ್ತಿ. ಡೆಮೊಗಾಗಿ, ಡೆಮೊ ವಿವರಗಳ ಗುಂಡಿ ಒತ್ತಿ.');
+    speak(en ? "Let's create your profile. Tap Fill by voice, or for the demo, tap Fill with demo data." : 'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಮಾಡೋಣ. ಮಾತಿನಲ್ಲಿ ತುಂಬಲು ಮೇಲಿನ ಗುಂಡಿ ಒತ್ತಿ. ಡೆಮೊಗಾಗಿ, ಡೆಮೊ ವಿವರಗಳ ಗುಂಡಿ ಒತ್ತಿ.', en ? 'en' : 'kn');
   }
-  if (start === 'login') speak('ನಿಮ್ಮ ಹೆಸರನ್ನು ಒತ್ತಿ, ನಿಮ್ಮ PIN ಹಾಕಿ.');
+  if (start === 'login') speak(en ? 'Tap your name and type your PIN.' : 'ನಿಮ್ಮ ಹೆಸರನ್ನು ಒತ್ತಿ, ನಿಮ್ಮ PIN ಹಾಕಿ.', en ? 'en' : 'kn');
+  if (en) { document.querySelector('.brand').textContent = 'Mahiti'; document.querySelector('header .label').textContent = 'SIGN UP / PROFILE'; }
   if (start === 'voice') { $('voiceStart').focus(); $('voiceStart').style.outline = '4px solid #2f5bff'; $('voiceStart').style.outlineOffset = '4px'; }
 }

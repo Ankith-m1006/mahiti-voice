@@ -92,7 +92,8 @@
       try {
         const KEY = 'mahiti.recent.v1';
         const list = JSON.parse(localStorage.getItem(KEY) || '[]').filter((x) => x.id !== 'income_certificate');
-        list.unshift({ id: 'income_certificate', title: 'ಆದಾಯ ಪ್ರಮಾಣ ಪತ್ರ · Income certificate', lang: 'kn', step: 'stepSubmitted', gsc, applied, name, office, missing: [], at: Date.now() });
+        const L = localStorage.getItem('mahiti.lang') === 'en' ? 'en' : 'kn';
+        list.unshift({ id: 'income_certificate', title: L === 'en' ? 'Income certificate' : 'ಆದಾಯ ಪ್ರಮಾಣ ಪತ್ರ', lang: L, step: 'stepSubmitted', gsc, applied, name, office, missing: [], at: Date.now() });
         localStorage.setItem(KEY, JSON.stringify(list.slice(0, 12)));
       } catch { /* ignore */ }
       const q = new URLSearchParams({ gsc, name, applied, office, service: 'Income Certificate' }).toString();

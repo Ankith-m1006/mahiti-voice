@@ -3,7 +3,12 @@
 // make a guide copy (stamped) and a clean copy to submit. Never signs.
 
 import * as pdfjsLib from '/vendor/pdfjs/pdf.min.mjs';
-import { findSpots, SAY_KN, STAMP_KN } from '/pdf/spots.js';
+import { findSpots, SAY_KN as SAY_KN0, STAMP_KN as STAMP_KN0, SAY_EN, STAMP_EN } from '/pdf/spots.js';
+// One language for all of Mahiti's pages (chosen in the app).
+const EN = (() => { try { return localStorage.getItem('mahiti.lang') === 'en'; } catch { return false; } })();
+const SAY_KN = EN ? SAY_EN : SAY_KN0;
+const STAMP_KN = EN ? STAMP_EN : STAMP_KN0;
+const TX = (kn, en) => (EN ? en : kn);
 import { withIcon } from '/shared/icons.js';
 import { mountTicks, tick } from '/shared/ticks.js';
 mountTicks();
@@ -12,7 +17,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
 const $ = (id) => document.getElementById(id);
 const st = { bytes: null, pdf: null, pages: [], spots: [], i: 0, values: {}, profile: null, audio: null };
 
-const KIND_TITLE = { field: 'ಬರೆಯುವ ಜಾಗ', signature: 'ಸಹಿ', photo: 'ಭಾವಚಿತ್ರ', thumb: 'ಹೆಬ್ಬೆರಳಿನ ಗುರುತು', date: 'ದಿನಾಂಕ', place: 'ಸ್ಥಳ' };
+const KIND_TITLE = EN ? { field: 'Field to fill', signature: 'Signature', photo: 'Photo', thumb: 'Thumb impression', date: 'Date', place: 'Place' } : { field: 'ಬರೆಯುವ ಜಾಗ', signature: 'ಸಹಿ', photo: 'ಭಾವಚಿತ್ರ', thumb: 'ಹೆಬ್ಬೆರಳಿನ ಗುರುತು', date: 'ದಿನಾಂಕ', place: 'ಸ್ಥಳ' };
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 function loadProfile() {
@@ -24,7 +29,7 @@ async function speak(text) {
   try { st.audio?.pause(); speechSynthesis?.cancel(); } catch { /* ignore */ }
   if (new URLSearchParams(location.search).has('browservoice')) return browserSpeak(text);
   try {
-    const res = await fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang: 'kn' }) });
+    const res = await fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang: EN ? 'en' : 'kn' }) });
     if (!res.ok) throw new Error();
     const url = URL.createObjectURL(await res.blob());
     st.audio = new Audio(url);
@@ -33,7 +38,7 @@ async function speak(text) {
 }
 function browserSpeak(text) {
   try {
-    const v = speechSynthesis.getVoices().find((x) => x.lang.toLowerCase().startsWith('kn'));
+    const v = speechSynthesis.getVoices().find((x) => x.lang.toLowerCase().startsWith(EN ? 'en' : 'kn'));
     if (!v) return;
     const u = new SpeechSynthesisUtterance(text);
     u.voice = v; u.lang = v.lang; window.__pdfUtter = u;
@@ -44,11 +49,11 @@ function browserSpeak(text) {
 function listenOnce() {
   if (!SR) return;
   const rec = new SR();
-  rec.lang = 'kn-IN';
+  rec.lang = EN ? 'en-IN' : 'kn-IN';
   rec.maxAlternatives = 3;
-  withIcon($('talk'), 'mic', 'ಕೇಳುತ್ತಿದೆ…');
+  withIcon($('talk'), 'mic', TX('ಕೇಳುತ್ತಿದೆ…', 'Listening…'));
   rec.onresult = (e) => { command(Array.from(e.results[0]).map((a) => a.transcript).join(' ')); };
-  rec.onend = () => { withIcon($('talk'), 'mic', 'ಮಾತನಾಡಿ'); };
+  rec.onend = () => { withIcon($('talk'), 'mic', TX('ಮಾತನಾಡಿ', 'Speak')); };
   try { rec.start(); } catch { /* ignore */ }
 }
 function command(t) {
@@ -90,8 +95,8 @@ async function openBytes(bytes, name = 'form.pdf') {
   drawSpots();
   $('card').hidden = !st.spots.length;
   $('out').hidden = false;
-  if (!st.spots.length) { $('say').textContent = ''; speak('ಈ ಪತ್ರದಲ್ಲಿ ತುಂಬಬೇಕಾದ ಜಾಗ ಸಿಗಲಿಲ್ಲ.'); return; }
-  speak(`ಈ ಪತ್ರದಲ್ಲಿ ${st.spots.length} ಜಾಗಗಳಿವೆ. ಒಂದೊಂದಾಗಿ ತೋರಿಸುತ್ತೇನೆ.`);
+  if (!st.spots.length) { $('say').textContent = ''; speak(TX('ಈ ಪತ್ರದಲ್ಲಿ ತುಂಬಬೇಕಾದ ಜಾಗ ಸಿಗಲಿಲ್ಲ.', 'I could not find any place to fill in this form.')); return; }
+  speak(TX(`ಈ ಪತ್ರದಲ್ಲಿ ${st.spots.length} ಜಾಗಗಳಿವೆ. ಒಂದೊಂದಾಗಿ ತೋರಿಸುತ್ತೇನೆ.`, `This form has ${st.spots.length} places to fill. I will show them one by one.`));
   setTimeout(() => go(0), 2600);
 }
 
@@ -110,7 +115,7 @@ function drawSpots() {
 }
 
 function sayFor(s) {
-  const base = (SAY_KN[s.kind] ?? SAY_KN.field).replace('{label}', s.label || 'ಈ ಜಾಗ');
+  const base = (SAY_KN[s.kind] ?? SAY_KN.field).replace('{label}', s.label || TX('ಈ ಜಾಗ', 'This field'));
   return base;
 }
 
@@ -128,7 +133,7 @@ function go(k) {
   $('fillIn').value = st.values[s.id] ?? '';
   const saved = s.profileKey ? st.profile?.[s.profileKey] : null;
   $('offer').hidden = !(fillable && saved && !st.values[s.id]);
-  if (!$('offer').hidden) { line += ` ನೀವು ಹಿಂದೆ ಹೇಳಿದ್ದು: ${saved}. ಹಾಕಲೇ?`; st.offer = String(saved); }
+  if (!$('offer').hidden) { line += TX(` ನೀವು ಹಿಂದೆ ಹೇಳಿದ್ದು: ${saved}. ಹಾಕಲೇ?`, ` You told me before: ${saved}. Shall I put it in?`); st.offer = String(saved); }
   $('say').textContent = line;
   speak(line);
 }
@@ -139,7 +144,7 @@ function acceptOffer() {
   $('fillIn').value = st.offer;
   $('offer').hidden = true;
   drawSpots();
-  speak(`${st.offer} ಹಾಕಿದೆ.`);
+  speak(TX(`${st.offer} ಹಾಕಿದೆ.`, `Filled in ${st.offer}.`));
 }
 
 // ---------- copies
@@ -242,3 +247,20 @@ if ('launchQueue' in window) {
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/pdf/sw.js', { scope: '/pdf/' }).catch(() => {});
 
 window.mahitiPdf = { st, openBytes, go, build, command, acceptOffer };
+
+// English page text when Mahiti is in English.
+if (EN) {
+  const set = (sel, text) => { const el = document.querySelector(sel); if (el) { const ic = el.querySelector('svg'); el.textContent = text; if (ic) el.prepend(ic, ' '); } };
+  document.querySelector('.brand').textContent = 'Mahiti';
+  set('header .label', 'PDF HELP');
+  set('main h1', 'Understand your form');
+  const pick = document.querySelector('label.btn'); if (pick) pick.firstChild.textContent = 'Choose a PDF';
+  set('#sampleForm', 'Sample form (DEMO)');
+  set('#myRti', 'My RTI PDF');
+  set('#yes', 'Yes, fill it');
+  set('#prev', 'Back');
+  set('#talk', 'Speak');
+  set('#guideCopy', 'Guide copy (with marks)');
+  set('#cleanCopy', 'Copy to submit (clean)');
+  document.title = 'Mahiti · PDF Help';
+}

@@ -29,7 +29,7 @@ function renderOnboard() {
   const skipped = sessionStorage.getItem('mahiti.onboard.skip');
   document.getElementById('onboard')?.classList.toggle('hidden', Boolean(prof?.values?.name) || Boolean(skipped));
   const nm = prof?.values?.name;
-  if (nm && document.getElementById('profileName')) document.getElementById('profileName').textContent = nm.replace(/\s*\(DEMO\)/, '');
+  if (nm && document.getElementById('profileName')) { document.getElementById('profileName').textContent = nm.replace(/\s*\(DEMO\)/, ''); document.getElementById('profileName').dataset.named = '1'; }
 }
 if (location.search.includes('browservoice')) for (const a of document.querySelectorAll('#onboard a, #profileBtn')) a.href += (a.href.includes('?') ? '&' : '?') + 'browservoice';
 document.getElementById('onboardSkip')?.addEventListener('click', () => { sessionStorage.setItem('mahiti.onboard.skip', '1'); renderOnboard(); });
@@ -61,6 +61,7 @@ const REDUCED = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 // ---------- boot ----------------------------------------------------------
 
 async function boot() {
+  try { const saved = localStorage.getItem('mahiti.lang'); if (saved && LANGS[saved]) app.lang = saved; } catch { /* default */ }
   try {
     const res = await fetch('/api/rules');
     const data = await res.json();
@@ -153,8 +154,25 @@ function setModeNote() {
   $('modeNote').textContent = `${ui('modeNote')}${SR ? '' : ` ${ui('noMic')}`}`;
 }
 
+const BRAND = { kn: 'ಮಾಹಿತಿ', en: 'Mahiti', hi: 'माहिती' };
+const WELCOME_UI = {
+  kn: { title: 'ಮಾಹಿತಿಗೆ ಸ್ವಾಗತ', line: 'ನೀವು ಹೊಸಬರಾದರೆ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಮಾಡಿ. ಈಗಾಗಲೇ ಪ್ರೊಫೈಲ್ ಇದ್ದರೆ ಲಾಗಿನ್ ಮಾಡಿ.', sub: 'New here? Create your profile. Already have one? Log in.', nw: 'ಹೊಸ ಪ್ರೊಫೈಲ್ · New profile', login: 'ಲಾಗಿನ್ · Log in', hear: 'ಕೇಳಿ · Hear this', skip: 'ಪ್ರೊಫೈಲ್ ಇಲ್ಲದೆ ಮುಂದುವರಿಸಿ · Continue without a profile', prof: 'ನನ್ನ ಪ್ರೊಫೈಲ್' },
+  en: { title: 'Welcome to Mahiti', line: 'New here? Create your profile. Already have a profile? Log in.', sub: 'Any government work, in your own words.', nw: 'New profile', login: 'Log in', hear: 'Hear this', skip: 'Continue without a profile', prof: 'My profile' },
+  hi: { title: 'माहिती में स्वागत है', line: 'नए हैं तो प्रोफ़ाइल बनाइए। प्रोफ़ाइल है तो लॉग इन कीजिए।', sub: 'सरकार का कोई भी काम, अपने शब्दों में।', nw: 'नई प्रोफ़ाइल', login: 'लॉग इन', hear: 'सुनें', skip: 'बिना प्रोफ़ाइल के आगे बढ़ें', prof: 'मेरी प्रोफ़ाइल' },
+};
+
 function translateStatic() {
   document.documentElement.lang = app.lang;
+  try { localStorage.setItem('mahiti.lang', app.lang); } catch { /* private mode */ }
+  $('homeBtn').textContent = BRAND[app.lang] ?? BRAND.kn;
+  const w = WELCOME_UI[app.lang] ?? WELCOME_UI.kn;
+  const setText = (id, text) => { const el = $(id); if (!el) return; const ic = el.querySelector('svg'); el.textContent = text; if (ic) el.prepend(ic, ' '); };
+  setText('welcomeTitle', w.title);
+  const wl = document.querySelector('.welcome-line'); if (wl) wl.innerHTML = `${w.line}<br><small>${w.sub}</small>`;
+  setText('wNew', w.nw); setText('wLogin', w.login); setText('wHear', w.hear); setText('wSkip', w.skip);
+  const pn = $('profileName'); if (pn && !pn.dataset.named) pn.textContent = w.prof;
+  const cc = document.querySelector('.call-card span:last-child');
+  if (cc) cc.innerHTML = app.lang === 'en' ? '<b>Call Mahiti: 080 6539 3623</b><small>No smartphone? Just call. Kannada, Hindi, English.</small>' : app.lang === 'hi' ? '<b>माहिती को कॉल करें: 080 6539 3623</b><small>स्मार्टफ़ोन नहीं? बस कॉल करें। कन्नड़, हिंदी, अंग्रेज़ी।</small>' : '<b>ಮಾಹಿತಿಗೆ ಕರೆ ಮಾಡಿ: 080 6539 3623</b><small>ಸ್ಮಾರ್ಟ್‌ಫೋನ್ ಇಲ್ಲವೇ? ಕರೆ ಮಾಡಿ. ಕನ್ನಡ, ಹಿಂದಿ, ಇಂಗ್ಲಿಷ್.</small>';
   document.querySelectorAll('[data-setlang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setlang === app.lang)));
   document.querySelectorAll('[data-ui]').forEach((el) => { el.textContent = ui(el.dataset.ui); });
   $('textInput').placeholder = ui('typeHere');
@@ -174,6 +192,7 @@ function setLang(next) {
     app.lang = next;
     translateStatic();
     renderHome();
+    if ($('screen-welcome').classList.contains('active')) reply([t(SAY, 'welcome', app.lang)]);
     if ($('screen-requests').classList.contains('active')) renderRequests();
   }
 }
@@ -272,7 +291,7 @@ function readyAnswer(yes) {
   if (!n) return;
   abortListening();
   stopSpeaking();
-  app.guide = { ...app.guide, askReady: false, done: true };
+  app.guide = { ...app.guide, askReady: false, done: true, goSite: yes };
   renderGuide();
   if (yes) {
     saveRecent({ id: n.id, title: n.name_text || n.name_en, lang: n.lang, step: 'stepSite', missing: [], need: n });
@@ -1321,6 +1340,9 @@ function renderGuide() {
       card(ui('whereLabel'), s.portal, l === 'kn' && s.portal?.where_kn ? s.portal.where_kn : (s.offline?.value?.[0] ?? '-')),
       card(ui('feeLabel'), s.fee, factText(s.fee, l) || '—'),
       card(ui('daysLabel'), s.time, factText(s.time, l) || '—')),
+    s.department && g.goSite ? el('div', { class: 'ready-box' },
+      el('button', { type: 'button', class: 'btn primary', id: 'goSite', style: 'min-height:64px;font-size:1.15rem;width:100%', onclick: () => openSite(s, { sameTab: true }) },
+        L === 'en' ? 'Open the application form →' : L === 'hi' ? 'आवेदन फ़ॉर्म खोलें →' : 'ಅರ್ಜಿ ಪುಟ ತೆರೆಯಿರಿ · Open the form →')) : '',
     s.department && g.askReady ? el('div', { class: 'ready-box' },
       el('b', {}, needUi('readyQ', L)),
       el('div', { class: 'ready-row' },
